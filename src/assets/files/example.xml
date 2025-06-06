@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<products>
+  <product>
+    <article>GP-CR2032-7</article>
+    <name>Батарея GP Lithium Cell CR2032-7/3-2CR10 CR2032 (10шт) блистер</name>
+    <description>
+      Литиевые элементы питания GP CR2032 рассчитаны для работы в цифровых устройствах с высоким
+      энергопотреблением. Батарейки оптимально подходят для автомобильных сигнализаций, напольных и кухонных весов,
+      микрокомпьютеров, калькуляторов, термометров.
+    </description>
+    <prices>
+      <price>
+        <type>ROZ</type>
+        <value>380.50</value>
+        <currency>RUB</currency>
+      </price>
+      <price>
+        <type>OPT</type>
+        <value>350.00</value>
+        <currency>RUB</currency>
+      </price>
+    </prices>
+    <specifications>
+      Тип батареи: литиевый. Напряжение: 3 В. Количество в комплекте: 10 шт.
+    </specifications>
+    <categories>
+      <category>Аккумуляторы</category>
+      <category>Литиевые батареи</category>
+    </categories>
+    <stock_quantity>50</stock_quantity>
+    <stock_available>35</stock_available>
+    <transit_quantity>15</transit_quantity>
+    <transit_available>5</transit_available>
+    <weight>0.25</weight>
+    <width>30.0</width>
+    <height>0.2</height>
+    <depth>10.0</depth>
+    <country>Russia</country>
+    <city>Москва,Санкт-Петербург</city>
+    <manufacturer>Apple</manufacturer>
+  </product>
+  <product>
+    <article>7000003428</article>
+    <name>Плоттер/ Canon iPF TM-305</name>
+    <description></description>
+    <prices>
+      <price type="OPT">
+        <value>388500.00</value>
+        <currency>RUB</currency>
+      </price>
+    </prices>
+    <specifications></specifications>
+    <categories>
+      <category>Плоттеры</category>
+      <category>Струйные</category>
+      <category>Canon</category>
+    </categories>
+    <stock_quantity>50</stock_quantity>
+    <stock_available>35</stock_available>
+    <transit_quantity></transit_quantity>
+    <transit_available></transit_available>
+    <weight></weight>
+    <width></width>
+    <height></height>
+    <depth></depth>
+    <country>Russia</country>
+    <city>Москва</city>
+    <manufacturer>GP</manufacturer>
+  </product>
+</products>

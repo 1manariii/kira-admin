@@ -1,0 +1,41 @@
+.wrapper {
+	thead th {
+		&:first-of-type {
+			width: 70px;
+		}
+	}
+
+	tbody td {
+		text-align: left !important;
+		overflow: hidden;
+	}
+
+	table {
+		@media screen and (max-width: 1024px) {
+			display: none;
+		}
+	}
+
+	:global {
+		.width-adapt.price {
+			width: 150px;
+			padding-left: 15px;
+		}
+		.width-adapt.arti {
+			width: 150px;
+			padding-left: 15px;
+		}
+
+		.project-mob
+			.products-mob-item__row:last-child
+			.products-mob-item__col-name {
+			text-align: left;
+			align-items: flex-start;
+		}
+		.products-mob-item__col-value {
+			.article {
+				padding-right: 15px;
+			}
+		}
+	}
+}

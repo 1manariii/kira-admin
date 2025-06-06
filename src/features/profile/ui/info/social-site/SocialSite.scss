@@ -1,0 +1,26 @@
+.input-with-button {
+  position: relative;
+  margin-bottom: 20px;
+  
+  .input-telegram-code {
+    .input-block {
+      input {
+        padding-right: 100px;
+      }
+    }
+  }
+  
+  .btn-in-input {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    z-index: 1;
+    height: 36px;
+    padding: 0 10px; /* Уменьшаем горизонтальный padding */
+    font-size: 14px;
+    border-radius: 6px;
+    min-width: 80px; /* Ограничиваем минимальную ширину */
+    max-width: 120px; /* Ограничиваем максимальную ширину */
+  }
+} 

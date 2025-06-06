@@ -1,0 +1,31 @@
+.wrapper {
+	background: var(--main-color);
+	border-radius: 100%;
+	width: 50px;
+	height: 50px;
+	display: flex;
+	right: 38px;
+	bottom: 50px;
+	position: fixed;
+	cursor: pointer;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 1px 0px 12px 3px #44444480;
+	z-index: 99999;
+
+	@media (max-width: 480px) {
+		bottom: 38px;
+	}
+
+	&.footer {
+		bottom: 200px;
+		right: 20px;
+		margin-left: auto;
+	}
+
+	svg {
+		fill: #fff;
+	}
+}

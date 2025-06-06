@@ -1,0 +1,66 @@
+$break-xs: 375px; // Для мобильных устройств
+$break-sm: 768px; // Для планшетов
+$break-md: 1024px; // Для десктопов
+$break-lg: 1440px; // Для больших десктопов
+$break-xl: 1920px; // Для очень больших десктопов
+
+:root {
+	--mobile: 375px;
+	--tablet: 768px; // Для планшетов
+	--desktop: 1024px; // Для десктопов
+	--large-desktop: 1440px; // Для больших десктопов
+	--extra-large-desktop: 1920px; // Для очень больших десктопов
+}
+
+//Media queries
+@mixin xs-block() {
+	@media (max-width: $break-xs) {
+		@content;
+	}
+}
+
+@mixin sm-block() {
+	@media (max-width: $break-sm) {
+		@content;
+	}
+}
+
+@mixin md-block() {
+	@media (max-width: $break-md) {
+		@content;
+	}
+}
+
+@mixin lg-block() {
+	@media (max-width: $break-lg) {
+		@content;
+	}
+}
+
+@mixin xl-block() {
+	@media (max-width: $break-xl) {
+		@content;
+	}
+}
+
+.container {
+	// background-color: blue;
+}
+
+@media (max-width: var(--mobile)) {
+	.container {
+		background-color: red;
+	}
+}
+
+@media (max-width: var(--tablet)) {
+	.container {
+		background-color: green;
+	}
+}
+
+@media (min-width: var(--desktop)) {
+	.container {
+		background-color: yellow;
+	}
+}

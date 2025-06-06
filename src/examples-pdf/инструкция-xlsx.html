@@ -1,0 +1,397 @@
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>XLSX Manual</title>
+
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+	<style>
+		body {
+			font-family: "Montserrat", sans-serif;
+			margin: 0;
+			padding: 0 20px;
+		}
+
+		@media print {
+			.page-header {
+				display: block;
+				text-align: center;
+				font-size: 18pt;
+			}
+		}
+
+		@page {
+			size: A4;
+			margin: 20mm;
+			font-family: "Montserrat", sans-serif;
+
+			@bottom-right {
+				font-family: "Montserrat", sans-serif;
+				content: "" counter(page) " - " counter(pages);
+				font-size: 12px;
+				color: #777;
+			}
+		}
+
+		.page-header {
+			text-align: center;
+		}
+
+		h1 {
+			color: #333;
+			position: relative;
+		}
+
+		h1::after {
+			content: "";
+			position: absolute;
+			display: block;
+			width: 100%;
+			height: 2px;
+			bottom: -10px;
+			background-color: #8a7de7;
+		}
+
+		h2,
+		h4 {
+			color: #333;
+			text-align: center;
+		}
+
+		h3 {
+			font-size: 16px;
+		}
+
+		.section {
+			margin-bottom: 20px;
+			border-bottom: 1px solid #ccc;
+		}
+
+		.subsection {
+			/* margin-left: 20px; */
+			border-left: 4px solid #666;
+			padding-left: 10px;
+			margin-top: 10px;
+		}
+
+		.flex-chart {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 50px;
+		}
+
+		.contract-info {
+			margin: 0;
+		}
+
+		.contract-detail {
+			margin: 0;
+		}
+
+		ul {
+			list-style-type: none;
+			padding: 0;
+		}
+
+		li {
+			border-radius: 4px;
+			padding: 15px 20px;
+			margin-bottom: 10px;
+		}
+
+		li:first-child {
+			padding-top: 0;
+		}
+
+		li:last-child {
+			margin-bottom: 0;
+		}
+
+		a {
+			color: #8a7de7;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		.info-block {
+			border-bottom: 1px solid #ddd;
+			font-size: 14px;
+			padding: 5px 0;
+		}
+
+		.info-block:last-child {
+			border-bottom: none;
+		}
+
+		.key-value {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 5px;
+			padding: 2px 0;
+		}
+
+		.key-value.flex-start {
+			justify-content: flex-start;
+			margin-top: 5px;
+			margin-bottom: 6px;
+		}
+
+		.chart-container {}
+
+		.chart-wrapper {
+			display: flex;
+			justify-content: center;
+			max-height: 400px;
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		.chart-wrapper--pie {
+			display: flex;
+			justify-content: center;
+			max-width: 900px;
+			margin: 0 auto;
+			max-height: 350px;
+		}
+
+		/* Стили для таблицы инструкции */
+		.instruction-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 20px 0;
+			padding: 0 5px;
+			font-size: 14px;
+		}
+
+		.instruction-table th,
+		.instruction-table td {
+			border: 1px solid #ddd;
+			padding: 8px;
+			text-align: left;
+		}
+
+		.instruction-table th {
+			background-color: #f2f2f2;
+			font-weight: 600;
+		}
+
+		.instruction-table tr:nth-child(even) {
+			background-color: #f9f9f9;
+		}
+
+		.instruction-table tr:hover {
+			background-color: #f1f1f1;
+		}
+
+		.required-field {
+			color: #d32f2f;
+			font-weight: bold;
+		}
+
+		.optional-field {
+			color: #388e3c;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по Excel (XLSX)</h1>
+		<h2>Описание столбцов</h2>
+	</div>
+
+	<div class="section">
+		<table class="instruction-table">
+			<thead>
+				<tr>
+					<th>Столбец</th>
+					<th>Тип данных</th>
+					<th>Обязательность</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>Артикул</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Название товара</td>
+					<td>Текст</td>
+					<td class="required-field">Да</td>
+				</tr>
+				<tr>
+					<td>Описание</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Фотография (ссылка)</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Производитель</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Доступно на складе</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Количество на складе</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Количество в транзите</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Цена</td>
+					<td>Текст</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Валюта (должна соответствовать трехзначному коду ISO 4217)</td>
+					<td>Текст</td>
+					<td>Да, если указана цена</td>
+				</tr>
+				<tr>
+					<td>Вес</td>
+					<td>Числовой</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Ширина</td>
+					<td>Числовой</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Высота</td>
+					<td>Числовой</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>Глубина</td>
+					<td>Числовой</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div style="page-break-before: always"></div>
+
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по Excel (XLSX)</h1>
+		<h2>Рекомендации по заполнению</h2>
+	</div>
+
+	<div class="section">
+		<div class="subsection">
+			<h3>Важные правила:</h3>
+			<ul>
+				<li>
+					Столбец <strong>"Название товара"</strong> обязателен для всех
+					позиций.
+				</li>
+				<li>
+					Столбец <strong>"Валюта"</strong> обязателен, если указана цена, и
+					должен содержать трехбуквенный код ISO 4217 (например, RUB, USD, EUR).
+				</li>
+				<li>
+					Все количественные значения (кроме цены) должны быть в текстовом
+					формате.
+				</li>
+				<li>
+					Размерные параметры (вес, ширина, высота, глубина) указываются в
+					числовом формате.
+				</li>
+				<li>
+					Рекомендуется сохранять файл в формате XLSX (Excel 2007 и новее).
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div style="page-break-before: always"></div>
+
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по Excel (XLSX)</h1>
+		<h2>Пример структуры файла</h2>
+	</div>
+
+	<div class="section">
+		<div class="subsection">
+			<h3>Пример заголовков столбцов и данных:</h3>
+			<table class="instruction-table">
+				<thead>
+					<tr>
+						<th>Артикул</th>
+						<th>Производитель</th>
+						<th>Название товара</th>
+						<th>Описание</th>
+						<th>Фотография (ссылка)</th>
+						<th>Цена</th>
+						<th>Валюта</th>
+						<th>Вес</th>
+						<th>Ширина</th>
+						<th>Высота</th>
+						<th>Глубина</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>ART-001</td>
+						<td>Компания А</td>
+						<td>Товар 1</td>
+						<td>Описание товара 1</td>
+						<td>https://e.com/</br>*.jpg</td>
+						<td>1500</td>
+						<td>RUB</td>
+						<td>2.5</td>
+						<td>1</td>
+						<td>2</td>
+						<td>2</td>
+					</tr>
+					<tr>
+						<td>ART-002</td>
+						<td>Компания B</td>
+						<td>Товар 2</td>
+						<td>Описание товара 2</td>
+						<td>https://e.com/</br>*.jpg</td>
+
+						<td>25.99</td>
+						<td>USD</td>
+						<td>1.8</td>
+						<td>2</td>
+						<td>4</td>
+						<td>2</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</body>

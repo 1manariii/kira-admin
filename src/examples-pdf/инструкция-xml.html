@@ -1,0 +1,377 @@
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>XML Manual</title>
+
+	<link
+		href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
+		rel="stylesheet"
+	/>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+	<style>
+		body {
+			font-family: "Montserrat", sans-serif;
+			margin: 0;
+			padding: 0 20px;
+		}
+
+		@media print {
+			.page-header {
+				display: block;
+				text-align: center;
+				font-size: 18pt;
+			}
+		}
+
+		@page {
+			size: A4;
+			margin: 20mm;
+			font-family: "Montserrat", sans-serif;
+
+			@bottom-right {
+				font-family: "Montserrat", sans-serif;
+				content: "" counter(page) " - " counter(pages);
+				font-size: 12px;
+				color: #777;
+			}
+		}
+
+		.page-header {
+			text-align: center;
+		}
+
+		h1 {
+			color: #333;
+			position: relative;
+		}
+
+		h1::after {
+			content: "";
+			position: absolute;
+			display: block;
+			width: 100%;
+			height: 2px;
+			bottom: -10px;
+			background-color: #8a7de7;
+		}
+
+		h2,
+		h4 {
+			color: #333;
+			text-align: center;
+		}
+
+		h3 {
+			font-size: 16px;
+		}
+
+		.section {
+			margin-bottom: 20px;
+			border-bottom: 1px solid #ccc;
+		}
+
+		.subsection {
+			margin-left: 20px;
+			border-left: 4px solid #666;
+			padding-left: 10px;
+			margin-top: 10px;
+		}
+
+		.flex-chart {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 50px;
+		}
+
+		.contract-info {
+			margin: 0;
+		}
+
+		.contract-detail {
+			margin: 0;
+		}
+
+		ul {
+			list-style-type: none;
+			padding: 0;
+		}
+
+		li {
+			border-radius: 4px;
+			padding: 15px 20px;
+			margin-bottom: 10px;
+		}
+
+		li:first-child {
+			padding-top: 0;
+		}
+
+		li:last-child {
+			margin-bottom: 0;
+		}
+
+		a {
+			color: #8a7de7;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		.info-block {
+			border-bottom: 1px solid #ddd;
+			font-size: 14px;
+			padding: 5px 0;
+		}
+
+		.info-block:last-child {
+			border-bottom: none;
+		}
+
+		.key-value {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 5px;
+			padding: 2px 0;
+		}
+
+		.key-value.flex-start {
+			justify-content: flex-start;
+			margin-top: 5px;
+			margin-bottom: 6px;
+		}
+
+		.chart-container {
+		}
+
+		.chart-wrapper {
+			display: flex;
+			justify-content: center;
+			max-height: 400px;
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		.chart-wrapper--pie {
+			display: flex;
+			justify-content: center;
+			max-width: 900px;
+			margin: 0 auto;
+			max-height: 350px;
+		}
+
+		/* Стили для таблицы инструкции */
+		.instruction-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 20px 0;
+			font-size: 14px;
+		}
+
+		.instruction-table th,
+		.instruction-table td {
+			border: 1px solid #ddd;
+			padding: 12px;
+			text-align: left;
+		}
+
+		.instruction-table th {
+			background-color: #f2f2f2;
+			font-weight: 600;
+		}
+
+		.instruction-table tr:nth-child(even) {
+			background-color: #f9f9f9;
+		}
+
+		.instruction-table tr:hover {
+			background-color: #f1f1f1;
+		}
+
+		.required-field {
+			color: #d32f2f;
+			font-weight: bold;
+		}
+
+		.optional-field {
+			color: #388e3c;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по XML</h1>
+		<h2>Описание полей</h2>
+	</div>
+
+	<div class="section">
+		<table class="instruction-table">
+			<thead>
+				<tr>
+					<th>Поле</th>
+					<th>Описание</th>
+					<th>Тип данных</th>
+					<th>Обязательность</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>article</td>
+					<td>Артикул</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>name</td>
+					<td>Название</td>
+					<td>string</td>
+					<td class="required-field">Да</td>
+				</tr>
+				<tr>
+					<td>description</td>
+					<td>Описание</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>photo_url</td>
+					<td>Ссылка на фотографию</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>price</td>
+					<td>Цена</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>price.currency</td>
+					<td>Валюта (должна соответствовать трехзначному коду ISO 4217)</td>
+					<td>string</td>
+					<td>Да, если указана цена</td>
+				</tr>
+				<tr>
+					<td>stock_available</td>
+					<td>Количество доступных на складе</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>stock_quantity</td>
+					<td>Количество на складе</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>transit_quantity</td>
+					<td>Количество в транзите</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>manufacturer</td>
+					<td>Название производителя товара</td>
+					<td>string</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>weight</td>
+					<td>Вес</td>
+					<td>float</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>height</td>
+					<td>Высота</td>
+					<td>float</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>width</td>
+					<td>Ширина</td>
+					<td>float</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+				<tr>
+					<td>depth</td>
+					<td>Глубина</td>
+					<td>float</td>
+					<td class="optional-field">Нет</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div style="page-break-before: always"></div>
+
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по XML</h1>
+		<h2>Пример структуры</h2>
+	</div>
+
+	<div class="section">
+		<div class="subsection">
+			<h3>Пример XML-структуры:</h3>
+			<pre><code>&lt;product&gt;
+  &lt;name&gt;Название товара&lt;/name&gt;
+  &lt;article&gt;ART12345&lt;/article&gt;
+  &lt;description&gt;Описание товара&lt;/description&gt;
+  &lt;photo_url&gt;https://example.com/image.jpg&lt;/photo_url&gt;
+  &lt;price currency="RUB"&gt;1999.99&lt;/price&gt;
+  &lt;stock_available&gt;10&lt;/stock_available&gt;
+  &lt;manufacturer&gt;Производитель&lt;/manufacturer&gt;
+  &lt;weight&gt;1.5&lt;/weight&gt;
+  &lt;height&gt;20.0&lt;/height&gt;
+  &lt;width&gt;15.0&lt;/width&gt;
+  &lt;depth&gt;10.0&lt;/depth&gt;
+&lt;/product&gt;</code></pre>
+		</div>
+	</div>
+
+	<div style="page-break-before: always"></div>
+
+	<div class="page-header">
+		<div class="logo-print">
+			<img src="https://kira.pw/media/mailing/logo.png" alt="logo" />
+		</div>
+		<h1>Инструкция по XML</h1>
+		<h2>Примечания</h2>
+	</div>
+
+	<div class="section">
+		<div class="subsection">
+			<h3>Важные замечания:</h3>
+			<ul>
+				<li>
+					Поле <strong>name</strong> является обязательным для всех товаров.
+				</li>
+				<li>
+					Поле <strong>price.currency</strong> обязательно, если указана цена, и
+					должно соответствовать стандарту ISO 4217.
+				</li>
+				<li>
+					Все числовые значения (кроме цены) должны передаваться в виде строк.
+				</li>
+				<li>
+					Размерные параметры (вес, высота, ширина, глубина) указываются в виде
+					чисел с плавающей точкой.
+				</li>
+			</ul>
+		</div>
+	</div>
+</body>

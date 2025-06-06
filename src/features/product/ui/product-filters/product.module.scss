@@ -1,0 +1,116 @@
+.wrapperFilter {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 80px;
+	flex-wrap: wrap;
+	gap: 15px;
+
+	@media (max-width: 480px) {
+		margin-top: 50px;
+		gap: 5;
+	}
+}
+
+.wrapper {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	width: 100%;
+}
+
+.clearFilter {
+	color: #b6b6b6;
+	font-family: Montserrat;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 20px; /* 142.857% */
+	display: flex;
+	align-items: center;
+	// margin-left: auto;
+	gap: 5px;
+	cursor: pointer;
+
+	@media (max-width: 480px) {
+		font-size: 10px;
+	}
+
+	span {
+		font-size: 18px;
+	}
+}
+
+.search {
+	margin-left: auto;
+	color: #b6b6b6;
+	font-family: Montserrat;
+	font-size: 14px;
+	font-style: normal;
+	@media (max-width: 480px) {
+		font-size: 12px;
+	}
+}
+.sort {
+	label {
+		span {
+			white-space: nowrap;
+		}
+	}
+}
+
+.prices {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	.priceName {
+		margin-bottom: 4px;
+		color: #b6b6b6;
+		font-family: Montserrat;
+		font-size: 12px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 125%;
+	}
+}
+
+.warehouse {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+
+	.warehouseItem {
+		border-radius: 5px;
+		border: 1px solid #eee;
+		background: #f2f2f2;
+		box-shadow: 0px 1px 5px 0px rgba(12, 11, 11, 0.03);
+		padding: 5px 10px;
+		margin: 0 15px;
+		white-space: nowrap;
+		font-size: 13px;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		@media screen and (max-width: 480px) {
+			font-size: 10px;
+		}
+		span {
+			color: var(--main-color);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			path,
+			circle {
+				stroke: var(--main-color);
+			}
+		}
+
+		&.active {
+			color: #ffffff;
+			background-color: #1e2321;
+		}
+	}
+}

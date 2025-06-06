@@ -1,0 +1,279 @@
+.footer {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	position: relative;
+
+	@media (max-width: 768px) {
+		height: auto;
+	}
+}
+
+.footer__top {
+	display: grid;
+	grid-template-columns: 350px 1fr 200px;
+	gap: 30px 20px;
+	padding-top: 20px;
+	padding-bottom: 20px;
+
+	@media (max-width: 1200px) {
+		grid-template-columns: 240px 1fr 100px;
+		gap: 20px 15px;
+	}
+
+	@media (max-width: 768px) {
+		grid-template-columns: 1fr 1fr;
+		gap: 15px;
+		padding: 15px 0;
+	}
+}
+
+.footer__right-column {
+	@media (max-width: 768px) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+.footer__logo {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+
+	svg {
+		width: 188px;
+		height: 64px;
+	}
+
+	p {
+		color: var(--main-text);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 15px;
+	}
+
+	@media (max-width: 1200px) {
+		svg {
+			width: 220px;
+			height: 61px;
+		}
+	}
+
+	@media (max-width: 992px) {
+		svg {
+			height: 46px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		//margin-bottom: 10px;
+
+		svg {
+			width: 130px;
+			height: 28px;
+		}
+
+		p {
+			margin-top: 5px;
+			font-size: 8px;
+		}
+	}
+}
+
+.footer__menu {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px 15px;
+	align-content: center;
+
+	@media (max-width: 1920px) and (min-width: 1201px) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	@media (max-width: 1200px) and (min-width: 769px) {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px 15px;
+	}
+
+	@media (max-width: 768px) {
+		gap: 8px 0;
+	}
+}
+
+.footer__menu-left {
+	@media (max-width: 768px) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		padding-left: 10px;
+	}
+}
+
+.footer__menu-right {
+	@media (max-width: 768px) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 10px;
+	}
+}
+
+.footer__menu-item {
+	color: var(--main-text);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 16px;
+	transition: all 0.3s;
+	text-decoration: none;
+
+	@media (max-width: 1200px) {
+		font-size: 14px;
+	}
+
+	@media (max-width: 768px) {
+		font-size: 13px;
+		line-height: 16px;
+		margin-bottom: 5px;
+	}
+
+	&:hover {
+		color: #4e41ab;
+	}
+}
+
+.footer__social {
+	display: grid;
+	grid-template-columns: repeat(2, 40px);
+	grid-template-rows: repeat(2, 40px);
+	gap: 10px;
+	justify-content: flex-start;
+
+	@media (max-width: 768px) {
+		display: flex;
+		margin: 5px 0 10px;
+		gap: 10px;
+		//padding-left: 30px;
+	}
+
+	.social-icon {
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s;
+
+		svg {
+			width: 33px;
+			height: 33px;
+		}
+
+		@media (max-width: 768px) {
+			width: 32px;
+			height: 32px;
+			padding-right: 5px;
+
+			svg {
+				width: 20px;
+				height: 20px;
+			}
+		}
+	}
+}
+
+.footer-bottom {
+	width: 100%;
+}
+
+.footer-bottom__content {
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	min-height: 12px;
+	margin-bottom: 0;
+	padding-bottom: 8px;
+	padding-top: 5px;
+
+	@media (max-width: 768px) {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 10px;
+		padding: 20px 0;
+		align-items: center;
+	}
+	@media (max-width: 420px) {
+		justify-content: flex-start;
+	}
+}
+
+.footer-bottom__bg {
+	position: absolute;
+	left: 18%;
+	top: 72%;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	line-height: 0;
+	max-height: 44px;
+
+	svg {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		vertical-align: bottom;
+		max-width: 100%;
+		display: block;
+	}
+
+	@media (max-width: 768px) {
+		display: none;
+	}
+}
+
+.footer-bottom__copyright,
+.footer-bottom__link {
+	position: relative;
+	z-index: 1;
+	color: var(--secondary-text);
+	font-size: 12px;
+	font-weight: 300;
+	line-height: 16px;
+	margin: 5px 15px 0;
+
+	@media (max-width: 768px) {
+		margin: 3px 0;
+		font-size: 12px;
+		line-height: 16px;
+		text-align: center;
+	}
+
+	span {
+		color: #4e41ab;
+	}
+
+	a {
+		text-decoration: none;
+		color: #222;
+		transition: all 0.3s;
+
+		&:hover {
+			color: #4e41ab;
+		}
+	}
+}
+
+@media (max-width: 1336px) {
+	.footer-bottom {
+		background: #ebf1f8;
+	}
+
+	.footer-bottom__bg {
+		display: none;
+	}
+}

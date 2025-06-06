@@ -1,0 +1,53 @@
+/* Стили для бесконечной карусели с логотипами */
+
+.carousel-container {
+  overflow: hidden !important;
+  position: relative !important;
+  width: 100% !important;
+  // height: 116px;
+  display: flex;
+}
+
+.carousel-track {
+  display: flex !important;
+  animation: scroll 30s linear infinite !important;
+  width: fit-content !important;
+  // gap: 15px !important;
+  align-items: center;
+}
+
+.carousel-track img {
+  flex-shrink: 0 !important;
+  width: 200% !important;
+  object-fit: cover !important;
+  object-position: left;
+  height: 150%;
+}
+
+/* Замедление при наведении */
+.carousel-container:hover .carousel-track {
+  animation-play-state: paused !important;
+}
+
+/* Анимация для бесконечного скролла */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Адаптивность для разных устройств */
+@media (max-width: 768px) {
+  .carousel-track {
+    animation-duration: 20s !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-track {
+    animation-duration: 15s !important;
+  }
+} 

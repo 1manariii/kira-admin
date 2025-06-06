@@ -1,0 +1,1 @@
+export { calculateAverageRating } from './calculateAverageRating';

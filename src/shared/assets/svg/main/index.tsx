@@ -1,0 +1,12 @@
+export { default as Why1JSX } from './why1.svg';
+export { default as Why2JSX } from './why2.svg';
+export { default as Why3JSX } from './why3.svg';
+export { default as Why4JSX } from './why4.svg';
+export { default as Partner1JSX } from './partner1.svg';
+export { default as Partner2JSX } from './partner2.svg';
+export { default as Partner3JSX } from './partner3.svg';
+export { default as Partner4JSX } from './partner4.svg';
+export { default as Partner5JSX } from './partner5.svg';
+export { default as Partner6JSX } from './partner6.svg';
+export { default as Partner7JSX } from './partner7.svg';
+export { default as Partner8JSX } from './partner8.svg';
