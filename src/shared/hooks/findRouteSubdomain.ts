@@ -1,5 +1,3 @@
-import { subDomainRouts } from '../../app/providers/route/subDomainRouts';
-
 const hasMatchingRoute = (router: any, path: string): boolean => {
 	const routes = router.routes || [];
 	return routes.some((route: any) => {

@@ -1,7 +1,4 @@
 import { ProductWrapperFilter } from '../../../../entities/product';
-import {
-	PriceJSX
-} from '../../../../shared/assets/svg/filter';
 
 import { FilterDropdown } from '../../../../entities/suppliers/filter-dropdown';
 import { sortList } from '../../constants';

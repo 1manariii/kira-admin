@@ -1,6 +1,6 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 
-import ru from 'date-fns/locale/ru';
+import { ru } from 'date-fns/locale/ru';
 import { useGetStatistics } from '../../api/useGetStatistics';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
