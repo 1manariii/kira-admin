@@ -95,6 +95,7 @@ export const Input: FC<IPropsInput> = ({
 								inputClass={clsx(value && 'active')}
 							/>
 						) : mask ? (
+							// @ts-ignore
 							<ReactInputMask
 								onBlur={onBlur}
 								required={required}

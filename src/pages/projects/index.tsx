@@ -1,4 +1,4 @@
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 import { ProjectsPage } from '../../widgets/projects';
 
 const Projects = () => {

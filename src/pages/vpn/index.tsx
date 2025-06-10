@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { KiraVpnJSX } from '../../shared/assets/svg/common';
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 import VpnLanding from '../../widgets/vpn-landing';
 
 const VpnPage = () => {

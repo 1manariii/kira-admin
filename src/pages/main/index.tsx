@@ -1,26 +1,39 @@
 import Cookies from 'js-cookie';
-import { useLayoutEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import { Outlet } from 'react-router';
-import { Layout } from '../../shared/ui/layout';
-import { MainLanding } from '../../widgets/main-landing';
+import MainLanding from '../../widgets/main-landing';
+
+const LazyLayout = lazy(() => import('../../shared/ui/layout/index3'))
+const LazyFooter = lazy(() => import('../../widgets/footer/index'))
 
 const Main = () => {
 	const isAuthApp = Cookies.get('kira_login');
 
-	useLayoutEffect(() => {
+	useEffect(() => {
+		if (typeof window === 'undefined') return;
+
 		const appNode = window.document.querySelector('.App');
-		appNode!.classList.add('visible');
+
+		if (appNode) {
+			appNode.classList.add('visible');
+		}
 
 		return () => {
-			appNode!.classList.remove('visible');
+			if (appNode) {
+				appNode.classList.remove('visible');
+			}
 		};
 	}, []);
 
 	return (
-		<Layout isBanner={!isAuthApp}>
+		<div className="App">
+			<LazyLayout isBanner={!isAuthApp} />
 			<Outlet />
-			<MainLanding />
-		</Layout>
+			<main>
+				<MainLanding />
+			</main>
+			<LazyFooter />
+		</div>
 	);
 };
 

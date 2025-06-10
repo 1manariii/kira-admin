@@ -49,7 +49,7 @@ const features = [
 	}
 ];
 
-export const MainLanding = () => {
+const MainLanding = () => {
 	const navigate = useNavigate();
 	const token = Cookies.get('kira_access_token');
 
@@ -112,3 +112,6 @@ export const MainLanding = () => {
 		</div>
 	);
 };
+
+
+export default MainLanding;

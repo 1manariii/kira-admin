@@ -1,6 +1,5 @@
 import { useGetUser, useUpdateUser } from '../profile/api'
-import { useGetCountries, useGetCurrencies, useGetLanguages } from '../utils/api'
-import Cookies from 'js-cookie'
+import { useGetCountries, useGetCurrencies, useGetLanguages } from '../utils/api';
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { URL_SITE } from '../../shared/constants/constants'
@@ -9,6 +8,8 @@ import { ReactSelect } from '../../shared/ui/form/react-select'
 import { tokenParse } from '../../shared/utils'
 import { languagesForGoogleTranslate } from './constants'
 import { changeLanguage } from './help'
+import Cookies from 'js-cookie';
+
 // @ts-ignore
 //TODO обязательно разобраться с ошибкой window is not defined
 // if (window.google && google.translate) {
@@ -47,7 +48,9 @@ export function TranslateWidget() {
           includedLanguages: languagesForGoogleTranslate.map((v) => v.code).join(','),
           // @ts-ignore
           layout:
+            // @ts-ignore
             window.google?.translate?.TranslateElement?.InlineLayout &&
+            // @ts-ignore
             window.google?.translate?.TranslateElement?.InlineLayout.SIMPLE,
         },
         'google_translate_element'

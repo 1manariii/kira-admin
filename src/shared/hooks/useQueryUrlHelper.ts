@@ -41,6 +41,7 @@ export const useQueryUrlHelper = () => {
 					//@ts-ignore
 					result[key].push(numericValue as string);
 				} else {
+					//@ts-ignore
 					result[key] = [result[key] as string, numericValue];
 				}
 			} else if (keysArray?.includes(key)) {
@@ -51,6 +52,7 @@ export const useQueryUrlHelper = () => {
 					?.map(v => (!isNaN(Number(v)) ? Number(v) : v));
 
 				if (Array.isArray(transformValue)) {
+					//@ts-ignore
 					result[key] = transformValue;
 				} else {
 					result[key] = [transformValue];

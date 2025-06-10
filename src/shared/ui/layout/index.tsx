@@ -7,7 +7,7 @@ import React, { FC, PropsWithChildren, useContext, useEffect, useState } from 'r
 import { Link, useNavigate } from 'react-router'
 import CommonContext from 'services/AuthContext'
 import AuthService from '../../services/auth/auth.service'
-import { Footer } from 'widgets/footer'
+import Footer from 'widgets/footer'
 import { Header } from 'widgets/header'
 
 interface IProps extends PropsWithChildren {
@@ -17,7 +17,7 @@ interface IProps extends PropsWithChildren {
   logo?: React.ReactNode
 }
 
-export const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollUp }) => {
+const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollUp }) => {
   const [isOpenMenu, setIsOpenMenu] = useState(false)
   const [isOpenProfile, setIsOpenProfile] = useState(false)
   const [isOpenSettings, setIsOpenSettings] = useState(false)
@@ -162,3 +162,5 @@ export const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, no
     </div>
   )
 }
+
+export default Layout;

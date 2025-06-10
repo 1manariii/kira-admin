@@ -2,7 +2,7 @@ import { useGetStatusPayment } from '../../features/report/api';
 import NotFound from '../not-found';
 import { FC } from 'react';
 import { useQueryParams } from '../../shared/hooks';
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 
 import { OrderStatus } from '../../widgets/order-status';
 

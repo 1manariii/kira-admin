@@ -17,7 +17,6 @@ export default defineConfig(() => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"), // Корень приложения
-      "@react-router": path.resolve(__dirname, "./.react-router"),
       "@app": path.resolve(__dirname, "./src/app"),
       "@assets": path.resolve(__dirname, "./src/assets"),
       "@entities": path.resolve(__dirname, "./src/entities"),
@@ -35,6 +34,6 @@ export default defineConfig(() => ({
     noExternal: ["react-select"],
   },
   server: {
-    port: 3003,
+    port: 3000,
   },
 }));

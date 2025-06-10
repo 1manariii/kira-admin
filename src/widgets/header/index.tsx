@@ -2,11 +2,9 @@ import { FC, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import MainLogo from '../../assets/MainLogo'
 import { CabLogo, ListLogo, SettingsLogo } from '../../entities/header/logos'
-import './Header.scss'
 import Cookies from 'js-cookie'
 import LanguagesFlags from 'features/header/ui/language-flags'
-import 'assets/input.scss'
-import 'shared/ui/form/custom-select/CustomSelect.scss'
+
 interface IProps {
   openMenu?: () => void
   openProfile: () => void

@@ -21,7 +21,7 @@ import './Suppliers.scss';
 import { useGetCountriesRegion } from '../../features/utils/api';
 import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
-import { Layout } from 'root';
+import Layout from 'root';
 
 const defaultFilter = {
   page_size: 30,

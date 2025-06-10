@@ -882,11 +882,11 @@
 		}
 
 		button {
+			height: 58px;
 			@include mixins.md-block {
 				font-size: 12px;
 				grid-column: span 2;
 			}
-			height: 58px;
 		}
 	}
 

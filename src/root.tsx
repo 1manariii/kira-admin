@@ -8,6 +8,11 @@ import './app.css'
 import './app/styles/App.scss'
 import './app/styles/index.scss'
 import './app/styles/variables.css'
+import 'widgets/header/Header.scss'
+import 'assets/input.scss'
+import 'shared/ui/form/custom-select/CustomSelect.scss'
+import 'features/header/ui/language-flags/LanguagesFlags.scss';
+
 import { SuspenseWrapper } from 'app/providers/suspense'
 import { lazy } from 'react'
 

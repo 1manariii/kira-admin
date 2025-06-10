@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet';
 import { Outlet } from 'react-router';
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 import { NotFoundPreview } from '../../widgets/not-found';
 import { Route } from '../../+types/root';
 

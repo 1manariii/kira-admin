@@ -5,14 +5,18 @@ import { axiosInstance } from '../../../../shared/api'
 
 import './Popup.scss'
 
-export const ProfilePopup = ({ isOpen, setIsOpen, data }) => {
+export const ProfilePopup: ({ isOpen, setIsOpen, data }: {
+  isOpen: any;
+  setIsOpen: any;
+  data: any;
+}) => React.JSX.Element = ({ isOpen, setIsOpen, data }) => {
   const [errorData, setErrorData] = useState()
 
   const handlePopupClose = () => {
     setIsOpen(false)
   }
 
-  const subscriptionRequest = async (data) => {
+  const subscriptionRequest: (data: any) => Promise<void> = async (data) => {
     await axiosInstance
       .post('/subscription/request/', data)
       .then((answer) => {
@@ -155,7 +159,11 @@ export const ProfilePopup = ({ isOpen, setIsOpen, data }) => {
   )
 }
 
-export const RequisitesPopup = ({ isOpen, setIsOpen, data }) => {
+export const RequisitesPopup: ({ isOpen, setIsOpen, data }: {
+  isOpen: any;
+  setIsOpen: any;
+  data: any;
+}) => React.JSX.Element = ({ isOpen, setIsOpen, data }) => {
   const handlePopupClose = () => {
     setIsOpen(false)
   }

@@ -7,7 +7,6 @@ import { useOutsideClick } from '../../../../shared/hooks';
 import { useIsMobile } from '../../../../shared/hooks/useIsMobile';
 import { footerLink } from '../../../../widgets/footer';
 import { SmartLink } from '../../../../shared/ui/smart-link';
-import './LanguagesFlags.scss';
 
 interface IProps {
 	openSettings: any;

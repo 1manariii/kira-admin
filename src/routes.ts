@@ -2,6 +2,7 @@ import { type RouteConfig, route } from "@react-router/dev/routes";
 
 export default [
   route("", "routes/main.tsx"),
+  route("test", "routes/test.tsx"),
   // route("main", "routes/main.tsx"),
   // route("ref/:id", "routes/main.tsx"),
   route("search", "routes/search.tsx"),

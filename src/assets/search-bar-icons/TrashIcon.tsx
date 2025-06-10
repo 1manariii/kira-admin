@@ -10,7 +10,7 @@ export const TrashIcon = () => {
             fill='none'
             preserveAspectRatio='none'
         >
-            <g clip-path='url(#clip0_1_5424)'>
+            <g clipPath='url(#clip0_1_5424)'>
                 <path
                     d='M9.28564 2.85672C9.75352 1.6083 11.016 0.713867 12.4999 0.713867C13.9839 0.713867 15.2463 1.6083 15.7142 2.85672'
                     stroke='#6E6E6F'

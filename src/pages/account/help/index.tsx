@@ -1,4 +1,4 @@
-import { Layout } from 'shared/ui/layout';
+import Layout from 'shared/ui/layout';
 import ProfileHelp from 'widgets/user-profile/help';
 import ProfileNav from 'widgets/user-profile/navigation';
 
