@@ -7,7 +7,7 @@ import React, { FC, PropsWithChildren, useContext, useEffect, useState } from 'r
 import { Link, useNavigate } from 'react-router'
 import CommonContext from '../../../services/AuthContext'
 import AuthService from '../../services/auth/auth.service'
-import { Footer } from '../../../widgets/footer'
+import Footer from '../../../widgets/footer'
 interface IProps extends PropsWithChildren {
   isOtherDomain?: boolean
   isBanner?: boolean

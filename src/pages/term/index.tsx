@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 
 const Term = () => {
 	const webSite = import.meta.env.REACT_APP_WEB_SITE || 'https://kira.pw/docs';

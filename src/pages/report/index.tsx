@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { KiraDosieJSX } from '../../shared/assets/svg/common';
-import { Layout } from '../../shared/ui/layout';
+import Layout from '../../shared/ui/layout';
 import ReportPage from '../../widgets/reports';
 
 const Report = () => {

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Layout } from '../../../shared/ui/layout';
+import Layout from '../../../shared/ui/layout';
 import SuppliersDetail from '../../../widgets/suppliers/[id]';
 
 interface IProps {

@@ -1,4 +1,4 @@
-import { Layout } from '../../shared/ui/layout'
+import Layout from '../../shared/ui/layout'
 import PartnerPage from '../../widgets/partner'
 
 const Partner = () => {

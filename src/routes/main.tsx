@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import Main from 'pages/main';
 
 export function meta({ }: Route.MetaArgs) {
 	return [
@@ -10,17 +10,15 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export async function loader({ params }: Route.LoaderArgs) {
-  return { id: params.id };
+	return { id: params.id };
 }
 
-const LazyMain = lazy(() => import('../pages/main/index'))
-
-export default function Main({
-  params,
+export default function MainPage({
+	params,
 }: Route.ComponentProps) {
 	return (
 		<SuspenseWrapper>
-			<LazyMain />
+			<Main />		
 		</SuspenseWrapper>
 	);
 };

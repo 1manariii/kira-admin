@@ -34,6 +34,6 @@ export default defineConfig(() => ({
     noExternal: ["react-select"],
   },
   server: {
-    port: 3003,
+    port: 3000,
   },
 }));

@@ -1,4 +1,4 @@
-import { Layout } from 'shared/ui/layout';
+import Layout from 'shared/ui/layout';
 import ProfileChat from 'widgets/chat/profile-chat';
 import ProfileNav from 'widgets/user-profile/navigation';
 

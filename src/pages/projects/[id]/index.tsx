@@ -1,4 +1,4 @@
-import { Layout } from '../../../shared/ui/layout'
+import Layout from '../../../shared/ui/layout'
 import React, { FC } from 'react'
 import ProjectPage from '../../../widgets/projects/[id]'
 

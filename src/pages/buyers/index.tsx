@@ -1,5 +1,5 @@
 import React from 'react'
-import { Layout } from '../../shared/ui/layout'
+import Layout from '../../shared/ui/layout'
 import Buyers from 'widgets/buyers'
 
 const BuyersPage = () => {

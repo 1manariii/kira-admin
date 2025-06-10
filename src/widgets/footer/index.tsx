@@ -108,7 +108,8 @@ export const socialIcons = [
 	}
 ];
 
-export const Footer: FC<IProps> = ({ isOtherDomain }) => {
+const Footer: FC<IProps> = ({ isOtherDomain }) => {
+	const isMobile = useIsMobile(700)
 	const currentDate = new Date().getFullYear();
 
 	// Разделяем ссылки на две группы для мобильной версии
@@ -119,7 +120,7 @@ export const Footer: FC<IProps> = ({ isOtherDomain }) => {
 		<footer className='footer'>
 			<div className='container'>
 				<div className='footer__top'>
-					{window.innerWidth < 700 ? (
+					{!isMobile ? (
 						<>
 							{/* Левая колонка с меню */}
 							<div className='footer__menu footer__menu-left'>
@@ -359,3 +360,5 @@ export const Footer: FC<IProps> = ({ isOtherDomain }) => {
 		</footer>
 	);
 };
+
+export default Footer;
