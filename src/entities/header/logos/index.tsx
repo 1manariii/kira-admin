@@ -232,7 +232,7 @@ export const ExcelLogo = () => {
 			fill='none'
 			preserveAspectRatio='none'
 		>
-			<g clip-path='url(#clip0_1_5498)'>
+			<g clipPath='url(#clip0_1_5498)'>
 				<path
 					d='M10 6.66699L10 13.3337M10 13.3337L12.5 10.8337M10 13.3337L7.5 10.8337'
 					stroke='#8A7DE7'

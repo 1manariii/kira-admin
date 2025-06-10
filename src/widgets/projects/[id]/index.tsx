@@ -314,7 +314,7 @@ const ProjectPage:FC<IProps> = (param) => {
 										viewBox='0 0 16 16'
 										fill='none'
 									>
-										<g clip-path='url(#clip0_506_15753)'>
+										<g clipPath='url(#clip0_506_15753)'>
 											<path
 												d='M8 5.33301L8 10.6663M8 10.6663L10 8.66634M8 10.6663L6 8.66634'
 												stroke='#333333'

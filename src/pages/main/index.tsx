@@ -26,7 +26,6 @@ const Main = () => {
 	}, []);
 
 	return (
-
 		<div className="App">
 			<LazyLayout isBanner={!isAuthApp} />
 			<Outlet />
@@ -35,7 +34,6 @@ const Main = () => {
 			</main>
 			<LazyFooter />
 		</div>
-
 	);
 };
 
