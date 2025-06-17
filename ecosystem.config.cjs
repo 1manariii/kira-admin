@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "kira-front-dosie",
+      name: "kira-front-main",
       script: "npm",
       args: "run start",
       interpreter: "none",
