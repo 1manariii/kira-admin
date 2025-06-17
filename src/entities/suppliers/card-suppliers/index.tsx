@@ -6,6 +6,7 @@ import { useAlertMessage } from '../../../shared/hooks';
 import { TCompany, TSupplier, TUtils } from '../../../shared/services/types';
 import { BlurInfo } from '../../../shared/ui/blur-info';
 import { Rating } from '../../../shared/ui/rating';
+import { Link } from 'react-router';
 
 interface IProps {
 	data: TSupplier.Data;
@@ -58,10 +59,7 @@ export const CardSuppliers: FC<IProps> = ({
 	return (
 		<div className='suppliers-item'>
 			<div className='suppliers-item__card'>
-				<div
-					style={{ cursor: 'pointer' }}
-					onClick={() => onNavigatePartner(data)}
-				>
+				<Link to={`/suppliers/${data.slug}`}>
 					<div className='suppliers-item__top'>
 						<div className='suppliers-item__logo'>
 							{data.logo ? (
@@ -102,7 +100,7 @@ export const CardSuppliers: FC<IProps> = ({
 					<div className='suppliers-item__rating'>
 						<Rating count={Number(data?.rating)} />
 					</div>
-				</div>
+				</Link>
 
 				<div style={{ position: 'relative', marginBottom: 10 }}>
 					{/* <BlurInfo

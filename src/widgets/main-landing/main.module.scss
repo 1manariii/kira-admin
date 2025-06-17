@@ -447,7 +447,8 @@
 		justify-content: space-between;
 		position: relative;
 		min-height: 350px;
-
+		transition: all 0.3s ease 0s;
+		
 		@include mixins.lg-block {
 			min-height: 195px;
 		}
@@ -456,7 +457,6 @@
 		// 	grid-template-columns: 1fr;
 		// }
 
-		transition: all 0.3s ease 0s;
 		@media (any-hover: hover) {
 			&:hover {
 				transform: translateY(-20px);
@@ -677,6 +677,7 @@
 				}
 				.item {
 					.name {
+						font-size: 22px;
 						b {
 							font-size: 38px;
 							font-weight: 600;
@@ -689,7 +690,6 @@
 							}
 						}
 
-						font-size: 22px;
 
 						@include mixins.lg-block {
 							font-size: 20px;

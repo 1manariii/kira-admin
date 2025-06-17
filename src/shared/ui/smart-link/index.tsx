@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Link, To } from 'react-router';
+import { NavLink, To } from 'react-router';
 import { getFullUrlForRoute } from '../../hooks/findRouteSubdomain';
 import { useDomainTransition } from '../transition-loader';
 import Cookies from 'js-cookie';
@@ -28,14 +28,14 @@ export const SmartLink = ({
 
 	if (typeof to === 'number') {
 		return (
-			<Link
+			<NavLink
 				to={to as unknown as To}
 				className={className}
 				onClick={onClick}
 				{...rest}
 			>
 				{children} 
-			</Link>
+			</NavLink>
 		);
 	}
 
@@ -79,9 +79,9 @@ export const SmartLink = ({
 		to.startsWith('tel:')
 	) {
 		return (
-			<Link to={to} className={className} onClick={onClick} {...rest}>
+			<NavLink to={to} className={className} onClick={onClick} {...rest}>
 				{children}
-			</Link>
+			</NavLink>
 		);
 	}
 
@@ -108,8 +108,8 @@ export const SmartLink = ({
 	};
 
 	return (
-		<Link to={to} className={className} onClick={handleClick} {...rest}>
+		<NavLink to={to} className={className} onClick={handleClick} {...rest}>
 			{children} 
-		</Link>
+		</NavLink>
 	);
 };

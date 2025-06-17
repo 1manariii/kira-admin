@@ -229,7 +229,7 @@ export const ServicesKira = () => {
 									<div className={styles.list}>
 										{item.items.map(item => {
 											return (
-												<div className={styles.item}>
+												<div className={styles.item} key={item.name}>
 													<div className={styles.itemIcon}>{item.icon}</div>
 													<div className={styles.itemName}>{item.name}</div>
 												</div>

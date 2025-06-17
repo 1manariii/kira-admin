@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import '../widgets/products/ProductPage.scss'
 
 export function meta({ }: Route.MetaArgs) {
     return [

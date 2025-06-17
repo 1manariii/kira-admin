@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { NavLink } from 'react-router'
 import MainLogo from '../../assets/MainLogo'
 import { CabLogo, ListLogo, SettingsLogo } from '../../entities/header/logos'
 import Cookies from 'js-cookie'
@@ -44,7 +44,7 @@ export const Header: FC<IProps> = ({
             <SettingsLogo turnSettings={openSettings} />
           </div>
 
-          <Link
+          <NavLink
             to={token && !isSubDomain ? '/search' : '/'}
             className="main-logo-link"
             onClick={onCloseSettings}
@@ -52,7 +52,7 @@ export const Header: FC<IProps> = ({
             <div className={'main-logo'}>
               {logo || <MainLogo />}
             </div>
-          </Link>
+          </NavLink>
 
           <div className="logos">
             <ListLogo isOtherDomain={isOtherDomain} />
