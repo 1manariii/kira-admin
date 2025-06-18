@@ -16,7 +16,7 @@ import { useAuthActions } from '../../../features/auth/api';
 import { useGetUser } from '../../../features/profile/api/useGetUser';
 import { useGetTariff } from '../../../features/tariff/api/useGetTariff';
 import { FC, useContext, useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation, To } from 'react-router';
+import { NavLink, useLocation, To } from 'react-router';
 import CommonContext from '../../../services/AuthContext';
 import { useAlertMessage } from '../../../shared/hooks';
 import { useIsMobile } from '../../../shared/hooks/useIsMobile';
@@ -157,49 +157,49 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 			<div className={clsx('profile', isShowNav && 'hidden')}>
 				<ToggleMobNavButton isShowNav={isShowNav} onClick={onClickButton} />
 				<nav className={isShowNav ? 'show' : ''}>
-					<SmartNavLink to='profile' onClick={onClickButton}>
+					<NavLink to='/account/profile' onClick={onClickButton}>
 						<UserIcon />
 						<span>Профиль</span>
-					</SmartNavLink>
-					<SmartNavLink to='tariffs' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/tariffs' onClick={onClickButton}>
 						<TariffsIcon />
 						<span>Тарифы и оплата</span>
-					</SmartNavLink>
-					<SmartNavLink to='employees' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/employees' onClick={onClickButton}>
 						<EmployeesIcon />
 						<span>Сотрудники</span>
-					</SmartNavLink>
-					<SmartNavLink to='password-change' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/password-change' onClick={onClickButton}>
 						<PasswordIcon />
 						<span>Смена пароля</span>
-					</SmartNavLink>
-					<SmartNavLink to='help' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/help' onClick={onClickButton}>
 						<HelpIcon />
 						<span>Помощь</span>
-					</SmartNavLink>
-					<SmartNavLink to='chat' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/chat' onClick={onClickButton}>
 						<ChatIcon />
 						<span>Чат поддержки</span>
-					</SmartNavLink>
-					<SmartNavLink to='agent' onClick={onClickButton}>
+					</NavLink>
+					<NavLink to='/account/agent' onClick={onClickButton}>
 						<PartnerIcon />
 						<span>Стать агентом</span>
-					</SmartNavLink>
+					</NavLink>
 
-					<SmartNavLink to='supplier' onClick={onClickButton}>
+					<NavLink to='/account/supplier' onClick={onClickButton}>
 						<PartnerIcon />
 						<span>Стать поставщиком</span>
-					</SmartNavLink>
+					</NavLink>
 
-					<SmartNavLink to='sources-statistics' onClick={onClickButton}>
+					<NavLink to='/account/sources-statistics' onClick={onClickButton}>
 						<SourcesStatisticsIcon />
 						<span>Загрузить товары</span>
-					</SmartNavLink>
+					</NavLink>
 
-					<SmartNavLink to='request-suppliers' onClick={onClickButton}>
+					<NavLink to='/account/request-suppliers' onClick={onClickButton}>
 						<RequestSuppliersIcon />
 						<span>Запросы агентам</span>
-					</SmartNavLink>
+					</NavLink>
 				</nav>
 
 				<div
