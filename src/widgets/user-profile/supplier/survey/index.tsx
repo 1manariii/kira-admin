@@ -337,7 +337,6 @@ const ProfilePartnersSurvey: FC<IProps> = ({ defaultData, methods }) => {
 							control={control}
 							options={supplierOptions}
 							name='distributors'
-							rules={{ required: 'Обязательное поле для заполнения' }}
 							placeholder=''
 							error={errors}
 						/>

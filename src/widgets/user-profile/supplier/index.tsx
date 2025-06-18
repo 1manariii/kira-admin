@@ -1,25 +1,26 @@
-import { FirstNumber, SecondNumber, ThirdNumber } from '../../../assets/Numbers';
-import { PartnerPermissionModal } from '../../../entities/partners/permission-modal';
-import VerificationStatus from '../../../entities/partners/verification-status';
-import { useCompanyTypes } from '../../../features/company/api';
-import { usePartnersActions } from '../../../features/partners/api/usePartnersActions';
-import { useGetUser } from '../../../features/profile/api/useGetUser';
+import { FirstNumber, SecondNumber, ThirdNumber } from 'assets/Numbers';
+import { PartnerPermissionModal } from 'entities/partners/permission-modal';
+import VerificationStatus from 'entities/partners/verification-status';
+import { useCompanyTypes } from 'features/company/api';
+import { usePartnersActions } from 'features/partners/api/usePartnersActions';
+import { useGetUser } from 'features/profile/api/useGetUser';
 import {
 	useMySupplierDetail,
 	useSuppliersActions
-} from '../../../features/suppliers/api';
-import { useGetTariff } from '../../../features/tariff/api/useGetTariff';
+} from 'features/suppliers/api';
+import { useGetTariff } from 'features/tariff/api/useGetTariff';
 import { useState } from 'react';
 import { FieldValues, useForm } from 'react-hook-form';
-import { useAlertMessage } from '../../../shared/hooks';
-import { TSupplier } from '../../../shared/services/types';
-import Dropdown from '../../../shared/ui/dropdown';
-import { FormWrapper } from '../../../shared/ui/form/form-wrapper';
-import { tokenParse } from '../../../shared/utils';
-import './ProfilePartners.scss';
+import { useAlertMessage } from 'shared/hooks';
+import { TSupplier } from 'shared/services/types';
+import Dropdown from 'shared/ui/dropdown';
+import { FormWrapper } from 'shared/ui/form/form-wrapper';
+import { tokenParse } from 'shared/utils';
 import ProfilePartnersCapacities from './capacities';
 import ProfilePartnersSurvey from './survey';
 import ProfilePartnersTerms from './terms';
+import './ProfilePartners.scss';
+import 'features/profile/ui/info/profile/ProfileInfo.scss'
 
 const partnerListAccess = [
 	`Поставщик`,

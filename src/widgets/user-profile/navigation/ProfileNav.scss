@@ -405,12 +405,11 @@
 		gap: 10px;
 
 		svg {
+			width: 25px;
+			height: auto;
 			* {
 				stroke: #fff;
 			}
-
-			width: 25px;
-			height: auto;
 		}
 	}
 
