@@ -179,7 +179,7 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 							</div>
 							<div className={isPartner ? '' : 'partner-information__cities'} style={!isPartner ? {
 								display: 'grid',
-								gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+								gridTemplateColumns: 'repeat(auto-fill, minmax(' + isMobile ? 200 : 300 + 'px, 1fr))',
 								gap: '20px'
 							} : {
 								display: 'flex',
