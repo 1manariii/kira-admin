@@ -158,7 +158,7 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
     const filtersToApply = {
       ...stagedFilter,
       page_size: defaultFilter.page_size,
-      search: searchValue || undefined
+      search: typeof searchValue === 'string' ? searchValue.trim() : searchValue || undefined
     };
 
     // Проверяем что все массивы фильтров валидны
