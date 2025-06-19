@@ -59,7 +59,7 @@ export const CardSuppliers: FC<IProps> = ({
 	return (
 		<div className='suppliers-item'>
 			<div className='suppliers-item__card'>
-				<Link to={`/suppliers/${data.slug}`}>
+				<Link to={`/suppliers/${data.slug}`} style={{ textDecoration: 'none', cursor: 'pointer' }}>
 					<div className='suppliers-item__top'>
 						<div className='suppliers-item__logo'>
 							{data.logo ? (
