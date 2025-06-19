@@ -396,7 +396,9 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 												</li>
 												<li>
 													<MdOutlineDiscount color='#8A7DE7' />
-													Кол-во товаров: {reFormatNum(data?.count_product)}
+													Кол-во товаров: 
+													{isMobile && <br />}
+													{reFormatNum(data?.count_product)}
 												</li>
 											</ul>
 										</div>
