@@ -1,9 +1,11 @@
-import '../../../../assets/Numbers';
+import 'assets/Numbers';
 import 'assets/input.scss';
 
 import { useGetTariff } from '../../../tariff/api/useGetTariff';
 import { useState } from 'react';
 import './SourcesStatistics.scss';
+import 'features/auth/ui/AuthForm.scss'
+import 'features/profile/ui/info/profile/ProfileInfo.scss'
 import { useRoleUser } from '../../../../shared/hooks';
 import DownloadMethod from './DownloadMethod';
 import StatisticsDiagram from './StatisticsDiagram';

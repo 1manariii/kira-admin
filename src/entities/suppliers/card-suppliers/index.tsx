@@ -1,12 +1,12 @@
 import { FC, useContext, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import CommonContext from '../../../services/AuthContext';
-import { URL_SITE } from '../../../shared/constants/constants';
-import { useAlertMessage } from '../../../shared/hooks';
-import { TCompany, TSupplier, TUtils } from '../../../shared/services/types';
-import { BlurInfo } from '../../../shared/ui/blur-info';
-import { Rating } from '../../../shared/ui/rating';
+import CommonContext from 'services/AuthContext';
+import { URL_SITE } from 'shared/constants/constants';
+import { useAlertMessage } from 'shared/hooks';
+import { TCompany, TSupplier, TUtils } from 'shared/services/types';
+import { Rating } from 'shared/ui/rating';
 import { Link } from 'react-router';
+import 'widgets/user-profile/partner/survey/ProfilePartnersSurvey.scss'
 
 interface IProps {
 	data: TSupplier.Data;
@@ -59,7 +59,7 @@ export const CardSuppliers: FC<IProps> = ({
 	return (
 		<div className='suppliers-item'>
 			<div className='suppliers-item__card'>
-				<Link to={`/suppliers/${data.slug}`}>
+				<Link to={`/suppliers/${data.slug}`} style={{textDecoration: 'none', color: 'black'}}>
 					<div className='suppliers-item__top'>
 						<div className='suppliers-item__logo'>
 							{data.logo ? (

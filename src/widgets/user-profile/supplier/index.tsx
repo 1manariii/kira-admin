@@ -21,6 +21,7 @@ import ProfilePartnersSurvey from './survey';
 import ProfilePartnersTerms from './terms';
 import './ProfilePartners.scss';
 import 'features/profile/ui/info/profile/ProfileInfo.scss'
+import 'widgets/user-profile/partner/survey/ProfilePartnersSurvey.scss'
 
 const partnerListAccess = [
 	`Поставщик`,

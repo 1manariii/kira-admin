@@ -4,6 +4,8 @@ import { Controller } from 'react-hook-form';
 import ReactInputMask from 'react-input-mask';
 import PhoneInput from 'react-phone-input-2';
 import { IPropsInput } from '../types';
+import 'features/auth/ui/login/LoginForm.scss'
+
 export const Input: FC<IPropsInput> = ({
 	error,
 	required,

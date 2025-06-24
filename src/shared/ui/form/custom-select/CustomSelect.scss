@@ -524,6 +524,14 @@
 	display: none !important;
 }
 
+.profilecompany-form .multi-select-stroke__multi-value__remove {
+  display: flex !important;
+  z-index: 5;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
 .multi-select-stroke__value-container--has-value {
 	padding-top: 25px !important;
 	padding-bottom: 10px;

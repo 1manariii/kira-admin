@@ -1,6 +1,6 @@
 import { IoArrowDownSharp, IoArrowUpSharp } from 'react-icons/io5';
-import { useValueCurrency } from '../../shared/hooks';
-
+import { useValueCurrency } from 'shared/hooks';
+import 'widgets/products/ProductPage.scss'
 export const CurrencyBlock = () => {
 	const { getCountCurrency, currenciesExchange, getChangePercent, currency } =
 		useValueCurrency();
