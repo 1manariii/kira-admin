@@ -47,7 +47,7 @@ export const warehouseList = [
 export const sortList = [
 	{
 		name: 'По дате обновления',
-		id: 'updated_at'
+		id: '-updated_at'
 	},
 	{
 		name: 'По возрастанию цены',

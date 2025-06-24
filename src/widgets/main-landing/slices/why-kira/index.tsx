@@ -4,7 +4,7 @@ import styles from '../../main.module.scss'
 export const WhyKira = () => {
 	const dataList = [
 		{
-			title: 'Сеть проверенных агентов',
+			title: 'Сеть проверенных поставщиков',
 			items: [
 				'Предварительная верификация поставщиков',
 				'Рейтинги и отзывы',
