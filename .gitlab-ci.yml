@@ -13,6 +13,7 @@ front-deploy-staging:
 
 front-deploy-main:
   stage: deploy
+
   script:
     - source ~/front-deploy-main.sh
   tags:
