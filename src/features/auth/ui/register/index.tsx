@@ -170,7 +170,7 @@ const RegisterForm = () => {
 
 					<div>
 						<span>Уже зарегистрированы? </span>
-						<Link className='reset-password' to={'/login'}>
+						<Link className='reset-password' to={'/login/'}>
 							Войти
 						</Link>
 					</div>

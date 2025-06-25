@@ -4,8 +4,8 @@ import { SuspenseWrapper } from 'app/providers/suspense';
 
 export function meta({ }: Route.MetaArgs) {
     return [
-        { title: "KIRA | B2B маркетплейс для дистрибьюторов и производителей" },
-        { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
+        { title: "Каталог агентов на KIRA | B2B маркетплейс" },
+        { name: "description", content: "Каталог агентов России. Посреднические услуги от поставщика к покупателю. Содействие в логистике и доставке." },
     ];
 }
 const LazyAgents = lazy(() => import('../pages/suppliers/index'))

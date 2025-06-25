@@ -323,7 +323,7 @@ const ProfileInfoCompany: FC<IProps> = ({ companyInfo }) => {
 							/>
 							<p>
 								Нажав кнопку сохранить вы даете согласие на обработку{' '}
-								<Link target='_blank' to='/privacy_policy'>
+								<Link target='_blank' to='/privacy_policy/'>
 									персональных данных
 								</Link>{' '}
 								и подтверждаете, что вы совершеннолетний

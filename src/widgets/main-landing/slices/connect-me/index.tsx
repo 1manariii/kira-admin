@@ -58,7 +58,7 @@ export const ConnectMe = () => {
 									</div>
 									<p>
 										Нажимая на кнопку, я соглашаюсь c{' '}
-										<Link target={'_blank'} to={'/privacy_policy'}>
+										<Link target={'_blank'} to={'/privacy_policy/'}>
 											политикой конфиденциальности
 										</Link>{' '}
 										и на обработку персональных данных

@@ -168,7 +168,7 @@ const ProjectsAction: FC<IProps> = ({ project_data, companyUsersData, onChangeIs
 									<div className='employee-empty'>
 										Необходимо приобрести
 										<br />
-										<Link to={'/account/tariffs'}> подходящий тариф</Link>
+										<Link to={'/account/tariffs/'}> подходящий тариф</Link>
 									</div>
 								) : companyUsersData?.length ? (
 									companyUsersData.map(i => {
@@ -181,7 +181,7 @@ const ProjectsAction: FC<IProps> = ({ project_data, companyUsersData, onChangeIs
 								) : (
 									<div className='employee-empty'>
 										<p>У вас нет сотрудников.</p>
-										<Link to={'/account/employees'}>Добавить сотрудников</Link>
+										<Link to={'/account/employees/'}>Добавить сотрудников</Link>
 									</div>
 								)}
 							</div>

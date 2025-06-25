@@ -82,7 +82,7 @@ const DescriptionStatus: FC<IProps> = ({ status }) => {
 		return (
 			<span>
 				Мы не смогли проверить указанные вами данные.{' '}
-				<Link to={'/account/chat'}>
+				<Link to={'/account/chat/'}>
 					<br />
 					Свяжитесь с поддержкой
 				</Link>{' '}
@@ -94,7 +94,7 @@ const DescriptionStatus: FC<IProps> = ({ status }) => {
 		<span>
 			В течении 24 часов наши специалисты проверят ваши данные. Если у вас
 			возникнут вопросы, вы можете{' '}
-			<Link to={'/account/chat'}>написать в поддержку.</Link>
+			<Link to={'/account/chat/'}>написать в поддержку.</Link>
 		</span>
 	);
 };

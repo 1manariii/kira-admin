@@ -541,7 +541,7 @@ const ProjectPage:FC<IProps> = (param) => {
 
 															<Link
 																className='distributor-col'
-																to={`/suppliers/${i.supplier.slug}`}
+																to={`/suppliers/${i.supplier.slug}/`}
 															>
 																{i.supplier.name}
 															</Link>
@@ -701,7 +701,7 @@ const ProjectPage:FC<IProps> = (param) => {
 															</div>
 															<Link
 																className='distributor-col'
-																to={`/suppliers/${i.supplier.slug}`}
+																to={`/suppliers/${i.supplier.slug}/`}
 															>
 																{i.supplier.name}
 															</Link>

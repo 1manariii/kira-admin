@@ -82,7 +82,7 @@ const LoginForm = () => {
 					/>
 
 					<div className='form-tooltip'>
-						<Link className='reset-password' to={'/recovery'}>
+						<Link className='reset-password' to={'/recovery/'}>
 							Восстановить
 						</Link>
 

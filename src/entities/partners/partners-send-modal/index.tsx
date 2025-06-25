@@ -26,7 +26,7 @@ export const PartnersSendModal: FC<IProps> = ({ isOpen, onClose }) => {
 				<div className='requisites-popup-content'>
 					<div className={'requisites-popup-list-item'}>
 						Посмотреть активные заявки и срок ответа на запрос можно в{' '}
-						<Link to={'/account/request-suppliers'}>личном кабинете</Link>{' '}
+						<Link to={'/account/request-suppliers/'}>личном кабинете</Link>{' '}
 					</div>
 
 					<div className={'requisites-popup-list-item'}></div>

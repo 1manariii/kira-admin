@@ -79,7 +79,7 @@ export const ListPartners: FC<IProps> = ({ data, title }) => {
 										className='supplier-partner__logo'
 									/>
 								) : (
-									<Link to={`/suppliers/${item.slug}`}>
+									<Link to={`/suppliers/${item.slug}/`}>
 										<img
 											loading='lazy'
 											alt={item?.name}
@@ -91,7 +91,7 @@ export const ListPartners: FC<IProps> = ({ data, title }) => {
 							</>
 						) : (
 							<Link
-								to={`/suppliers/${item.name}`}
+								to={`/suppliers/${item.name}/`}
 								className='supplier-partner__link'
 							>
 								{item.name}

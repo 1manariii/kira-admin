@@ -154,7 +154,7 @@ export const TableMobile: FC<IProps> = ({
 
 											<Link
 												className='distributor-col'
-												to={`/suppliers/${i?.supplier?.slug}`}
+												to={`/suppliers/${i?.supplier?.slug}/`}
 											>
 												{i.supplier.name}
 											</Link>

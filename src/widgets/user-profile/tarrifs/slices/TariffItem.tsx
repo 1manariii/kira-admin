@@ -126,7 +126,7 @@ export const TariffItem: FC<IProps> = ({
 					)}
 				</div>
 				<div className='tariff__more'>
-					<Link to='/account/chat'>
+					<Link to='/account/chat/'>
 						Узнать подробнее
 						<i>
 							<svg

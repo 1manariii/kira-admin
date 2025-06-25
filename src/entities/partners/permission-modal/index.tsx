@@ -35,7 +35,7 @@ export const PartnerPermissionModal: FC<IProps> = ({
 							))}
 						</p>
 						<button type='button' className='btn' onClick={onClose}>
-							<Link to={'/account/tariffs'}>Тарифы и оплата</Link>
+							<Link to={'/account/tariffs/'}>Тарифы и оплата</Link>
 						</button>
 					</div>
 				</div>

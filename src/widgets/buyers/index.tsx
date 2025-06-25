@@ -320,7 +320,7 @@ const Buyers = () => {
 						</div>
 						<h2>Начните работать прямо сейчас</h2>
 						<div className='banner-support__btn'>
-							<Link to={authState ? '/account/profile' : '/register/'}>
+							<Link to={authState ? '/account/profile/' : '/register/'}>
 								Зарегистрироваться
 							</Link>
 						</div>

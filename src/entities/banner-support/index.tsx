@@ -23,7 +23,7 @@ const BannerSupport = () => {
 					свяжитесь с поддержкой.
 				</p>
 				<div className='banner-support__btn'>
-					<Link to='/account/chat'>Написать в поддержку </Link>
+					<Link to='/account/chat/'>Написать в поддержку </Link>
 				</div>
 			</div>
 		</div>
