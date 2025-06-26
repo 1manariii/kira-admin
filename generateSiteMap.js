@@ -5,7 +5,8 @@ const routes = [
 	'/',
 	'/for-buyers/',
 	'/for-suppliers/',
-	'/for-agent/'
+	'/for-agent/',
+    '/test/'
 ];
 
 const sitemapStream = new SitemapStream({
@@ -16,6 +17,8 @@ routes.forEach(route => {
 	sitemapStream.write({ url: route, changefreq: 'daily', priority: 0.5 });
 });
 
+
+// Test
 sitemapStream.end();
 streamToPromise(sitemapStream)
 	.then(data => {
