@@ -6,6 +6,7 @@ export function meta({ }: Route.MetaArgs) {
     return [
         { title: "KIRA | B2B маркетплейс - площадка для поставщиков и производителей" },
         { name: "description", content: "Разместите прайс-лист компании на портале оптово-розничных поставщиков и производителей России и стран СНГ  KIRA | B2B маркетплейс" },
+        { name: "robots", value: 'all' }
     ];
 }
 

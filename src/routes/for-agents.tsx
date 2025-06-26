@@ -6,6 +6,7 @@ export function meta({ }: Route.MetaArgs) {
     return [
         { title: "KIRA | B2B маркетплейс - сервис для агентов и посредников" },
         { name: "description", content: "Разместите предложения по агентскому сопровождению бизнеса на портале поставщиков и производителей России и стран СНГ  KIRA | B2B маркетплейс" },
+        { name: "robots", value: 'all' }
     ];
 }
 const LazyForAgents = lazy(() => import('../pages/for-partners/index'))
