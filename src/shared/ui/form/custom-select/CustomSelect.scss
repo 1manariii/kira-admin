@@ -510,9 +510,9 @@
 	line-height: 17px !important;
 	padding: 0 !important;
 
-	&::after {
-		content: ',';
-	}
+	// &::after {
+	// 	content: ',';
+	// }
 }
 
 .multi-select-stroke__multi-value:nth-last-child(-n + 2)
