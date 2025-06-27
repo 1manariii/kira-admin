@@ -151,7 +151,7 @@ export const ServicesKira = () => {
 				{dataList.map(item => {
 					return (
 						<div key={item.bigTitle} className={styles.card}>
-							{isMobile && (
+							{window && isMobile && (
 								<>
 									<>
 										<div className={styles.row}>
