@@ -65,18 +65,18 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 		}
 	};
 
-	// useEffect(() => {
-	// 	const appNode = window.document.querySelector('.App');
+	useEffect(() => {
+		const appNode = window.document.querySelector('.App');
 
-	// 	if (isShowNav && isMobile) {
-	// 		appNode!.classList.add('hidden');
-	// 	} else {
-	// 		appNode!.classList.remove('hidden');
-	// 	}
-	// 	return () => {
-	// 		appNode!.classList.remove('hidden');
-	// 	};
-	// }, [isShowNav, isMobile]);
+		if (isShowNav && isMobile) {
+			appNode!.classList.add('hidden');
+		} else {
+			appNode!.classList.remove('hidden');
+		}
+		return () => {
+			appNode!.classList.remove('hidden');
+		};
+	}, [isShowNav, isMobile]);
 
 	const onConfirmEmailUrl = async () => {
 		if (typeof window === 'undefined') return
