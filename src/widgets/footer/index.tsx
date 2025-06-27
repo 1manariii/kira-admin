@@ -1,3 +1,4 @@
+import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
 import { FC } from 'react';
 
 import { MdOutlineVpnKey } from 'react-icons/md';
@@ -11,7 +12,6 @@ import {
 	UserJSX
 } from 'shared/assets/svg/common';
 
-import { useIsMobile } from 'shared/hooks/useIsMobile';
 import { CustomLink } from 'shared/ui/custom-link';
 import { createLink } from 'shared/utils';
 import {
@@ -21,7 +21,6 @@ import {
 	FooterWhatsApp
 } from '../../shared/assets/svg/main/icons';
 import './Footer.scss';
-import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
 
 interface IProps {
 	isOtherDomain?: boolean;
@@ -109,8 +108,8 @@ export const socialIcons = [
 ];
 
 const Footer: FC<IProps> = ({ isOtherDomain }) => {
-	const isMobile = useIsMobile(700)
 	const currentDate = new Date().getFullYear();
+	const isMobile = window.innerWidth<700;
 
 	// Разделяем ссылки на две группы для мобильной версии
 	const leftColumnLinks = footerLink.slice(0, 6);
@@ -120,7 +119,7 @@ const Footer: FC<IProps> = ({ isOtherDomain }) => {
 		<footer className='footer'>
 			<div className='container'>
 				<div className='footer__top'>
-					{!isMobile ? (
+					{isMobile ? (
 						<>
 							{/* Левая колонка с меню */}
 							<div className='footer__menu footer__menu-left'>

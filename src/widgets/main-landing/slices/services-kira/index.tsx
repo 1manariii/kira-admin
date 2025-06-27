@@ -9,7 +9,7 @@ import {
 	reportMobi,
 	vpmMobi,
 	vpnDesk
-} from '../../../../shared/assets/img/main';
+} from 'shared/assets/img/main';
 import {
 	BoltJSX,
 	ChartJSX,
@@ -26,16 +26,13 @@ import {
 	SettingsJSX,
 	StarJSX,
 	User2JSX
-} from '../../../../shared/assets/svg/main/icons';
-import { useIsMobile } from '../../../../shared/hooks/useIsMobile';
-import styles from '../../main.module.scss';
+} from 'shared/assets/svg/main/icons';
+import styles from 'widgets/main-landing/main.module.scss';
 
 export const ServicesKira = () => {
-	const { isMobile } = useIsMobile(1024);
-
+	const isMobile = window.innerWidth<1024
 	const onNavigateLink = (url?: string) => {
 		if (!url) return null;
-		if (typeof window === 'undefined') return
 		window.open(url, '_blank');
 	};
 
@@ -151,34 +148,32 @@ export const ServicesKira = () => {
 				{dataList.map(item => {
 					return (
 						<div key={item.bigTitle} className={styles.card}>
-							{window && isMobile && (
+							{isMobile && (
 								<>
-									<>
-										<div className={styles.row}>
-											<div className={styles.bigTitle}>
-												<div
-													className={styles.name}
-													dangerouslySetInnerHTML={{ __html: item.bigTitle }}
-												/>
-												{item.isDev && (
-													<div className={styles.inDev}>В разработке</div>
-												)}
-											</div>
+									<div className={styles.row}>
+										<div className={styles.bigTitle}>
 											<div
-												onClick={() => {
-													onNavigateLink(item.link);
-												}}
-												className={clsx(
-													styles.navigate,
-													item.isDev && styles.disabled
-												)}
-											>
-												<MdOutlineArrowForwardIos />
-											</div>
+												className={styles.name}
+												dangerouslySetInnerHTML={{ __html: item.bigTitle }}
+											/>
+											{item.isDev && (
+												<div className={styles.inDev}>В разработке</div>
+											)}
 										</div>
-										<div className={styles.title}>{item.title}</div>
-										<div className={styles.description}>{item.description}</div>
-									</>
+										<div
+											onClick={() => {
+												onNavigateLink(item.link);
+											}}
+											className={clsx(
+												styles.navigate,
+												item.isDev && styles.disabled
+											)}
+										>
+											<MdOutlineArrowForwardIos />
+										</div>
+									</div>
+									<div className={styles.title}>{item.title}</div>
+									<div className={styles.description}>{item.description}</div>
 								</>
 							)}
 							<div className={styles.cardFlex}>
@@ -229,7 +224,7 @@ export const ServicesKira = () => {
 									<div className={styles.list}>
 										{item.items.map(item => {
 											return (
-												<div className={styles.item} key={item.name}>
+												<div className={styles.item}>
 													<div className={styles.itemIcon}>{item.icon}</div>
 													<div className={styles.itemName}>{item.name}</div>
 												</div>

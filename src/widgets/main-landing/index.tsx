@@ -7,13 +7,14 @@ import {
 	BaseSupplier,
 	ConnectMe,
 	Partners,
-	ServicesKira,
 	TariffFirst,
+	ServicesKira,
 	WhoUsePlatform
 } from './slices';
 import { WhyKira } from './slices/why-kira';
 import Cookies from 'js-cookie';
 import { redirectSubDomain } from '../../shared/utils/redirectSubDomain';
+import { lazy } from 'react';
 
 const features = [
 	{
