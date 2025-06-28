@@ -2,18 +2,18 @@ export const backend_url2 = 'https://kira.pw/api';
 export const frontend_url = 'http://79.174.86.61';
 export const SOCKET_LOCAL = `ws://79.174.86.61:8000/api`;
 
-export const WEB_SITE = import.meta.env.REACT_APP_WEB_SITE || 'https://kira.pw';
+export const WEB_SITE = import.meta.env.VITE_APP_WEB_SITE || 'https://kira.pw';
 export const ADMIN_ID = Number(import.meta.env.REACT_APP_ADMIN_ID || 94);
 
 export const backend_url =
-	'https://api.kira.pw/main' 
-	// || 'https://api.kiratest.ru/main' 
-	// || `http://79.174.86.61:8000/api`;
+	import.meta.env.VITE_APP_API 
+	|| 'https://api.kiratest.ru/main' 
+	|| `http://79.174.86.61:8000/api`;
 
 export const chat_socket_url =
-	'wss://api.kira.pw/main'
-	// || 'wss://api.kiratest.ru/main' 
-	// || 'ws://79.174.86.61:8000/api';
+	import.meta.env.VITE_APP_SOCKET ||
+	'wss://api.kiratest.ru/main' ||
+	'ws://79.174.86.61:8000/api';
 
 export const getChatUrl = (string: string) => `/chat${string}`;
 export const getCompanyUrl = (string: string) => `/company${string}`;
