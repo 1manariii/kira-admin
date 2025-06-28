@@ -784,7 +784,7 @@
 }
 
 .button-filter-mob {
-	display: none;
+	display: none !important;
 }
 
 .manufacturers-more {
@@ -952,7 +952,7 @@
 
 @media (max-width: 1024px) {
 	.button-filter-mob {
-		display: block;
+		display: block !important;
 	}
 
 	.suppliers .product-searchbar-button:first-child {

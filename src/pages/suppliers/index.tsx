@@ -1,7 +1,7 @@
 import { FC } from 'react';
-import Layout from '../../shared/ui/layout';
-import { ScrollRestoration } from '../../shared/utils/component';
-import Suppliers from '../../widgets/suppliers';
+import Layout from 'shared/ui/layout';
+import { ScrollRestoration } from 'shared/utils/component';
+import Suppliers from 'widgets/suppliers';
 
 interface IProps {
 	isPartner?: boolean;
