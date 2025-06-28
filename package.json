@@ -2,7 +2,7 @@
   "name": "kira_front_main",
   "private": true,
   "type": "module",
-  "version": "2.2.2",
+  "version": "2.3.0",
   "description": "28.06",
   "scripts": {
     "build": "react-router build",
