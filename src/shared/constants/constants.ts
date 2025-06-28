@@ -265,4 +265,4 @@ export const countryCodeName = {
 
 //@ts-ignore
 export const URL_SITE =
-	import.meta.env.REACT_APP_WEB_SITE || 'https://kiratest.ru' || document.URL;
+	import.meta.env.VITE_APP_WEB_SITE || 'https://kiratest.ru' || document.URL;
