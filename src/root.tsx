@@ -41,7 +41,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Favicon */}
         <link rel="icon" href="/kira-logo.ico" />
-        <link rel="apple-touch-icon" href="/logo192.png" />
         <link rel="manifest" href="/manifest.json" />
 
         {/* Yandex Metrika */}
