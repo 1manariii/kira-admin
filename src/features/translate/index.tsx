@@ -10,93 +10,115 @@ import { languagesForGoogleTranslate } from './constants'
 import { changeLanguage } from './help'
 import Cookies from 'js-cookie';
 
-// @ts-ignore
-//TODO обязательно разобраться с ошибкой window is not defined
-// if (window.google && google.translate) {
-//   // @ts-ignore
-//   google.translate.TranslateService.prototype.showBanner = function () {
-//     return false
-//   }
-
-//   // Отключаем обработчик выделения текста
-//   document.onmouseup = null
-//   document.onselectionchange = null
-// }
-
 export function TranslateWidget() {
   useEffect(() => {
     const initGoogleTranslate = () => {
-      // Проверяем, загружен ли API перевода
+      // Проверяем, доступен ли Google Translate API
       // @ts-ignore
       if (!window.google || !window.google.translate) {
-        return false
+        console.warn('Google Translate API не загружен');
+        return false;
       }
 
-      // Создаем элемент для виджета (если его нет)
+      // Создаем контейнер для виджета, если его нет
       if (!document.getElementById('google_translate_element')) {
-        const div = document.createElement('div')
-        div.id = 'google_translate_element'
-        div.style.display = 'none'
-        document.body.appendChild(div)
+        const div = document.createElement('div');
+        div.id = 'google_translate_element';
+        div.style.display = 'none';
+        document.body.appendChild(div);
       }
 
-      // Инициализируем виджет
+      try {
+        // @ts-ignore
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: 'ru',
+            includedLanguages: languagesForGoogleTranslate.map((v) => v.code).join(','),
+            // @ts-ignore
+            layout:
+              // @ts-ignore
+              window.google.translate.TranslateElement.InlineLayout?.SIMPLE,
+          },
+          'google_translate_element'
+        );
+        return true;
+      } catch (error) {
+        console.error('Ошибка при инициализации TranslateElement:', error);
+        return false;
+      }
+    };
+
+    const loadGoogleTranslateScript = () => {
+      // Проверяем, не загружен ли уже скрипт
+      if (document.querySelector('script[src*="translate.google.com"]')) {
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+
+      script.onerror = () => {
+        console.error('Не удалось загрузить скрипт Google Translate');
+      };
+
       // @ts-ignore
-      new window.google.translate.TranslateElement(
-        {
-          pageLanguage: 'ru',
-          includedLanguages: languagesForGoogleTranslate.map((v) => v.code).join(','),
-          // @ts-ignore
-          layout:
-            // @ts-ignore
-            window.google?.translate?.TranslateElement?.InlineLayout &&
-            // @ts-ignore
-            window.google?.translate?.TranslateElement?.InlineLayout.SIMPLE,
-        },
-        'google_translate_element'
-      )
-      // Отключаем весь функционал всплывающего переводчика
+      window.googleTranslateElementInit = () => {
+        const success = initGoogleTranslate();
+        if (success) {
+          console.log('Google Translate успешно инициализирован');
+        }
+      };
 
-      return true
-    }
+      document.body.appendChild(script);
+    };
 
-    // Если API уже загружен
+    // Функция с попытками инициализации через интервал
+    const tryInitWithRetries = () => {
+      let attempts = 0;
+      const maxAttempts = 10;
+
+      const interval = setInterval(() => {
+        // @ts-ignore
+        if (window.google?.translate) {
+          clearInterval(interval);
+          if (!document.getElementById('google_translate_element')) {
+            initGoogleTranslate();
+          }
+          return;
+        }
+
+        attempts++;
+        if (attempts >= maxAttempts) {
+          clearInterval(interval);
+          console.error('Превышено количество попыток загрузки Google Translate');
+        }
+      }, 500);
+    };
+
+    // Основная логика запуска
     // @ts-ignore
     if (window.google?.translate) {
-      initGoogleTranslate()
-      return
+      initGoogleTranslate();
+    } else {
+      loadGoogleTranslateScript();
+      tryInitWithRetries();
     }
 
-    // Загружаем API если его нет
-    const script = document.createElement('script')
-    script.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'
-    script.async = true
-    script.onerror = () => console.error('Failed to load Google Translate API')
-
-    // Глобальная функция обратного вызова
-    // @ts-ignore
-    window.googleTranslateElementInit = () => {
-      if (initGoogleTranslate()) {
-        console.log('Google Translate initialized successfully')
-      }
-    }
-
-    document.body.appendChild(script)
-
+    // Очистка при размонтировании
     return () => {
-      // Удаляем скрипт и виджет при размонтировании
-      const script = document.querySelector('script[src*="translate.google.com"]')
-      if (script) script.remove()
+      const script = document.querySelector('script[src*="translate.google.com"]');
+      if (script) script.remove();
 
-      const frame = document.querySelector('.goog-te-banner-frame')
-      if (frame) frame.remove()
+      const frame = document.querySelector('.goog-te-banner-frame');
+      if (frame) frame.remove();
 
       // @ts-ignore
-      delete window.googleTranslateElementInit
-    }
-  }, [])
+      delete window.googleTranslateElementInit;
+    };
+  }, []);
 
-  return null
+  return null;
 }
 
 interface LanguageTranslateSelectProps {
