@@ -14,13 +14,14 @@ import type { Route } from './+types/root'
 
 import { SuspenseWrapper } from 'app/providers/suspense'
 import { lazy } from 'react'
+import NotFound from './pages/not-found/index'
 
 // Подключаем внешние шрифты и CSS
 export const links: Route.LinksFunction = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com'  },
+  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
   {
     rel: 'preconnect',
-    href: 'https://fonts.gstatic.com', 
+    href: 'https://fonts.gstatic.com',
     crossOrigin: 'anonymous',
   },
   {
@@ -37,7 +38,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <meta name="theme-color" content="#000000" /> 
+        <meta name="theme-color" content="#000000" />
 
         {/* Favicon */}
         <link rel="icon" href="/kira-logo.ico" />
@@ -137,48 +138,16 @@ export default function App() {
   )
 }
 
-const LazyNotFound = lazy(() => import('./pages/not-found/index'))
-
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = 'Oops!'
-  let details = 'An unexpected error occurred.'
-  let stack: string | undefined
-
-  if (isRouteErrorResponse(error)) {
-    if (error.status === 404) {
-      return (
-        <DomainTransitionProvider>
-          <MainProvider>
-            <AuthProvider>
-              <SuspenseWrapper>
-                <LazyNotFound />
-              </SuspenseWrapper>
-            </AuthProvider>
-          </MainProvider>
-        </DomainTransitionProvider>
-      )
-    }
-    message = error.status === 404 ? '404' : 'Error'
-    details =
-      error.status === 404
-        ? 'The requested page could not be found.'
-        : error.statusText || details
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
-    details = error.message
-    stack = error.stack
-  }
-
   return (
-    <>
-      <main className="pt-16 p-4 container mx-auto">
-        <h1>{message}</h1>
-        <p>{details}</p>
-        {stack && (
-          <pre className="w-full p-4 overflow-x-auto">
-            <code>{stack}</code>
-          </pre>
-        )}
-      </main>
-    </>
+    <DomainTransitionProvider>
+      <MainProvider>
+        <AuthProvider>
+          <SuspenseWrapper>
+            <NotFound />
+          </SuspenseWrapper>
+        </AuthProvider>
+      </MainProvider>
+    </DomainTransitionProvider>
   )
 }
