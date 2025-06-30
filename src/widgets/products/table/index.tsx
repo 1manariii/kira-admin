@@ -70,7 +70,6 @@ export const TableProducts: FC<IProps> = ({
 	};
 	const openProductImage = (event: React.MouseEvent<HTMLAnchorElement>, i: TProduct.Data) => {
 		event.preventDefault();
-		if (typeof window === 'undefined') return
 		window.open(
 			i.photo_url,
 			'photo_window',

@@ -1,18 +1,18 @@
-import { lazy } from "react"
+import { Route } from "../+types/root";
 
-const LazyLayout = lazy(() => import('../shared/ui/layout/index3'))
-const LazyFooter = lazy(() => import('../widgets/footer/index'))
-
-const TestPage = () => {
-    return (
-        <div className="App">
-            <LazyLayout />
-            <main>
-                test1
-            </main>
-            <LazyFooter />
-        </div>
-    )
+export function loader() {
+  throw new Response("Page not found", { status: 404 });
 }
 
-export default TestPage
+export function meta({ }: Route.MetaArgs) {
+  return [
+    { title: "404 - Страница не найдена" },
+    { name: "description", content: "404 - Страница не найдена" },
+  ];
+}
+
+export default function NotFoundPage() {
+    return (
+        <h1>Test</h1>
+    );
+}

@@ -29,10 +29,8 @@ export const Header: FC<IProps> = ({
 
   // Проверяем поддомен только на клиенте
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hostname = window.location.hostname
-      setIsSubDomain(hostname.includes('vpn.') || hostname.includes('dosie.'))
-    }
+    const hostname = window.location.hostname
+    setIsSubDomain(hostname.includes('vpn.') || hostname.includes('dosie.'))
   }, [])
 
   return (

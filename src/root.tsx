@@ -14,21 +14,20 @@ import type { Route } from './+types/root'
 
 import { SuspenseWrapper } from 'app/providers/suspense'
 import { lazy } from 'react'
+import NotFound from './pages/not-found/index'
 
 // Подключаем внешние шрифты и CSS
 export const links: Route.LinksFunction = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com'  },
+  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
   {
     rel: 'preconnect',
-    href: 'https://fonts.gstatic.com', 
+    href: 'https://fonts.gstatic.com',
     crossOrigin: 'anonymous',
   },
   {
     rel: 'stylesheet',
     href: 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap',
-  },
-  // Подключаем основные стили
-  { rel: 'stylesheet', href: '/assets/main.css' },
+  }
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -37,11 +36,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <meta name="theme-color" content="#000000" /> 
+        <meta name="theme-color" content="#000000" />
 
         {/* Favicon */}
         <link rel="icon" href="/kira-logo.ico" />
-        <link rel="apple-touch-icon" href="/logo192.png" />
         <link rel="manifest" href="/manifest.json" />
 
         {/* Yandex Metrika */}
@@ -138,8 +136,6 @@ export default function App() {
   )
 }
 
-const LazyNotFound = lazy(() => import('./pages/not-found/index'))
-
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = 'Oops!'
   let details = 'An unexpected error occurred.'
@@ -152,7 +148,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           <MainProvider>
             <AuthProvider>
               <SuspenseWrapper>
-                <LazyNotFound />
+                <NotFound />
               </SuspenseWrapper>
             </AuthProvider>
           </MainProvider>

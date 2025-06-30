@@ -89,7 +89,6 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 			openModalPartner();
 			// setIsOpenWarn(true);
 		} else {
-			if (typeof window === 'undefined') return
 			window.open('https://dosie.kira.pw/', '_blank');
 		}
 	};

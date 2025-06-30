@@ -289,7 +289,6 @@ const ProductPage = () => {
 	};
 
 	const getProducts = async () => {
-		if(typeof window === 'undefined') return 
 		const currentPath = window.location.href.split('/') || '';
 		const hasWareHouseUrl = getQueryParams()?.has_warehouse;
 		const quantity = getQueryParams()?.quantity;

@@ -14,7 +14,8 @@ import {
 } from '../../../features/utils/api';
 import fileDownload from 'js-file-download';
 import { FC, useEffect, useRef, useState } from 'react';
-import { ColorResult, TwitterPicker } from 'react-color';
+import { ColorResult } from 'react-color';
+import pkg from 'react-color';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router';
 import { axiosInstance } from '../../../shared/api';
@@ -36,6 +37,9 @@ import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SettingsPaletteIcon } from 'assets/search-bar-icons/SettingsPaletteIcon';
 import { CommentIcon } from 'assets/search-bar-icons/CommentIcon';
 import { TrashIcon } from 'assets/search-bar-icons/TrashIcon';
+
+
+const {TwitterPicker} = pkg;
 
 const tableFields = [
 	{ name: 'Страна', type: 'country_id', disabled: false },

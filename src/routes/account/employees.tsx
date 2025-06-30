@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import EmployeesPage from 'pages/account/employees';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +8,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyEmployees = lazy(() => import('pages/account/employees/index'))
 
-export default function EmployeesPage() {
+export default function Employees() {
     return (
         <SuspenseWrapper>
-            <LazyEmployees />
+            <EmployeesPage />
         </SuspenseWrapper>
     );
 }

@@ -1,5 +1,4 @@
 export const getQueryParams = (): any => {
-  if (typeof window === 'undefined') return
   const { search } = window.location
   const sliceSearch = decodeURIComponent(search)
   const clearSearch = sliceSearch.replace('?', '')

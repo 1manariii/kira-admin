@@ -72,7 +72,6 @@ const ProfileEmployees = () => {
 	}, [companyUsersData]);
 
 	const sendInvite = async (values: FieldValues) => {
-		if (typeof window === 'undefined') return
 		const url = 'https://id.' + window.location.host;
 
 		const data = {

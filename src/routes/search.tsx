@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import Product from 'pages/product';
 
 export function meta({ }: Route.MetaArgs) {
 	return [
@@ -9,12 +10,10 @@ export function meta({ }: Route.MetaArgs) {
 	];
 }
 
-const LazyProduct = lazy(() => import('../pages/product/index'))
-
-export default function Product() {
+export default function ProductPage() {
 	return (
 		<SuspenseWrapper>
-			<LazyProduct />
+			<Product />
 		</SuspenseWrapper>
 	);
 };

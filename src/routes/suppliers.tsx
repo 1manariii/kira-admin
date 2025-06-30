@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
 import '../widgets/products/ProductPage.scss'
+import Suppliers from 'widgets/suppliers';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -9,12 +10,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "Каталог поставщиков на портале KIRA. Найти поставщика для оптовых закупок для бизнеса на портале KIRA" },
     ];
 }
-const LazySuppliers = lazy(() => import('../pages/suppliers/index'))
 
 export default function SuppliersPage() {
     return (
         <SuspenseWrapper>
-            <LazySuppliers />
+            <Suppliers />
         </SuspenseWrapper>
     );
 }

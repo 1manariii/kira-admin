@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import PrivacyPolicy from '../pages/privacy_policy/index';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +8,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyPrivacyPolicy = lazy(() => import('../pages/privacy_policy/index'))
 
 export default function PrivacyPolicyPage() {
     return (
         <SuspenseWrapper>
-            <LazyPrivacyPolicy />
+            <PrivacyPolicy />
         </SuspenseWrapper>
     );
 }

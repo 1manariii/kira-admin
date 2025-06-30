@@ -10,10 +10,7 @@ const Main = () => {
 	const isAuthApp = Cookies.get('kira_login');
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return;
-
 		const appNode = window.document.querySelector('.App');
-
 		if (appNode) {
 			appNode.classList.add('visible');
 		}
@@ -24,7 +21,6 @@ const Main = () => {
 			}
 		};
 	}, []);
-
 	return (
 		<div className="App">
 			<LazyLayout isBanner={!isAuthApp} />

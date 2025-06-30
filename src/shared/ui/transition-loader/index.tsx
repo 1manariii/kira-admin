@@ -45,7 +45,6 @@ export const DomainTransitionProvider: React.FC<{
 	const [isTransitioning, setIsTransitioning] = useState(false);
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return
 		(window as any).startDomainTransition = (url: string) => {
 			setIsTransitioning(true);
 
