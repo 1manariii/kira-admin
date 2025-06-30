@@ -8,7 +8,6 @@ export default [
   route("suppliers/", "routes/suppliers.tsx"),
   route("suppliers/:name/", "routes/suppliers-detail.tsx"),
   route("agents/", "routes/agents.tsx"),
-  // route("/agents/:name", "routes/agents-detail.tsx"),
   route("projects/", "routes/projects.tsx"),
   route("projects/:id/", "routes/projects-detail.tsx"),
   route("for-buyers/", "routes/for-buyers.tsx"),
