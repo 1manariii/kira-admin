@@ -200,7 +200,7 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
     urlQuery?.min_rating ? Number(urlQuery.min_rating) : 0,
     urlQuery?.max_rating ? Number(urlQuery.max_rating) : 5
   ], [urlQuery?.min_rating, urlQuery?.max_rating]);
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState(true)
 
   useEffect(() => {
     setIsMobile(() => window.innerWidth < 786)
@@ -236,9 +236,7 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
                 className='product-searchbar-button'
               >
                 <SearchIcon />
-                {isMobile && (
-                  <>Поиск</>
-                )}
+                Поиск
               </button>
               <button
                 type='button'

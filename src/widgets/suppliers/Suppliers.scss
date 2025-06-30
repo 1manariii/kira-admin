@@ -952,7 +952,10 @@
 
 .suppliers .product-searchbar-button:first-child {
   border-radius: 0 !important;
-  font-size: 0;
+}
+
+.suppliers .product-searchbar-button:last-child {
+  border-radius: 0px 10px 10px 0px !important;
 }
 
 @media (max-width: 1024px) {
