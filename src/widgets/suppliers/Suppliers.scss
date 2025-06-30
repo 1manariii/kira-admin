@@ -1063,6 +1063,9 @@
 		height: 40px;
 	}
 	.suppliers .product-searchbar-buttons {
+		.product-searchbar-button:nth-child(1) {
+			border-radius: 0;
+		}
 		.product-searchbar-button:nth-child(2) {
 			display: flex;
 		}
