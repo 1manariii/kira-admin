@@ -1,9 +1,11 @@
 import Cookies from 'js-cookie';
-import { useEffect, useLayoutEffect } from 'react';
+import { lazy, useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation, useParams } from 'react-router';
-import Layout from '../../shared/ui/layout';
 import { setCookie } from '../../shared/utils';
 import ProductPage from '../../widgets/products';
+
+const LazyLayout = lazy(() => import('shared/ui/layout/index3'))
+const LazyFooter = lazy(() => import('widgets/footer/index'))
 
 const Product = () => {
 	const refId = Cookies.get('ref_id');
@@ -17,7 +19,7 @@ const Product = () => {
 		}
 	}, [params.id]);
 
-	useLayoutEffect(() => {
+	useEffect(() => {
 		const appNode = window.document.querySelector('.App');
 		appNode!.classList.add('visible');
 
@@ -27,10 +29,14 @@ const Product = () => {
 	}, []);
 
 	return (
-		<Layout isBanner={!isAuthApp}>
+		<div className="App">
+			<LazyLayout isBanner={!isAuthApp} />
 			<Outlet />
-			<ProductPage />
-		</Layout>
+			<main>
+				<ProductPage />
+			</main>
+			<LazyFooter />
+		</div>
 	);
 };
 

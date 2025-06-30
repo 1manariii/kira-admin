@@ -1,8 +1,7 @@
-import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
-import '../widgets/products/ProductPage.scss'
-import Suppliers from 'widgets/suppliers';
+import SuppliersPage from 'pages/suppliers';
+import 'widgets/products/ProductPage.scss'
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -11,10 +10,10 @@ export function meta({ }: Route.MetaArgs) {
     ];
 }
 
-export default function SuppliersPage() {
+export default function Suppliers() {
     return (
         <SuspenseWrapper>
-            <Suppliers />
+            <SuppliersPage />
         </SuspenseWrapper>
     );
 }
