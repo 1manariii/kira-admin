@@ -1,4 +1,3 @@
-import Slider from '@mui/material/Slider';
 import { CardSuppliers } from '../../entities/suppliers/card-suppliers';
 import { FilterDropdown } from '../../entities/suppliers/filter-dropdown';
 
@@ -22,6 +21,7 @@ import { useGetCountriesRegion } from '../../features/utils/api';
 import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
 import Layout from 'root';
+import { Slider } from '@mui/material';
 
 const defaultFilter = {
   page_size: 30,
