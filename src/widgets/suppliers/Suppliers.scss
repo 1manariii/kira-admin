@@ -962,6 +962,7 @@
   .suppliers .product-searchbar-button:first-child {
     border-radius: 0 !important;
     font-size: 0;
+	width: inherit;
   }
 
   .suppliers-filter {
