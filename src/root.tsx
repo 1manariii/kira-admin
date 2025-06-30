@@ -13,7 +13,6 @@ import { MainProvider } from './app/providers'
 import type { Route } from './+types/root'
 
 import { SuspenseWrapper } from 'app/providers/suspense'
-import { lazy } from 'react'
 import NotFound from './pages/not-found/index'
 
 // Подключаем внешние шрифты и CSS

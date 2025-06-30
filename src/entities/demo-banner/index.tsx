@@ -36,15 +36,13 @@ export const DemoBanner = () => {
 			window.location.href = targetUrl;
 		}
 	}
-	if (window) {
-		return (
-			<div className={styles.wrapper}>
-				Для получения демо-доступа к полному функционалу платформы на 28 дней,
-				пожалуйста, <a onClick={onClick}>зарегистрируйтесь</a>
-				<div className={styles.close} onClick={onClose}>
-					<IoMdClose />
-				</div>
+	return (
+		<div className={styles.wrapper}>
+			Для получения демо-доступа к полному функционалу платформы на 28 дней,
+			пожалуйста, <a onClick={onClick}>зарегистрируйтесь</a>
+			<div className={styles.close} onClick={onClose}>
+				<IoMdClose />
 			</div>
-		);
-	}
+		</div>
+	);
 };

@@ -41,9 +41,7 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
 
     // Только на клиенте можно использовать window.location.href
     useEffect(() => {
-      if (typeof window !== 'undefined') {
         window.location.href = targetUrl
-      }
     }, [])
 
     // Пока выполняется переход – показываем лоадер
