@@ -25,7 +25,7 @@ const NotFound = () => {
 
 	return (
 		<div className='App'>
-			<LazyLayout />
+			<LazyLayout isBanner={!isAuthApp} />
 			<Outlet />
 			<main>
 				<NotFoundPreview />
