@@ -8,7 +8,7 @@ import { useSupplierList } from '../../features/suppliers/api';
 import { useGetTariff } from '../../features/tariff/api';
 import 'rc-slider/assets/index.css';
 import 'rc-tooltip/assets/bootstrap.css';
-import React, { FC, useCallback, useMemo, useState } from 'react';
+import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { ScrollRestoration, useNavigate } from 'react-router';
 import { useQueryUrlHelper } from '../../shared/hooks';
 import { TCommon } from '../../shared/services/types';
@@ -200,7 +200,11 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
     urlQuery?.min_rating ? Number(urlQuery.min_rating) : 0,
     urlQuery?.max_rating ? Number(urlQuery.max_rating) : 5
   ], [urlQuery?.min_rating, urlQuery?.max_rating]);
+  const [isMobile, setIsMobile] = useState(false)
 
+  useEffect(() => {
+    setIsMobile(() => window.innerWidth < 786)
+  }, [])
   return (
     <div className='suppliers'>
       <div className='container '>
@@ -232,7 +236,9 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
                 className='product-searchbar-button'
               >
                 <SearchIcon />
-                Поиск
+                {isMobile && (
+                  <>Поиск</>
+                )}
               </button>
               <button
                 type='button'
