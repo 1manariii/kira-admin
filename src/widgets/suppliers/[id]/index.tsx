@@ -11,7 +11,7 @@ import { ReviewList } from '../../../features/reviews/ui/review-list';
 import { useSupplierDetail } from '../../../features/suppliers/api';
 import { useGetTariff } from '../../../features/tariff/api';
 import { useGetCountries } from '../../../features/utils/api';
-import { FC, useContext, useMemo, useState } from 'react';
+import { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { MdOutlineDiscount, MdOutlineUpdate } from 'react-icons/md';
 import { useParams } from 'react-router';
@@ -112,7 +112,11 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 
 	//@ts-ignore
 	const supplierInfo = titleList[data?.type];
-	const { isMobile } = useIsMobile(786);
+	const [isMobile, setIsMobile] = useState(false)
+
+	useEffect(()=>{
+		setIsMobile(()=>window.innerWidth<786)
+	},[])
 	return (
 		<>
 			<div className='partner-page'>
