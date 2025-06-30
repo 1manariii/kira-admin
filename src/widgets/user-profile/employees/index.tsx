@@ -131,7 +131,7 @@ const ProfileEmployees = () => {
 						На данный момент у вас нет добавленных сотрудников
 					</p>
 				)}
-				<div className={` ${isOpenAdd ? 'show' : 'hide'}`}>
+				<div className={`modal ${isOpenAdd ? 'show' : 'hide'}`}>
 					<div className='modal__window' ref={ref}>
 						<div className='modal__header'>
 							<h3>Выслать доступ сотруднику</h3>
