@@ -1,8 +1,8 @@
 import 'app/styles/modal.scss';
 import { FC } from 'react';
 import { Link } from 'react-router';
-import { CloseIconJSX } from '../../../shared/assets/svg/common';
-import { useOutsideClick } from '../../../shared/hooks';
+import { CloseIconJSX } from 'shared/assets/svg/common';
+import { useOutsideClick } from 'shared/hooks';
 
 interface IProps {
 	isOpen: boolean;
