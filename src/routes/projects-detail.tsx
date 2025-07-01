@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import ProjectsDetail from 'pages/projects/[id]';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -13,14 +13,12 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { id: params.id };
 }
 
-const LazyProjectsDetail = lazy(() => import('../pages/projects/[id]/index'))
-
 export default function ProjectsDetailPage({
   params,
 }: Route.ComponentProps) {
     return (
         <SuspenseWrapper>
-            <LazyProjectsDetail id={params.id as string} />
+            <ProjectsDetail id={params.id as string} />
         </SuspenseWrapper>
     );
 }

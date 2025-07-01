@@ -1,27 +1,45 @@
 import { Outlet } from 'react-router';
-import Layout from '../../shared/ui/layout';
-import { NotFoundPreview } from '../../widgets/not-found';
-import { Route } from '../../+types/root';
+import { lazy, useEffect } from 'react';
+import Cookies from 'js-cookie';
+import { NotFoundPreview } from 'widgets/not-found';
 
-export function loader() {
-	throw new Response("Page not found", { status: 404 });
-}
-
-export function meta({ }: Route.MetaArgs) {
-	return [
-		{ title: "404 - Страница не найдена" },
-		{ name: "description", content: "404 - Страница не найдена" },
-	];
-}
-
+// Убедитесь, что эти файлы используют export default
+const LazyLayout = lazy(() => import('../../shared/ui/layout/index3'))
+const LazyFooter = lazy(() => import('../../widgets/footer'));
 
 const NotFound = () => {
+	const isAuthApp = Cookies.get('kira_login');
+
+	useEffect(() => {
+		const appNode = window.document.querySelector('.App');
+		if (appNode) {
+			appNode.classList.add('visible');
+		}
+
+		return () => {
+			if (appNode) {
+				appNode.classList.remove('visible');
+			}
+		};
+	}, []);
+
 	return (
-		<Layout>
+		<div className="App">
+			<LazyLayout isBanner={!isAuthApp} />
 			<Outlet />
-			<NotFoundPreview />
-		</Layout>
+			<main>
+				<NotFoundPreview />
+			</main>
+			<LazyFooter />
+		</div>
 	);
 };
 
 export default NotFound;
+
+export function meta() {
+	return [
+		{ title: '404 - Страница не найдена' },
+		{ name: 'description', content: 'Страница не найдена' },
+	];
+}

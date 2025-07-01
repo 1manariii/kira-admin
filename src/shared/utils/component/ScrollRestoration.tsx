@@ -4,7 +4,6 @@ export const ScrollRestoration = () => {
 	const scrollRef = useRef<number>(0);
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return
 		const handleScroll = () => {
 			scrollRef.current = window.scrollY;
 		};
@@ -25,7 +24,6 @@ export const ScrollRestoration = () => {
 		const savedScrollPosition = localStorage.getItem('scrollPosition');
 		setTimeout(() => {
 			if (savedScrollPosition) {
-				if (typeof window === 'undefined') return
 				window.scrollTo({
 					top: parseInt(savedScrollPosition, 10),
 					behavior: 'smooth'

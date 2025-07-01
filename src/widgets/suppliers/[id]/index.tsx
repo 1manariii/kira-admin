@@ -1,26 +1,23 @@
-import { ButtonBack } from '../../../entities/button-back';
+import { ButtonBack } from 'entities/button-back';
 
-import { PartnerInfo } from '../../../entities/partners/partner-info';
-import TechWarning from '../../../entities/statistics/tech-worning';
-import { ListPartners } from '../../../entities/suppliers/list-partner';
-import ContactPartner from '../../../features/partners/ui/contact-partners';
-import { useGetUser } from '../../../features/profile/api';
-import { RequisitesPopup } from '../../../features/profile/ui/popup-profile';
-import ComplaintModal from '../../../features/reviews/ui/complaint-modal';
-import { ReviewList } from '../../../features/reviews/ui/review-list';
-import { useSupplierDetail } from '../../../features/suppliers/api';
-import { useGetTariff } from '../../../features/tariff/api';
-import { useGetCountries } from '../../../features/utils/api';
-import { FC, useContext, useMemo, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { PartnerInfo } from 'entities/partners/partner-info';
+import TechWarning from 'entities/statistics/tech-worning';
+import { ListPartners } from 'entities/suppliers/list-partner';
+import ContactPartner from 'features/partners/ui/contact-partners';
+import { useGetUser } from 'features/profile/api';
+import { RequisitesPopup } from 'features/profile/ui/popup-profile';
+import ComplaintModal from 'features/reviews/ui/complaint-modal';
+import { ReviewList } from 'features/reviews/ui/review-list';
+import { useSupplierDetail } from 'features/suppliers/api';
+import { useGetTariff } from 'features/tariff/api';
+import { useGetCountries } from 'features/utils/api';
+import { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { MdOutlineDiscount, MdOutlineUpdate } from 'react-icons/md';
-import { useParams } from 'react-router';
 import CommonContext from '../../../services/AuthContext';
-import { URL_SITE } from '../../../shared/constants/constants';
-import { useIsMobile } from '../../../shared/hooks/useIsMobile';
-import { TReview } from '../../../shared/services/types';
-import { getFormattedDate, reFormatNum } from '../../../shared/utils';
-import { ListWarehouseCities } from '../../../entities/suppliers/list-warehouse-cities';
+import { URL_SITE } from 'shared/constants/constants';
+import { TReview } from 'shared/services/types';
+import { getFormattedDate, reFormatNum } from 'shared/utils';
+import { ListWarehouseCities } from 'entities/suppliers/list-warehouse-cities';
 import './SupplierPage.scss';
 import { formatTimeZone } from './utils/formatTimeZoneRu';
 import { WorkDays } from './WorkDays';
@@ -89,7 +86,6 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 			openModalPartner();
 			// setIsOpenWarn(true);
 		} else {
-			if (typeof window === 'undefined') return
 			window.open('https://dosie.kira.pw/', '_blank');
 		}
 	};
@@ -113,7 +109,11 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 
 	//@ts-ignore
 	const supplierInfo = titleList[data?.type];
-	const { isMobile } = useIsMobile(786);
+	const [isMobile, setIsMobile] = useState(false)
+
+	useEffect(()=>{
+		setIsMobile(()=>window.innerWidth<786)
+	},[])
 	return (
 		<>
 			<div className='partner-page'>

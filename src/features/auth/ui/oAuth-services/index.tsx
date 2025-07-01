@@ -64,7 +64,9 @@ export const OAuthServices = () => {
 		const queryParams = parseUrl(data.data).queryParams;
 		if (queryParams?.code_verifier) {
 			setAllDomainCookie('code_verifier', queryParams?.code_verifier, 1);
-			localStorage.setItem('code_verifier', queryParams?.code_verifier);
+			if (localStorage) {
+				localStorage.setItem('code_verifier', queryParams?.code_verifier);
+			}
 		}
 
 		window.location.href = data.data;

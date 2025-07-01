@@ -59,7 +59,6 @@ export const saveTokensStorage = (data: ITokens) => {
   }
 
   // Диспатчим события, если они нужны для синхронизации состояния в других вкладках/компонентах
-  if (typeof window === "undefined") return;
   window.dispatchEvent(new Event("storage"));
   window.dispatchEvent(new Event("cookiechange"));
 };

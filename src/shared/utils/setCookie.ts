@@ -17,7 +17,6 @@ export const setAllDomainCookie = (
   value: string,
   days: number
 ) => {
-  if (typeof window === "undefined") return;
   const currentDomain = window.location.hostname;
   const domainToSet = currentDomain.startsWith("www.")
     ? currentDomain.slice(4)

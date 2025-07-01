@@ -26,5 +26,5 @@ export default [
   route("account/supplier/", "routes/account/supplier.tsx"),
   route("account/request-suppliers/", "routes/account/request-suppliers.tsx"),
   route("account/sources-statistics/", "routes/account/sources-statistics.tsx"),
-  route("*", "pages/not-found/index.tsx")
+  route("*", "routes/test.tsx")
 ] satisfies RouteConfig;

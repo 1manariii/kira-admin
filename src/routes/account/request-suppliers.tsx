@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import RequestSuppliersPage from 'pages/account/request-suppliers/index';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +8,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyRequestSuppliers = lazy(() => import('pages/account/request-suppliers/index'))
 
-export default function RequestSuppliersPage() {
+export default function RequestSuppliers() {
     return (
         <SuspenseWrapper>
-            <LazyRequestSuppliers />
+            <RequestSuppliersPage />
         </SuspenseWrapper>
     );
 }

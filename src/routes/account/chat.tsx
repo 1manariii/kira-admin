@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Route } from '../../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import ChatPage from 'pages/account/chat';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +9,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyChat = lazy(() => import('pages/account/chat/index'))
 
-export default function ChatPage() {
+export default function Chat() {
     return (
         <SuspenseWrapper>
-            <LazyChat />
+            <ChatPage />
         </SuspenseWrapper>
     );
 }

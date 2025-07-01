@@ -66,7 +66,6 @@ const ReportPage = () => {
 	}, [location.pathname, location.search]);
 
 	useLayoutEffect(() => {
-		if (typeof window === 'undefined') return
 		const appNode = window.document.querySelector('.App');
 
 		if (getQueryParams()?.query) {

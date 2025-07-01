@@ -464,7 +464,6 @@ export const ProjectsPage = () => {
 						<tbody>
 							{!error && 
 								dataProject?.results?.map(i => {
-									if (typeof window === 'undefined') return 
 									return (
 										<tr key={i.id} className='projectcontrolpage-projects-body'>
 											<React.Fragment>

@@ -4,7 +4,7 @@ import { Controller } from 'react-hook-form';
 import ReactInputMask from 'react-input-mask';
 import PhoneInput from 'react-phone-input-2';
 import { IPropsInput } from '../types';
-import 'features/auth/ui/login/LoginForm.scss'
+import 'features/auth/ui/login/LoginForm.scss';
 
 export const Input: FC<IPropsInput> = ({
 	error,
@@ -27,7 +27,6 @@ export const Input: FC<IPropsInput> = ({
 	...props
 }) => {
 	const [showPassword, setShowPassword] = useState(false);
-
 	const togglePasswordVisibility = () => {
 		setShowPassword(!showPassword);
 	};
@@ -46,14 +45,11 @@ export const Input: FC<IPropsInput> = ({
 	const formatTime = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const input = e.target;
 		input.value = input.value.replace(/\D/g, '');
-
 		if (input.value.length >= 4) {
 			const hours = input.value.slice(0, 2);
 			const minutes = input.value.slice(2, 4);
-
 			const validHours = Math.min(parseInt(hours), 23);
 			const validMinutes = Math.min(parseInt(minutes), 59);
-
 			input.value = `${String(validHours).padStart(2, '0')}:${String(
 				validMinutes
 			).padStart(2, '0')}`;
@@ -69,10 +65,12 @@ export const Input: FC<IPropsInput> = ({
 			rules={rules}
 			render={({ field: { value: valueForm, onChange, onBlur } }) => {
 				const value = valueForm || '';
-
 				const onChangeValueInput = (e: any) => {
+					// Если это textarea и есть maxLength — проверяем длину
+					if (textArea && props.maxLength && e.target.value.length > props.maxLength) {
+						e.target.value = e.target.value.slice(0, props.maxLength);
+					}
 					onChange(e);
-
 					onChangeInput?.(e);
 				};
 
@@ -121,7 +119,14 @@ export const Input: FC<IPropsInput> = ({
 									value={value}
 									onChange={onChangeValueInput}
 									required={required}
+									maxLength={props.maxLength} // HTML5 ограничение
 								/>
+								{/* Счётчик символов */}
+								{/* {props.maxLength && (
+									<div className="char-counter">
+										{value?.length || 0} / {props.maxLength}
+									</div>
+								)} */}
 							</div>
 						) : (
 							<input
@@ -142,13 +147,14 @@ export const Input: FC<IPropsInput> = ({
 								{...(type === 'time' ? { min: '00:00', max: '23:59' } : {})}
 							/>
 						)}
-						{}
+
 						<div
 							className={clsx('input-placeholder', mask && value && 'active')}
 						>
 							{label}
 							{required && <span> *</span>}
 						</div>
+
 						{isPassword && (
 							<button
 								type='button'
@@ -221,10 +227,8 @@ export const Input: FC<IPropsInput> = ({
 
 						<div className='input-error'>
 							{errorMessage && (
-								<span>
-									{/* @ts-ignore */}
-									{errorMessage}
-								</span>
+								// @ts-ignore
+								<span>{errorMessage}</span>
 							)}
 						</div>
 					</div>

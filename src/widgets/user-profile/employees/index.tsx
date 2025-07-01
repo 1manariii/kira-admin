@@ -1,20 +1,21 @@
+import 'app/styles/modal.scss';
 import 'assets/input.scss';
 import clsx from 'clsx';
-import { BlurOverlay } from '../../../entities/blur-overlay';
-import { useGetBossCompany } from '../../../features/company/api';
-import { useCompanyActions } from '../../../features/company/api/useCompanyActions';
-import { useGetCompany } from '../../../features/company/api/useGetCompany';
-import { useUsersCompany } from '../../../features/company/api/useUserCompany';
-import EmployeeComponent from '../../../features/profile/ui/employee-component';
-import { useGetTariff } from '../../../features/tariff/api/useGetTariff';
+import { BlurOverlay } from 'entities/blur-overlay';
+import { useGetBossCompany } from 'features/company/api';
+import { useCompanyActions } from 'features/company/api/useCompanyActions';
+import { useGetCompany } from 'features/company/api/useGetCompany';
+import { useUsersCompany } from 'features/company/api/useUserCompany';
+import EmployeeComponent from 'features/profile/ui/employee-component';
+import { useGetTariff } from 'features/tariff/api/useGetTariff';
 import { useEffect, useState } from 'react';
 import { FieldValues, useForm } from 'react-hook-form';
-import { useAlertMessage, useOutsideClick, useRoleUser } from '../../../shared/hooks';
-import { REGEX_VERIFY } from '../../../shared/regex';
-import { Button } from '../../../shared/ui/form/button';
-import { FormWrapper } from '../../../shared/ui/form/form-wrapper';
-import { Input } from '../../../shared/ui/form/input';
-import { tokenParse } from '../../../shared/utils';
+import { useAlertMessage, useOutsideClick, useRoleUser } from 'shared/hooks';
+import { REGEX_VERIFY } from 'shared/regex';
+import { Button } from 'shared/ui/form/button';
+import { FormWrapper } from 'shared/ui/form/form-wrapper';
+import { Input } from 'shared/ui/form/input';
+import { tokenParse } from 'shared/utils';
 import './ProfileEmployees.scss';
 
 const partnerListAccess = [`Корпоративный`, `Корпоративный поставщик`];
@@ -72,7 +73,6 @@ const ProfileEmployees = () => {
 	}, [companyUsersData]);
 
 	const sendInvite = async (values: FieldValues) => {
-		if (typeof window === 'undefined') return
 		const url = 'https://id.' + window.location.host;
 
 		const data = {
@@ -131,7 +131,7 @@ const ProfileEmployees = () => {
 						На данный момент у вас нет добавленных сотрудников
 					</p>
 				)}
-				<div className={`modal modal-complaint ${isOpenAdd ? 'show' : 'hide'}`}>
+				<div className={`modal ${isOpenAdd ? 'show' : 'hide'}`}>
 					<div className='modal__window' ref={ref}>
 						<div className='modal__header'>
 							<h3>Выслать доступ сотруднику</h3>

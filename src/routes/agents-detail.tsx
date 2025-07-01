@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import SupplierPage from '../pages/suppliers/[id]/index';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -13,14 +13,12 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { name: params.name };
 }
 
-const LazyAgentsDetail = lazy(() => import('../pages/suppliers/[id]/index'))
-
 export default function AgentsDetailPage({
   params,
 }: Route.ComponentProps) {
     return (
         <SuspenseWrapper>
-            <LazyAgentsDetail name={params.name as string} />
+            <SupplierPage name={params.name as string} />
         </SuspenseWrapper>
     );
 }

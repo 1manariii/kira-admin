@@ -10,7 +10,6 @@ export const ButtonUp = () => {
 	const [lastScrollY, setLastScrollY] = useState(0);
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return
 		const handleScroll = () => {
 			const currentScrollPosition = window.scrollY;
 			const windowHeight = window.innerHeight;
@@ -41,7 +40,6 @@ export const ButtonUp = () => {
 	}, [lastScrollY]);
 
 	const onClickUp = () => {
-		if (typeof window === 'undefined') return
 		window.scrollTo({
 			top: 0,
 			left: 0,

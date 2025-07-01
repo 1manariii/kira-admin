@@ -10,8 +10,6 @@ const BuyersPage = () => {
 	const isAuthApp = Cookies.get('kira_login');
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return;
-
 		const appNode = window.document.querySelector('.App');
 
 		if (appNode) {

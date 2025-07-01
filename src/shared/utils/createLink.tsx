@@ -17,7 +17,7 @@ export const createLink = (
 	}
 
 	// Если требуется полный URL или мы находимся в окружении браузера
-	if (forceFullUrl || typeof window !== 'undefined') {
+	if (forceFullUrl) {
 		// Используем новую функцию для определения правильного поддомена
 		return getFullUrlForRoute(url);
 	}

@@ -79,7 +79,6 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 	}, [isShowNav, isMobile]);
 
 	const onConfirmEmailUrl = async () => {
-		if (typeof window === 'undefined') return
 		try {
 			await onVerifyEmail.mutateAsync(
 				window.location.origin + '/account/profile'

@@ -1,4 +1,3 @@
-import Slider from '@mui/material/Slider';
 import { CardSuppliers } from '../../entities/suppliers/card-suppliers';
 import { FilterDropdown } from '../../entities/suppliers/filter-dropdown';
 
@@ -9,8 +8,8 @@ import { useSupplierList } from '../../features/suppliers/api';
 import { useGetTariff } from '../../features/tariff/api';
 import 'rc-slider/assets/index.css';
 import 'rc-tooltip/assets/bootstrap.css';
-import React, { FC, useCallback, useMemo, useState } from 'react';
-import { ScrollRestoration, useNavigate } from 'react-router';
+import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useQueryUrlHelper } from '../../shared/hooks';
 import { TCommon } from '../../shared/services/types';
 import { Accordion } from '../../shared/ui/accordion';
@@ -22,6 +21,7 @@ import { useGetCountriesRegion } from '../../features/utils/api';
 import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
 import Layout from 'root';
+import { Slider } from '@mui/material';
 
 const defaultFilter = {
   page_size: 30,
@@ -200,7 +200,11 @@ const Suppliers: FC<IProps> = ({ isPartner }) => {
     urlQuery?.min_rating ? Number(urlQuery.min_rating) : 0,
     urlQuery?.max_rating ? Number(urlQuery.max_rating) : 5
   ], [urlQuery?.min_rating, urlQuery?.max_rating]);
+  const [isMobile, setIsMobile] = useState(true)
 
+  useEffect(() => {
+    setIsMobile(() => window.innerWidth < 786)
+  }, [])
   return (
     <div className='suppliers'>
       <div className='container '>

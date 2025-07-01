@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import PassChangePage from 'pages/account/password-change/index';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +8,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyPasswordChange = lazy(() => import('pages/account/password-change/index'))
 
 export default function PasswordChangePage() {
     return (
         <SuspenseWrapper>
-            <LazyPasswordChange />
+            <PassChangePage />
         </SuspenseWrapper>
     );
 }

@@ -14,7 +14,6 @@ import {
 import { WhyKira } from './slices/why-kira';
 import Cookies from 'js-cookie';
 import { redirectSubDomain } from '../../shared/utils/redirectSubDomain';
-import { lazy } from 'react';
 
 const features = [
 	{
@@ -56,7 +55,7 @@ const MainLanding = () => {
 
 	const onClick = () => {
 		if (token) {
-			navigate('account/tariffs')
+			navigate('/account/tariffs')
 		} else {
 			redirectSubDomain()
 		}
@@ -81,7 +80,6 @@ const MainLanding = () => {
 							Есть возможность интегрировать агентов (партнеров) для оплаты и
 							доставки товаров, что обеспечивает удобство и безопасность сделок.
 						</p>
-						<p></p>
 						<div className={styles.button}>
 							<Button onClick={onClick}>Попробовать бесплатно</Button>
 							<div className={styles.info}>

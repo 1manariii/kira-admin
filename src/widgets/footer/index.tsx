@@ -1,5 +1,5 @@
 import { SearchIcon } from 'assets/search-bar-icons/SearchIcon';
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
 
 import { MdOutlineVpnKey } from 'react-icons/md';
 import { PiHandshakeLight } from 'react-icons/pi';
@@ -73,7 +73,7 @@ export const footerLink = [
 		to: 'https://dosie.kira.pw/',
 		fullUrl: true,
 		icon: <ReportJSX />
-	}, 
+	},
 	{
 		name: 'KIRA.VPN',
 		otherResources: true,
@@ -109,12 +109,16 @@ export const socialIcons = [
 
 const Footer: FC<IProps> = ({ isOtherDomain }) => {
 	const currentDate = new Date().getFullYear();
-	const isMobile = window.innerWidth<700;
+
 
 	// Разделяем ссылки на две группы для мобильной версии
 	const leftColumnLinks = footerLink.slice(0, 6);
 	const rightColumnLinks = footerLink.slice(6);
+	const [isMobile, setIsMobile] = useState(false);
 
+	useEffect(() => {
+		setIsMobile(window.innerWidth < 700);
+	}, []);
 	return (
 		<footer className='footer'>
 			<div className='container'>

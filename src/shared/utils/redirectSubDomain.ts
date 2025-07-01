@@ -1,7 +1,6 @@
 import Cookies from "js-cookie";
 
 export const redirectSubDomain = () => {
-  if (typeof window === "undefined") return;
   const isAuthApp = Cookies.get("kira_login");
 
   const currentHost = window.location.hostname;

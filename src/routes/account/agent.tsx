@@ -1,6 +1,6 @@
-import { lazy } from 'react';
 import { Route } from '../../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
+import AgentPage from 'pages/account/agent/index';
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -8,12 +8,11 @@ export function meta({ }: Route.MetaArgs) {
         { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
     ];
 }
-const LazyAgent = lazy(() => import('pages/account/agent/index'))
 
-export default function AgentPage() {
+export default function Agent() {
     return (
         <SuspenseWrapper>
-            <LazyAgent />
+            <AgentPage />
         </SuspenseWrapper>
     );
 }

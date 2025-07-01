@@ -64,7 +64,7 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
 
   // --- Прокрутка страницы ---
   useEffect(() => {
-    if (!noScrollUp && typeof window !== 'undefined') {
+    if (!noScrollUp) {
       window.scrollTo(0, 0)
     }
   }, [noScrollUp])
@@ -98,8 +98,6 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
   }
 
   const clickOnOverlay = () => {
-    if (typeof window === 'undefined') return
-
     setIsOpenMenu(false)
     setIsOpenProfile(false)
     setIsOpenSettings(false)
