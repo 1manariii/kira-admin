@@ -470,7 +470,7 @@ const ProfilePartnersSurvey: FC<IProps> = ({ defaultData, methods }) => {
 						name='description'
 						label='О компании'
 						placeholder='О компании'
-						maxLength={300}
+						maxLength={800}
 						info='Расскажите, чем занимается ваша компания и какие услуги предоставляет'
 						error={errors}
 					/>

@@ -122,11 +122,11 @@ export const Input: FC<IPropsInput> = ({
 									maxLength={props.maxLength} // HTML5 ограничение
 								/>
 								{/* Счётчик символов */}
-								{props.maxLength && (
+								{/* {props.maxLength && (
 									<div className="char-counter">
 										{value?.length || 0} / {props.maxLength}
 									</div>
-								)}
+								)} */}
 							</div>
 						) : (
 							<input
