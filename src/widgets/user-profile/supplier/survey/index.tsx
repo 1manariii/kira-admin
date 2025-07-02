@@ -315,6 +315,7 @@ const ProfilePartnersSurvey: FC<IProps> = ({ defaultData, methods }) => {
 					textArea
 					name='description'
 					label='О компании'
+					maxLength={800}
 					placeholder='О компании'
 					info='Кратко опишите вашу компанию, расскажите чем она занимается, какие товары поставляет'
 					error={errors}

@@ -1,21 +1,21 @@
 .auth-block {
-	max-width: 563px;
-	width: 100%;
-	border-radius: 15px;
-	border: 1px solid #f6f6f6;
-	background: #fff;
-	box-shadow: 0px 2px 10px 0px rgba(12, 11, 11, 0.03);
-	margin: 0 auto;
-	box-sizing: border-box;
-	padding: 70px 80px;
+  max-width: 563px;
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid #f6f6f6;
+  background: #fff;
+  box-shadow: 0px 2px 10px 0px rgba(12, 11, 11, 0.03);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 70px 80px;
 }
 
 .input-block {
-	.input-note {
-		top: 20px;
-		right: 20px;
-		transform: translate(0);
-	}
+  .input-note {
+    top: 20px;
+    right: 20px;
+    transform: translate(0);
+  }
 }
 
 // .input-placeholder {
@@ -34,3 +34,21 @@
 // 		color: #f00;
 // 	}
 // }
+
+.char-counter {
+  text-align: right;
+  color: #5a5a5a;
+  font-family: "Montserrat";
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  padding: 0 10px 10px 0;
+}
+
+.char-counter-red {
+  color: red;
+}
+
+.char-counter-black {
+  color: #5a5a5a;
+}

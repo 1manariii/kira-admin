@@ -5,6 +5,7 @@ import ReactInputMask from 'react-input-mask';
 import PhoneInput from 'react-phone-input-2';
 import { IPropsInput } from '../types';
 import 'features/auth/ui/login/LoginForm.scss';
+import { kMaxLength } from 'buffer';
 
 export const Input: FC<IPropsInput> = ({
 	error,
@@ -122,11 +123,11 @@ export const Input: FC<IPropsInput> = ({
 									maxLength={props.maxLength} // HTML5 ограничение
 								/>
 								{/* Счётчик символов */}
-								{/* {props.maxLength && (
-									<div className="char-counter">
+								{props.maxLength && (
+									<div className={`char-counter ${value?.length===props.maxLength ? 'char-counter-red' : 'char-counter-black'}`}>
 										{value?.length || 0} / {props.maxLength}
 									</div>
-								)} */}
+								)}
 							</div>
 						) : (
 							<input
