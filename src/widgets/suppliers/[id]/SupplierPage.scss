@@ -1853,3 +1853,11 @@
 		grid-column: 1 / -1; /* От первой до последней колонки */
 	}
 }
+
+.information__cities {
+	display: flex;
+	justify-content: space-between;
+	.partner-information__item {
+		width: fit-content;
+	}	
+}

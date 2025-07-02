@@ -177,9 +177,9 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 									)}
 								</div>
 							</div>
-							<div className={isPartner ? '' : 'partner-information__cities'} style={!isPartner ? {
-								display: 'grid',
-								gridTemplateColumns: 'repeat(auto-fill, minmax(' + isMobile ? 200 : 300 + 'px, 1fr))',
+							<div className={isPartner ? 'information__cities' : 'partner-information__cities'} style={!isPartner ? {
+								display: 'flex',
+								justifyContent: 'space-between',
 								gap: '20px'
 							} : {
 								display: 'flex',
@@ -309,7 +309,7 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 													</svg>
 													{data?.email && (
 														<a href={`mailto:${data?.email}`}>
-															<TruncatedEmail email={data?.email} maxLength={16} />
+															{ data?.email } 
 														</a>
 													)}
 												</li>
@@ -471,31 +471,6 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 			</div>
 		</>
 	);
-};
-
-interface TruncatedEmailProps {
-  email: string;
-  maxLength?: number;
-}
-
-const TruncatedEmail: React.FC<TruncatedEmailProps> = ({ email, maxLength = 20 }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  if (email.length <= maxLength) {
-    return <span>{email}</span>;
-  }
-
-  return (
-    <span
-      onClick={() => setIsExpanded(!isExpanded)}
-      style={{
-        cursor: 'pointer',
-      }}
-      title={email}
-    >
-      {isExpanded ? email : `${email.slice(0, maxLength)}...`}
-    </span>
-  );
 };
 
 export default SuppliersDetail;
