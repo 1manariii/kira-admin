@@ -1,45 +1,41 @@
-import { useSettingTableStore } from '../../../app/store';
-import { getSupplerIcon } from '../../../assets/SupplersIcons';
-import { useCompanyTypes } from '../../../features/company/api';
-import { TableFilter, TableSettings } from '../../../features/main/ui';
-import { PickPartnerModal } from '../../../features/partners/ui';
-import { useGetProject, useGetProjectInfo } from '../../../features/projects/api/useGetProjects';
-import { useProjectByIdActions } from '../../../features/projects/api/useProjectByIdActions';
-import ProductsAmount from '../../../features/projects/ui/product-amount';
-import { useGetTariff } from '../../../features/tariff/api/useGetTariff';
+import { useSettingTableStore } from 'app/store';
+import { getSupplerIcon } from 'assets/SupplersIcons';
+import { useCompanyTypes } from 'features/company/api';
+import { TableFilter, TableSettings } from 'features/main/ui';
+import { PickPartnerModal } from 'features/partners/ui';
+import { useGetProject, useGetProjectInfo } from 'features/projects/api/useGetProjects';
+import { useProjectByIdActions } from 'features/projects/api/useProjectByIdActions';
+import ProductsAmount from 'features/projects/ui/product-amount';
+import { useGetTariff } from 'features/tariff/api/useGetTariff';
 import {
 	useGetCountries,
 	useGetCountriesRegion,
 	useGetCurrencies
-} from '../../../features/utils/api';
+} from 'features/utils/api';
 import fileDownload from 'js-file-download';
 import { FC, useEffect, useRef, useState } from 'react';
-import { ColorResult } from 'react-color';
-import pkg from 'react-color';
-import { useLocation, useNavigate, useParams } from 'react-router';
-import { Link } from 'react-router';
-import { axiosInstance } from '../../../shared/api';
-import { countryCodeName, URL_SITE } from '../../../shared/constants/constants';
+import { ColorResult, TwitterPicker } from 'react-color';
+import { axiosInstance } from 'shared/api';
+import { countryCodeName, URL_SITE } from 'shared/constants/constants';
 import {
 	useAlertMessage,
 	useOutsideClick,
 	useValueCurrency
-} from '../../../shared/hooks';
-import { TProject } from '../../../shared/services/types/project.types';
-import { TextToggle } from '../../../shared/ui/collapsible';
-import { Loader } from '../../../shared/ui/loader';
-import { PromptText } from '../../../shared/ui/prompt-text';
+} from 'shared/hooks';
+import { TProject } from 'shared/services/types/project.types';
+import { TextToggle } from 'shared/ui/collapsible';
+import { Loader } from 'shared/ui/loader';
+import { PromptText } from 'shared/ui/prompt-text';
 import { StarInfo } from '../../products/table/slices';
-import { SmartLink } from '../../../shared/ui/smart-link';
+import { SmartLink } from 'shared/ui/smart-link';
 import './ProjectPage.scss';
 import { SettingsSearchBarIcon } from 'assets/search-bar-icons/SettingsSearchBarIcon';
 import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SettingsPaletteIcon } from 'assets/search-bar-icons/SettingsPaletteIcon';
 import { CommentIcon } from 'assets/search-bar-icons/CommentIcon';
 import { TrashIcon } from 'assets/search-bar-icons/TrashIcon';
-
-
-const {TwitterPicker} = pkg;
+import { Link, useNavigate } from 'react-router';
+import { useLocation } from 'react-use';
 
 const tableFields = [
 	{ name: 'Страна', type: 'country_id', disabled: false },
@@ -234,6 +230,7 @@ const ProjectPage:FC<IProps> = (param) => {
 
 	const getExcelFile = async () => {
 		try {
+			// @ts-ignore
 			const id = location.pathname.split('/');
 			const project_id = id.pop();
 

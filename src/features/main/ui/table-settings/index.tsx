@@ -1,6 +1,7 @@
-import { useSettingTableStore } from '../../../../app/store';
+import { useSettingTableStore } from 'app/store';
 import clsx from 'clsx';
 import { FC, useState } from 'react';
+import 'widgets/products/ProductPage.scss'
 
 interface IProps {
 	isOpen?: boolean;
