@@ -951,12 +951,12 @@
 }
 
 .suppliers .product-searchbar-button:last-child {
-  border-radius: 0px 10px 10px 0px !important;
+  border-radius: 0px 5px 5px 0px !important;
 }
 
 @media (max-width: 1024px) {
 	.button-filter-mob {
-		display: block;
+		display: block !important;
 	}
 
 	.suppliers .product-searchbar-button:first-child {
@@ -1068,7 +1068,7 @@
   }
   .suppliers .product-searchbar-buttons {
     .product-searchbar-button:nth-child(1) {
-      border-radius: 0;
+      border: 0;
     }
     .product-searchbar-button:nth-child(2) {
       display: flex;
