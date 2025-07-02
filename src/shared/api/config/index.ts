@@ -6,9 +6,9 @@ export const WEB_SITE = import.meta.env.REACT_APP_WEB_SITE || 'https://kira.pw';
 export const ADMIN_ID = Number(import.meta.env.REACT_APP_ADMIN_ID || 94);
 
 export const backend_url =
-	import.meta.env.REACT_APP_API ||
+	// import.meta.env.REACT_APP_API ||
 	'https://api.kiratest.ru/main' 
-	|| `http://79.174.86.61:8000/api`;
+	// || `http://79.174.86.61:8000/api`;
 
 export const chat_socket_url =
 	import.meta.env.REACT_APP_SOCKET ||

@@ -1,16 +1,17 @@
-import Layout from '../../../shared/ui/layout'
-import React, { FC } from 'react'
-import ProjectPage from '../../../widgets/projects/[id]'
+import Layout from 'shared/ui/layout'
+import { FC, lazy } from 'react'
 
 interface IProps {
 	id: string
 }
 
+const ProjectPageLazy = lazy(()=>import('widgets/projects/[id]/index'))
+
 const ProjectsDetail:FC<IProps> = ({id}) => {
 	
 	return (
 		<Layout>
-			<ProjectPage id={id} />
+			<ProjectPageLazy id={id} />
 		</Layout>
 	)
 }
