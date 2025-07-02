@@ -29,6 +29,7 @@ import { PromptText } from 'shared/ui/prompt-text';
 import { StarInfo } from '../../products/table/slices';
 import { SmartLink } from 'shared/ui/smart-link';
 import './ProjectPage.scss';
+import 'widgets/user-profile/navigation/ProfileNav.scss'
 import { SettingsSearchBarIcon } from 'assets/search-bar-icons/SettingsSearchBarIcon';
 import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SettingsPaletteIcon } from 'assets/search-bar-icons/SettingsPaletteIcon';

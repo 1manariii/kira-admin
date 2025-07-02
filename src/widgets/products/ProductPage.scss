@@ -493,10 +493,10 @@
 .name-col {
 	max-width: 600px;
 	width: 100%;
-	padding-left: 0.1em;
-	padding-right: 0.1em;
+	padding-left: 0.1em !important;
+	padding-right: 0.1em !important;
 	position: relative;
-	padding: 0 !important;
+	// padding: 0 !important;
 }
 
 /* .name-col p {
@@ -1153,7 +1153,7 @@ tbody {
 		.manufacturer-col,
 		.tolist-col {
 			width: auto !important;
-			padding-left: 0.7em !important;
+			// padding-left: 0.7em !important;
 			padding-right: 0 !important;
 		}
 
