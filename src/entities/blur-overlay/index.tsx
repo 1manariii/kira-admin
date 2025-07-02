@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { useAlertMessage } from '../../shared/hooks';
 import { useSmartNavigate } from '../../shared/hooks/useSmartNavigate';
 import { SmartLink } from '../../shared/ui/smart-link';
+import 'widgets/user-profile/navigation/ProfileNav.scss'
 
 interface IProps {
 	error: any;

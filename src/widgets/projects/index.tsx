@@ -18,6 +18,7 @@ import { getCorrectDate } from '../../shared/utils/getCorrectDate';
 import { useSmartNavigate } from '../../shared/hooks/useSmartNavigate';
 import { SmartLink } from '../../shared/ui/smart-link';
 import './ProductControlPage.scss';
+import 'widgets/user-profile/navigation/ProfileNav.scss'
 
 const tariffsBlur = [undefined, 5, 7];
 

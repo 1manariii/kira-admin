@@ -106,7 +106,7 @@ export const TableProducts: FC<IProps> = ({
 							)}
 
 							{settingsParam && settingsParam?.includes('name') && (
-								<th className={clsx('article-col', 'article-col-name')}>
+								<th className={clsx('article-col', 'article-col-name', 'name-col')}>
 									Название
 								</th>
 							)}
@@ -219,7 +219,7 @@ export const TableProducts: FC<IProps> = ({
 									)}
 
 									{settingsParam && settingsParam?.includes('name') && (
-										<td className='name-col' aria-label='Название'>
+										<td className='name-col' aria-label='Название' style={{paddingLeft: '20px'}}>
 											<TextToggle text={i.name} lines={1} />
 										</td>
 									)}
