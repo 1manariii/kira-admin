@@ -7,8 +7,7 @@ export const ADMIN_ID = Number(import.meta.env.REACT_APP_ADMIN_ID || 94);
 
 export const backend_url =
 	import.meta.env.VITE_APP_API || 
-	'https://api.kiratest.ru/main' 
-	|| `http://79.174.86.61:8000/api`;
+	'https://api.kiratest.ru/main';
 
 export const chat_socket_url =
 	import.meta.env.VITE_APP_SOCKET ||
