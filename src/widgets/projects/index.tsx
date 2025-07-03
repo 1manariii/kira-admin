@@ -199,7 +199,7 @@ export const ProjectsPage = () => {
 			order_by: ordering,
 			start_date: startDate,
 			end_date: endDate,
-			responsible_user: responsible
+			owner_id: responsible
 		});
 	}, [projectDate, projectSort, responsibleUser]);
 

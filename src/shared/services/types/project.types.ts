@@ -68,7 +68,7 @@ export namespace TProject {
 		updated_at: string;
 		total_product_count: number;
 		currency_id: string;
-		responsible_user?: {
+		owner_id?: {
 			id: number;
 			full_name: string;
 		};
