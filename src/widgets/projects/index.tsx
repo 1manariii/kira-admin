@@ -514,7 +514,7 @@ export const ProjectsPage = () => {
 													display: window.matchMedia('(max-width: 768px)').matches ? 'none' : ''
 												}}>
 													<p className='price-col' style={{ width: 'fit-content' }}>
-														{getCurrencyCounty(i.total_price)}
+														{i.total_product_count === 0 ? 0 : getCurrencyCounty(i.total_price)}
 													</p>
 												</td>
 												<td style={{ padding: '10px 10px 10px 20px', display: 'flex' }}>
@@ -544,7 +544,7 @@ export const ProjectsPage = () => {
 
 					{!!isLoading && <Loader isFixed />}
 				</div>
-				{/* {(!tariffName || tariffsBlur.includes(data?.tariff?.id)) &&
+				{(!tariffName || tariffsBlur.includes(data?.tariff?.id)) &&
 					!isPending && (
 						<div className='profile-overlay fixed'>
 							<div className='profile-overlay-wrapper'>
@@ -573,7 +573,7 @@ export const ProjectsPage = () => {
 								</div>
 							</div>
 						</div>
-					)} */}
+					)}
 			</div>
 		</div>
 	);

@@ -12,8 +12,7 @@ export const backend_url =
 
 export const chat_socket_url =
 	import.meta.env.VITE_APP_SOCKET ||
-	'wss://api.kiratest.ru/main' ||
-	'ws://79.174.86.61:8000/api';
+	'wss://api.kiratest.ru/main';
 
 export const getChatUrl = (string: string) => `/chat${string}`;
 export const getCompanyUrl = (string: string) => `/company${string}`;
