@@ -154,7 +154,7 @@ export const ProjectsPage = () => {
 	const optionsResponsible = [
 		{ value: '', label: 'Все сотрудники' },
 		...(companyUsers?.map((user: TCompany.EmployeesCompany) => ({
-			value: `responsible_user=${user.id}`,
+			value: `owner_id=${user.id}`,
 			label: `${user.first_name} ${user.last_name}`
 		})) || [])
 	];
@@ -184,7 +184,7 @@ export const ProjectsPage = () => {
 			? projectDate?.split('end_date=')[1]
 			: null;
 
-		const responsible = responsibleUser?.includes('responsible_user')
+		const responsible = responsibleUser?.includes('owner_id')
 			? responsibleUser?.split('=')[1]
 			: null;
 
@@ -463,7 +463,7 @@ export const ProjectsPage = () => {
 							</tr>
 						</thead>
 						<tbody>
-							{!error && 
+							{!error &&
 								dataProject?.results?.map(i => {
 									return (
 										<tr key={i.id} className='projectcontrolpage-projects-body'>
@@ -544,7 +544,7 @@ export const ProjectsPage = () => {
 
 					{!!isLoading && <Loader isFixed />}
 				</div>
-				{(!tariffName || tariffsBlur.includes(data?.tariff?.id)) &&
+				{/* {(!tariffName || tariffsBlur.includes(data?.tariff?.id)) &&
 					!isPending && (
 						<div className='profile-overlay fixed'>
 							<div className='profile-overlay-wrapper'>
@@ -573,7 +573,7 @@ export const ProjectsPage = () => {
 								</div>
 							</div>
 						</div>
-					)}
+					)} */}
 			</div>
 		</div>
 	);
