@@ -17,6 +17,7 @@ import { FormWrapper } from 'shared/ui/form/form-wrapper';
 import { Input } from 'shared/ui/form/input';
 import { tokenParse } from 'shared/utils';
 import './ProfileEmployees.scss';
+import 'features/profile/ui/popup-profile/Popup.scss';
 
 const partnerListAccess = [`Корпоративный`, `Корпоративный поставщик`];
 const ProfileEmployees = () => {
