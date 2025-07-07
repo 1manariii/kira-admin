@@ -13,6 +13,7 @@ export function meta({ }: Route.MetaArgs) {
 export default function ForAgents() {
     return (
         <SuspenseWrapper>
+            <h1 style={{ color: "#f9f9fb", position: 'absolute', bottom: '100%' }}>Для агентов</h1>
             <ForAgentsPage />
         </SuspenseWrapper>
     );

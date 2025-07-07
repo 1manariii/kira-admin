@@ -1,4 +1,27 @@
 User-agent: *
-Disallow:
+Dissalow:
+  /account/profile/
+  /account/
+  /login/
+  /account/employees/
+  /account/help/
+  /account/password-change/
+  /account/request-suppliers/
+  /account/sources-statistics/
+  /account/tariffs/
+  /account/chat/
+  /account/agent/
+  /account/supplier/
+  /projects/
+
+Clean-param:  
+bx_sender_conversion_id
+  cm_id
+  utm
+  token
+  ref
+  search
+  code
+
 
 Sitemap: https://kira.pw/sitemap.xml 

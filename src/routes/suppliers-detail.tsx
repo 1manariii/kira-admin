@@ -7,8 +7,9 @@ import { Outlet } from 'react-router';
 
 export function meta({ params }: Route.MetaArgs) {
     return [
-        { title: `${params.name} | B2B Сервис для дистрибьюторов и оптовых поставщиков` },
-        { name: "description", content: "KIRA сервис по поиску оптовых поставщиков, производителей и товаров по оптовым ценам" },
+        { title: `Поставщик ${params.name} на KIRA | B2B маркетплейс` },
+        { name: "description", content: `Предложения поставщика ${params.name} - купить товары оптом, узнать цены и отзывы, контакты` },
+        { name: "robots", value: 'all' }
     ];
 }
 

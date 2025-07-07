@@ -29,34 +29,34 @@ interface IProps {
 export const footerLink = [
 	{
 		name: 'Поиск товаров',
-		to: '/search',
+		to: '/search/',
 		icon: <SearchIcon />
 	},
 	{
 		name: 'Каталог поставщиков',
-		to: '/suppliers',
+		to: '/suppliers/',
 		icon: <CheckListJSX />
 	},
 	{
 		name: 'Каталог агентов',
-		to: '/agents',
+		to: '/agents/',
 		icon: <PiHandshakeLight />
 	},
 	{
 		name: 'Покупателям',
-		to: '/for-buyers',
+		to: '/for-buyers/',
 		icon: <BuyersJSX />,
 		authHide: true
 	},
 	{
 		name: 'Поставщикам',
-		to: '/for-suppliers',
+		to: '/for-suppliers/',
 		icon: <UserJSX />,
 		authHide: true
 	},
 	{
 		name: 'Агентам',
-		to: '/for-agent',
+		to: '/for-agent/',
 		icon: <HandMoneyJSX />,
 		authHide: true
 	},

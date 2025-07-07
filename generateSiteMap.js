@@ -5,7 +5,10 @@ const routes = [
 	'/',
 	'/for-buyers/',
 	'/for-suppliers/',
-	'/for-agent/'
+	'/for-agent/',
+	'/suppliers/',
+ 	'/agents/',
+	'/search/'
 ];
 
 const sitemapStream = new SitemapStream({
@@ -19,7 +22,7 @@ routes.forEach(route => {
 sitemapStream.end();
 streamToPromise(sitemapStream)
 	.then(data => {
-		writeFileSync('public/sitemap.xml', data.toString());
+		writeFileSync('public/sitemap1.xml', data.toString());
 		console.log('Sitemap создан: public/sitemap.xml');
 	})
 	.catch(err => {

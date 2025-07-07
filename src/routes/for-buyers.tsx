@@ -13,6 +13,7 @@ export function meta({ }: Route.MetaArgs) {
 export default function ForBuyersPage() {
     return (
         <SuspenseWrapper>
+            <h1 style={{ color: "#f9f9fb", position: 'absolute', bottom: '100%' }}>Для покупателей</h1>
             <BuyersPage />
         </SuspenseWrapper>
     );

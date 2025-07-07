@@ -82,9 +82,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="verify-admitad" content="6b8462eb24" />
         <meta name="google-site-verification" content="gVr286gFoWiLCSisliix9BtEHQCGrD6xmih9hJjJXXRA" />
 
-        {/* Title */}
-        <title>KIRA | B2B маркетплейс для дистрибьюторов и производителей</title>
-
         {/* Meta + Links */}
         <Meta />
         <Links />

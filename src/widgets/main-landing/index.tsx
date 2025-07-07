@@ -65,9 +65,12 @@ const MainLanding = () => {
 			<div className={styles.firstWrapper}>
 				<div className={clsx('container', styles.first)}>
 					<div className={styles.left}>
-						<h1>
+						<div className={styles.title}>
 							Откройте для себя <span>безграничные возможности </span>
 							международной торговли
+						</div>
+						<h1 style={{color: '#f9f9fb', fontSize: '8px'}}>
+							B2B маркетплейс - портал поставщиков и производителей
 						</h1>
 						<p>
 							KIRA — это B2B-маркетплейс, объединяющий производителей и
