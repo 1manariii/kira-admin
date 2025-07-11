@@ -176,10 +176,7 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 						<HelpIcon />
 						<span>Помощь</span>
 					</NavLink>
-					<NavLink to='/account/chat' onClick={onClickButton}>
-						<ChatIcon />
-						<span>Чат поддержки</span>
-					</NavLink>
+					
 					<NavLink to='/account/agent' onClick={onClickButton}>
 						<PartnerIcon />
 						<span>Стать агентом</span>
