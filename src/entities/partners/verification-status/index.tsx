@@ -37,7 +37,7 @@ const icons = {
 const VerificationStatus: FC<IProps> = ({ status }) => {
 	const [statusText, setStatusText] = useState('Данные проверяются');
 	const location = useLocation();
-  
+
 	useEffect(() => {
 		switch (status) {
 			case 'SUCCESS':
@@ -82,10 +82,11 @@ const DescriptionStatus: FC<IProps> = ({ status }) => {
 		return (
 			<span>
 				Мы не смогли проверить указанные вами данные.{' '}
-				<Link to={'/account/chat/'}>
+				{/* <Link to={'/account/chat/'}>
 					<br />
 					Свяжитесь с поддержкой
-				</Link>{' '}
+				</Link>{' '} */}
+				напишите на почту info@kirapw.com
 				для уточнения информации.
 			</span>
 		);
@@ -94,7 +95,10 @@ const DescriptionStatus: FC<IProps> = ({ status }) => {
 		<span>
 			В течении 24 часов наши специалисты проверят ваши данные. Если у вас
 			возникнут вопросы, вы можете{' '}
-			<Link to={'/account/chat/'}>написать в поддержку.</Link>
+			написать на почту info@kirapw.com
+			{/* <Link to={'/account/chat/'}>
+				написать в поддержку.
+			</Link> */}
 		</span>
 	);
 };

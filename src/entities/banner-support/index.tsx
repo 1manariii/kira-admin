@@ -21,10 +21,11 @@ const BannerSupport = () => {
 				<p>
 					В разделе помощь, узнайте подробнее о возможностях тарифов или
 					свяжитесь с поддержкой.
+					Напишите на почту info@kirapw.com
 				</p>
-				<div className='banner-support__btn'>
+				{/* <div className='banner-support__btn'>
 					<Link to='/account/chat/'>Написать в поддержку </Link>
-				</div>
+				</div> */}
 			</div>
 		</div>
 	);

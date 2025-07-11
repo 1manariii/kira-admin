@@ -21,7 +21,7 @@ export default [
   route("account/employees/", "routes/account/employees.tsx"),
   route("account/password-change/*", "routes/account/password-change.tsx"),
   route("account/help/", "routes/account/help.tsx"),
-  route("account/chat/", "routes/account/chat.tsx"),
+  // route("account/chat/", "routes/account/chat.tsx"),
   route("account/agent/", "routes/account/agent.tsx"),
   route("account/supplier/", "routes/account/supplier.tsx"),
   route("account/request-suppliers/", "routes/account/request-suppliers.tsx"),
