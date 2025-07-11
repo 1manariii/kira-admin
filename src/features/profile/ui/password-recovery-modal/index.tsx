@@ -32,7 +32,7 @@ const PasswordRecoveryModal: FC<IProps> = ({ isOpen, onClose }) => {
 
 	const openModalCode = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		const forgot_url = `https://id.kira.pw/`;
+		const forgot_url = `https://id.kiratest.ru/`;
 		try {
 			await emailRecovery.mutateAsync({
 				to_email: email?.current?.value,

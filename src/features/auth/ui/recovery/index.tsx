@@ -22,9 +22,7 @@ const RecoveryPass = () => {
 	const { onRecoveryPassword, onSendRecoveryPassword } = useAuthActions();
 
 	const emailRecoverySubmit = async (dataForm: FieldValues) => {
-
-		// const forgot_url = `${window.location.origin}/`;
-		const forgot_url = `https://kira.pw/`;
+		const forgot_url = `https://id.kiratest.ru/`;
 
 		const dataFirst = {
 			forgot_url: `${forgot_url}recovery`,
