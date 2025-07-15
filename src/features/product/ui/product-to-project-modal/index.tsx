@@ -1,15 +1,16 @@
-import { FolderIcon } from '../../../../assets/ProductsIcon';
+import { FolderIcon } from 'assets/ProductsIcon';
 import clsx from 'clsx';
 import { FoldersProjectSelect } from '../../../../entities/folder-project-select';
 import { useGetProject, useProjectsActions } from '../../../projects/api';
 import { FC, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { useAlertMessage } from '../../../../shared/hooks';
-import { TProduct, TProject } from '../../../../shared/services/types';
-import { FormWrapper } from '../../../../shared/ui/form/form-wrapper';
-import { Input } from '../../../../shared/ui/form/input';
-import { Modal } from '../../../../shared/ui/modal';
+import { useAlertMessage } from 'shared/hooks';
+import { TProduct, TProject } from 'shared/services/types';
+import { FormWrapper } from 'shared/ui/form/form-wrapper';
+import { Input } from 'shared/ui/form/input';
+import { Modal } from 'shared/ui/modal';
+import 'features/profile/ui/popup-profile/Popup.scss';
 
 interface IProps {
 	dataProduct?: TProduct.Data;
