@@ -178,9 +178,7 @@ const SuppliersDetail:FC<IProps> = ({name}) => {
 								</div>
 							</div>
 							<div className={isPartner ? 'information__cities' : 'partner-information__cities'} style={!isPartner ? {
-								display: 'flex',
-								justifyContent: 'space-between',
-								gap: '20px'
+								display: 'grid'
 							} : {
 								display: 'flex',
 								flexDirection: isMobile ? 'column' : 'row',
