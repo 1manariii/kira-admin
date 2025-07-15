@@ -1,7 +1,7 @@
 import { FolderIcon } from 'assets/ProductsIcon';
 import clsx from 'clsx';
-import { FoldersProjectSelect } from '../../../../entities/folder-project-select';
-import { useGetProject, useProjectsActions } from '../../../projects/api';
+import { FoldersProjectSelect } from 'entities/folder-project-select';
+import { useGetProject, useProjectsActions } from 'features/projects/api';
 import { FC, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
