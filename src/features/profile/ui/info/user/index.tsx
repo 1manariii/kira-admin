@@ -121,7 +121,7 @@ const ProfileInfoUser = () => {
 	const onConfirmEmailUrl = async () => {
 		try {
 			await onVerifyEmail.mutateAsync(
-				window.location.origin + '/account/profile'
+				'https://id.' + window.location.host + '/account/profile'
 			);
 			addAlertMessage('Ссылка для подтверждения выслана на почту', 'info');
 		} catch (error: any) {
