@@ -81,7 +81,7 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 	const onConfirmEmailUrl = async () => {
 		try {
 			await onVerifyEmail.mutateAsync(
-				'https://id.' + window.location.host + '/account/profile'
+				window.location.origin + '/account/profile'
 			);
 			addAlertMessage('Ссылка для подтверждения выслана на почту', 'info');
 		} catch (error: any) {
