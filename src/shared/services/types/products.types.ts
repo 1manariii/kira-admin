@@ -15,6 +15,8 @@ export namespace TProduct {
 		name: string;
 		type: TSupplier.SupplerType;
 		prices: Price[];
+		main_currency?: string;
+		main_price?: string;
 	};
 
 	export type Data = {

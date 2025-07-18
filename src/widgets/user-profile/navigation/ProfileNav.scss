@@ -253,7 +253,7 @@
 
 @media (max-width: 1060px) {
 	.profile nav {
-		width: 315px;
+		width: auto;
 	}
 
 	.content {
@@ -278,6 +278,10 @@
 
 	.profile-overlay {
 		padding: 30px;
+	}
+
+	.tariff-content {
+		width: 100%;
 	}
 
 	.profile nav a {

@@ -5,6 +5,7 @@ import {
 	RegisterOptions
 } from 'react-hook-form';
 import { TCommon } from '../../../services/types';
+import React, { ReactNode } from 'react';
 
 export interface IPropsInput
 	extends React.DetailedHTMLProps<
@@ -25,6 +26,8 @@ export interface IPropsInput
 	noMargin?: boolean;
 	isPassword?: boolean;
 	maxWidth?: string;
+	startIcon?: ReactNode;
+	endIcon?: ReactNode;
 	mod?: 'small' | 'outline' | 'ultra_small';
 	onClickEvent?: () => void;
 }

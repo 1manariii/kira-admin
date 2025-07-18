@@ -13,6 +13,25 @@ export const useFeedActions = () => {
 			queryClient.invalidateQueries({ queryKey: [`all price list`] });
 		}
 	});
+
+	const onGetPriceList = useMutation({
+		mutationFn: (params: TFeed.SelfParams) => FeedService.getYourProducts(params),
+		mutationKey: ['getSelfProductList'],
+		retry: 0,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: [`all self product list`] });
+		}
+	});
+
+	const onAddSourcePriceList = useMutation({
+		mutationFn: (data: TFeed.Source) => FeedService.addSourcePriceList(data),
+		mutationKey: ['addPriceList'],
+		retry: 0,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: [`all price list`] });
+		}
+	})
+
 	const onUpdatePriceListApi = useMutation({
 		mutationFn: (data: TFeed.CreateApi) => FeedService.addApiPriceList(data),
 		mutationKey: ['addApiPriceList'],
@@ -23,7 +42,9 @@ export const useFeedActions = () => {
 	});
 
 	return {
+		onGetPriceList,
 		onUpdatePriceList,
-		onUpdatePriceListApi
+		onUpdatePriceListApi,
+		onAddSourcePriceList
 	};
 };

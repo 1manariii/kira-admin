@@ -29,6 +29,11 @@
 		}
 	}
 
+	&.static {
+		height: auto;
+		padding: 30px 0;
+	}
+
 	.loader {
 		display: block;
 		color: var(--main-color);

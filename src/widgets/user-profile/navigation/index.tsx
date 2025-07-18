@@ -50,7 +50,7 @@ interface IProps {
 const ProfileNav: FC<IProps> = ({ children }) => {
 	const { addAlertMessage } = useAlertMessage();
 	const { onVerifyEmail } = useAuthActions();
-
+	const [isResize, setIsResize] = useState(false)
 	const { isMobile } = useIsMobile(480);
 	const { userData, isPending, isError } = useGetUser();
 	const location = useLocation();
@@ -95,7 +95,13 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 			setTariffDate(format(data.expired_in, 'dd.MM.yyyy'));
 		}
 	}, [data]);
-
+	useEffect(() => {
+		if (window.innerWidth <= 1060) {
+			setIsResize(true)
+		} else {
+			setIsResize(false)
+		}
+	}, [])
 	return (
 		<>
 			{!userData?.is_verified && !isPending && (
@@ -157,44 +163,107 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 				<ToggleMobNavButton isShowNav={isShowNav} onClick={onClickButton} />
 				<nav className={isShowNav ? 'show' : ''}>
 					<NavLink to='/account/profile' onClick={onClickButton}>
-						<UserIcon />
-						<span>Профиль</span>
+						{isResize ? (
+							<UserIcon />
+						) : (
+							<>
+								<UserIcon />
+								<span>Профиль</span>
+							</>
+						)}
 					</NavLink>
 					<NavLink to='/account/tariffs' onClick={onClickButton}>
-						<TariffsIcon />
-						<span>Тарифы и оплата</span>
+						{isResize ? (
+							<TariffsIcon />
+						) : (
+							<>
+								<TariffsIcon />
+								<span>Тарифы и оплата</span>
+							</>
+						)}
 					</NavLink>
 					<NavLink to='/account/employees' onClick={onClickButton}>
-						<EmployeesIcon />
-						<span>Сотрудники</span>
+						{isResize ? (
+							<EmployeesIcon />
+						) : (
+							<>
+								<EmployeesIcon />
+								<span>Сотрудники</span>
+							</>
+						)}
 					</NavLink>
 					<NavLink to='/account/password-change' onClick={onClickButton}>
-						<PasswordIcon />
-						<span>Смена пароля</span>
+						{isResize ? (
+							<PasswordIcon />
+						) : (
+							<>
+								<PasswordIcon />
+								<span>Смена пароля</span>
+							</>
+						)}
 					</NavLink>
 					<NavLink to='/account/help' onClick={onClickButton}>
-						<HelpIcon />
-						<span>Помощь</span>
+						{isResize ? (
+							<HelpIcon />
+						) : (
+							<>
+								<HelpIcon />
+								<span>Помощь</span>
+							</>
+						)}
 					</NavLink>
-
+					<NavLink to='/account/chat' onClick={onClickButton}>
+						{isResize ? (
+							<ChatIcon />
+						) : (
+							<>
+								<ChatIcon />
+								<span>Чат поддержки</span>
+							</>
+						)}
+					</NavLink>
 					<NavLink to='/account/agent' onClick={onClickButton}>
-						<PartnerIcon />
-						<span>Стать агентом</span>
+						{isResize ? (
+							<PartnerIcon />
+						) : (
+							<>
+								<PartnerIcon />
+								<span>Стать агентом</span>
+							</>
+						)}
 					</NavLink>
 
 					<NavLink to='/account/supplier' onClick={onClickButton}>
-						<PartnerIcon />
-						<span>Стать поставщиком</span>
+						{isResize ? (
+							<PartnerIcon />
+						) : (
+							<>
+								<PartnerIcon />
+								<span>Стать поставщиком</span>
+							</>
+						)}
 					</NavLink>
 
 					<NavLink to='/account/sources-statistics' onClick={onClickButton}>
-						<SourcesStatisticsIcon />
-						<span>Загрузить товары</span>
+						{isResize ? (
+							<SourcesStatisticsIcon />
+						) : (
+							<>
+								<SourcesStatisticsIcon />
+								<span>Загрузить товары</span>
+							</>
+						)}
 					</NavLink>
 
 					<NavLink to='/account/request-suppliers' onClick={onClickButton}>
-						<RequestSuppliersIcon />
-						<span>Запросы агентам</span>
+						{isResize ? (
+							<RequestSuppliersIcon />
+						) : (
+							<>
+								<RequestSuppliersIcon />
+								<span>Запросы агентам</span>
+							</>
+						)}
 					</NavLink>
 				</nav>
 

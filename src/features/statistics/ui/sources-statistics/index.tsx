@@ -1,74 +1,175 @@
+import { useEffect, useState } from 'react';
+import { useRoleUser } from 'shared/hooks';
+import { Button } from 'shared/ui/form/button';
+import { Input } from 'shared/ui/form/input';
+import { useForm } from 'react-hook-form';
+import TableModile from './TableMobile/TableMobile';
+import Table from './Table/Table';
+import StatisticsDiagram from './StatisticsDiagram';
+import FirstModal from 'features/profile/ui/source-static-modal/FirstModal';
+import FeedService from 'shared/services/feed.service';
+import { TFeed } from 'shared/services/types/feed.service';
 import 'assets/Numbers';
 import 'assets/input.scss';
-
-import { useGetTariff } from '../../../tariff/api/useGetTariff';
-import { useState } from 'react';
 import './SourcesStatistics.scss';
-import 'features/auth/ui/AuthForm.scss'
-import 'features/profile/ui/info/profile/ProfileInfo.scss'
-import { useRoleUser } from '../../../../shared/hooks';
-import DownloadMethod from './DownloadMethod';
-import StatisticsDiagram from './StatisticsDiagram';
-
-const partnerListAccess = [
-	'Поставщик',
-	'Корпоративный поставщик',
-	`Прайс-лист с меткой "Под заказ"`,
-	`Размещение прайс-листа`
-];
+import 'features/auth/ui/AuthForm.scss';
+import 'features/profile/ui/info/profile/ProfileInfo.scss';
+import BannerSupport from 'entities/banner-support';
+import { MyOptionType } from 'shared/ui/form/types';
+import { useGetCountries, useGetCurrencies } from 'features/utils/api';
+import { URL_SITE } from 'shared/constants/constants';
+import SourcesStatisticsTitle from './SourcesStatisticsTitle';
+import { useQuery } from '@tanstack/react-query';
+import { Loader } from 'shared/ui/loader';
+import { queryClient } from 'shared/libs/react-query';
 
 const SourcesStatistics = () => {
 	const { isOwnerCompany } = useRoleUser();
-	const [showOverlay, setShowOverlay] = useState(false);
-	const [isOpen, setIsOpen] = useState(false);
-	const { tariffName, isPending } = useGetTariff();
+	const [isOpenPriceList, setIsOpenPriceList] = useState(false);
+	const [currentPage, setCurrentPage] = useState(1);
+	const [currenciesData, setCurrenciesData] = useState<MyOptionType[]>([]);
+	const { control, watch } = useForm();
+	const search = watch('search');
+	const isMobile = window.innerWidth < 768;
 
-	const onCloseModal = () => {
-		setIsOpen(false);
+	// Загрузка товаров через useQuery
+	const {
+		data: selfProducts = { results: [], num_pages: 1 },
+		isLoading,
+		refetch
+	} = useQuery<TFeed.ResultResponseSelfProduct>({
+		queryKey: ['all self product list', currentPage, isMobile],
+		queryFn: async () => {
+			const params = isMobile ? { page_size: 7, page: currentPage } : {};
+			const res = await FeedService.getYourProducts(params);
+
+			// На мобильной версии: если page > 1, добавляем к уже загруженным
+			if (isMobile && currentPage > 1) {
+				const previousData = queryClient.getQueryData<TFeed.ResultResponseSelfProduct>(['all self product list', currentPage - 1, isMobile]);
+
+				return {
+					...res,
+					results: [...(previousData?.results || []), ...res.results]
+				};
+			}
+
+			return res;
+		},
+		staleTime: 1000 * 60 * 5, // 5 минут
+		gcTime: 1000 * 60 * 10, // 10 минут
+		placeholderData: (prevData) => prevData, // сохраняет предыдущие данные при пагинации
+	});
+
+	// Поиск товаров
+	const {
+		data: searchResults = { results: [], num_pages: 1 },
+		refetch: refetchSearch
+	} = useQuery<TFeed.ResultResponseSelfProduct>({
+		queryKey: ['self product search', search],
+		queryFn: () => FeedService.getYourProducts({ search }),
+		enabled: false
+	});
+
+	// Загрузка товаров
+	const onSearch = () => {
+		if (search) {
+			refetchSearch();
+		} else {
+			refetch();
+		}
 	};
 
-	const [isModalVisible, setModalVisible] = useState(false);
-
-	const openModal = () => {
-		setModalVisible(true);
+	const handleLoadMore = () => {
+		if (currentPage < selfProducts.num_pages) {
+			setCurrentPage(prev => prev + 1);
+		}
 	};
 
-	const closeModal = () => {
-		setModalVisible(false);
-	};
+	// Блокировка скролла
+	useEffect(() => {
+		const appElement = document.querySelector('html') as HTMLElement;
+		if (isOpenPriceList) {
+			appElement.style.overflowY = 'hidden';
+		} else {
+			appElement.style.overflowY = '';
+		}
+		return () => {
+			appElement.style.overflowY = '';
+		};
+	}, [isOpenPriceList]);
+
+	// Подготовка данных для ReactSelect
+	const { data: dataCurrencies } = useGetCurrencies();
+	const { data: dataCountries } = useGetCountries();
+
+	useEffect(() => {
+		if (dataCurrencies && dataCountries) {
+			const currenciesResponseData = dataCurrencies.map(i => {
+				const foundFlag = dataCountries.find(k => k.id === i.country_id);
+				return {
+					value: i.country_id,
+					label: i.id,
+					flag: URL_SITE + foundFlag?.flag
+				};
+			});
+			setCurrenciesData(currenciesResponseData);
+		}
+	}, [dataCurrencies, dataCountries]);
 
 	return (
 		<>
-			<div className='sources-statistics'>
-				<div className='profile-container'>
-					<div className='warning-text'>
-						<p>Чтобы ваше предложение стало доступно, следуйте инструкции.</p>
+			<FirstModal show={isOpenPriceList} setShow={() => setIsOpenPriceList(false)} defaultStep={1} />
+
+			<div className="sources-statistics">
+				<div className="profile-container">
+					<SourcesStatisticsTitle onClick={() => setIsOpenPriceList(true)} />
+
+					<div className="sources-statistics-list-block">
+						<div className="sources-statistics-list-block-filter">
+							<Input
+								control={control}
+								name="search"
+								label="Введите название товара"
+								endIcon={
+									<svg onClick={onSearch} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+										<path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+									</svg>
+								}
+							/>
+							<Button mode="outline">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" width={24} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+									<path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
+								</svg>
+							</Button>
+						</div>
+						{isLoading ? (
+							<Loader isStatic isMini />
+						) : (
+							<>
+								{
+									isMobile ? (
+										<TableModile
+											data={search ? searchResults.results : selfProducts.results}
+											onClick={handleLoadMore}
+											nextPage={currentPage < selfProducts.num_pages}
+											currenciesData={currenciesData}
+										/>
+									) : (
+										<Table
+											data={search ? searchResults.results : selfProducts.results}
+											currenciesData={currenciesData}
+										/>
+									)}
+							</>
+						)}
 					</div>
-					{/* <Dropdown
-						title='Источник данных'
-						content={<DataSource />}
-						number={<FirstNumber />}
-					/> */}
-					<DownloadMethod />
-					{/* <Dropdown
-						title='Способ загрузки'
-						content={<DownloadMethod />}
-						// number={<SecondNumber />}
-						number={<FirstNumber />}
-
-					/> */}
 				</div>
-
 				<StatisticsDiagram />
 			</div>
-			<div className='sources-statistics-support'>{/*<BannerSupport />*/}</div>
 
-			{/* <BlurOverlay
-				isWindow
-				error={'dev'}
-				// error={isOwnerCompany ? 'Тариф источников' : 'Владелец у источников'}
-				listData={partnerListAccess}
-			/> */}
+			<div className="sources-statistics-support">
+				<BannerSupport />
+			</div>
 		</>
 	);
 };

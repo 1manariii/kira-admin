@@ -1,0 +1,193 @@
+
+import { FC, useEffect, useState } from 'react';
+import BackIcon from './icons/BackIcon';
+import { Input } from 'shared/ui/form/input';
+import { useForm } from 'react-hook-form';
+import { Button } from 'shared/ui/form/button';
+import AddImageIcon from './icons/AddImageIcon';
+import FeedService from 'shared/services/feed.service';
+import { TFeed } from 'shared/services/types/feed.service';
+import { useAlertMessage } from 'shared/hooks';
+import { ReactSelect } from 'shared/ui/form/react-select';
+import { MyOptionType } from 'shared/ui/form/types';
+import { useGetCountries, useGetCurrencies } from 'features/utils/api';
+import { URL_SITE } from 'shared/constants/constants';
+
+interface FormData {
+    name: string;
+    article: string;
+    manufacturer: string;
+    description: string;
+    price: string;
+    currency: MyOptionType;
+    stock_available: string;
+    stock_quantity: string;
+    transit_quantity: string;
+    width: number;
+    height: number;
+    depth: number;
+    weight: number;
+    image: string;
+}
+
+interface AddNewProductStepIProps {
+    dataNewProduct: TFeed.SearchProduct;
+    setDataNewProduct: React.Dispatch<React.SetStateAction<TFeed.SearchProduct>>;
+    currenciesData: MyOptionType[];
+}
+
+export default function AddNewProductStep({
+    dataNewProduct,
+    setDataNewProduct,
+    currenciesData
+}: AddNewProductStepIProps) {
+    const { control, watch, setValue } = useForm<FormData>({
+        defaultValues: {
+            name: dataNewProduct.name || '',
+            article: dataNewProduct.article || '',
+            manufacturer: dataNewProduct.manufacturer || '',
+            description: dataNewProduct.description || '',
+            price: dataNewProduct.price?.toString() || '',
+            currency: currenciesData.find(item => item.label === dataNewProduct.currency),
+            stock_available: dataNewProduct.stock_available?.toString() || '',
+            stock_quantity: dataNewProduct.stock_quantity?.toString() || '',
+            transit_quantity: dataNewProduct.transit_quantity?.toString() || '',
+            width: dataNewProduct.width || 0,
+            height: dataNewProduct.height || 0,
+            depth: dataNewProduct.depth || 0,
+            weight: dataNewProduct.weight || 0,
+            image: '',
+        },
+    });
+
+    // Отслеживаем все поля
+    const name = watch('name');
+    const article = watch('article');
+    const manufacturer = watch('manufacturer');
+    const description = watch('description');
+    const price = watch('price');
+    const currency = watch('currency');
+    const stock_available = watch('stock_available');
+    const stock_quantity = watch('stock_quantity');
+    const transit_quantity = watch('transit_quantity');
+    const width = watch('width');
+    const height = watch('height');
+    const depth = watch('depth');
+    const weight = watch('weight');
+    const image = watch('image');
+
+    // Обновляем dataNewProduct при любом изменении
+    useEffect(() => {
+        setDataNewProduct((prev) => ({
+            ...prev,
+            name,
+            article: article ? article : '',
+            manufacturer: manufacturer ? manufacturer : '',
+            description,
+            price: price,
+            currency: currency.label as string,
+            stock_available: stock_available ? stock_available : '',
+            stock_quantity: stock_quantity ? stock_quantity : '',
+            transit_quantity: transit_quantity ? transit_quantity : '',
+            width: width ? width : 0,
+            height: height ? height : 0,
+            depth: depth ? depth : 0,
+            weight: weight ? weight : 0,
+            image: image ? image : ''
+        }));
+    }, [
+        name,
+        article,
+        manufacturer,
+        description,
+        price,
+        currency,
+        stock_available,
+        stock_quantity,
+        transit_quantity,
+        width,
+        height,
+        depth,
+        weight,
+        image,
+        setDataNewProduct,
+    ]);
+
+    return (
+        <div className="modal__second-wrapper">
+            <div className="modal__second-body">
+                <div className="addnewproduct-wrapper">
+                    <h3 className="addnewproduct-title">Основные данные</h3>
+                    <div className="addnewproduct-form-one">
+                        <Input control={control} name="name" label="Название" required info="Test" />
+                        <Input control={control} name="article" label="Артикул товара" info="Test" />
+                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Test" />
+                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Test" textArea />
+                    </div>
+                </div>
+
+                <div className="addnewproduct-wrapper">
+                    <h3 className="addnewproduct-title">Цена, остатки, условия продажи</h3>
+                    <div className="addnewproduct-form-two">
+                        <Input control={control} name="price" label="Цена" required info="Test" />
+                        <ReactSelect
+                            control={control}
+                            name='currency'
+                            label='Ваша валюта'
+                            options={currenciesData}
+                            disabled={!currenciesData}
+                        />
+                        <Input control={control} name="stock_available" label="Доступно на складе" info="Test" />
+                        <Input control={control} name="stock_quantity" label="Количество на складе" info="Test" />
+                        <Input control={control} name="transit_quantity" label="Количество в транзите" info="Test" />
+                    </div>
+                </div>
+
+                <div className="addnewproduct-wrapper">
+                    <h3 className="addnewproduct-title">Габариты и вес с упаковкой</h3>
+                    <div className="addnewproduct-form-three">
+                        <Input control={control} name="width" label="Ширина, м" info="Test" />
+                        <Input control={control} name="height" label="Высота, м" info="Test" />
+                        <Input control={control} name="depth" label="Глубина, м" info="Test" />
+                        <Input control={control} name="weight" label="Вес, кг" info="Test" />
+                    </div>
+                </div>
+
+                <div className="addnewproduct-wrapper">
+                    <h3 className="addnewproduct-title">Изображение</h3>
+                    <div className="addnewproduct-form-four">
+                        <Input control={control} name="image" label="Ссылка на изображение" info="Test" />
+                        <Button><AddImageIcon /></Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+
+interface IProps {
+    dataNewProduct: TFeed.SearchProduct;
+    prevStep: () => void;
+}
+
+export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct }) => {
+    const { addAlertMessage } = useAlertMessage()
+    const onAddOneProduct = async () => {
+        await FeedService.addOneProduct(dataNewProduct).then(() => {
+            addAlertMessage('Товар успешно добавлен', 'success')
+        }).catch(err => {
+            addAlertMessage(`Ошибка при создании товара ${err}`, 'error')
+        })
+    }
+
+    return (
+        <div className="modal__second-footer">
+            <div className="modal__second-footer__back" onClick={prevStep}>
+                <BackIcon />
+                <span>Назад</span>
+            </div>
+            <button className="modal__second-footer__btn" onClick={onAddOneProduct}>Сохранить</button>
+        </div>
+    );
+};

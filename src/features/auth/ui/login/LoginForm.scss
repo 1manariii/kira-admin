@@ -18,6 +18,33 @@
   }
 }
 
+.input-with-icons {
+  position: relative;
+}
+
+.start-icon,
+.end-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+}
+
+.start-icon {
+  left: 14px;
+}
+
+.end-icon {
+  right: 14px;
+}
+
 // .input-placeholder {
 // 	position: absolute;
 // 	left: 20px;

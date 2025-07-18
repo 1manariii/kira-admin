@@ -1,0 +1,194 @@
+import { FC, useEffect, useState } from "react";
+import { Button } from "shared/ui/form/button";
+import { Input } from "shared/ui/form/input";
+import AddImageIcon from "./icons/AddImageIcon";
+import { useForm } from "react-hook-form";
+import { ReactSelect } from "shared/ui/form/react-select";
+import { MyOptionType } from "shared/ui/form/types";
+import { useGetCountries, useGetCurrencies } from "features/utils/api";
+import { URL_SITE } from "shared/constants/constants";
+import { useAlertMessage } from "shared/hooks";
+import FeedService from "shared/services/feed.service";
+import BackIcon from "./icons/BackIcon";
+import { TFeed } from "shared/services/types/feed.service";
+import { da } from "date-fns/locale";
+
+interface FormData {
+    name: string;
+    article: string;
+    manufacturer: string;
+    description: string;
+    price: string;
+    currency: MyOptionType;
+    stock_available: string;
+    stock_quantity: string;
+    transit_quantity: string;
+    width: number;
+    height: number;
+    depth: number;
+    weight: number;
+    image: string;
+}
+
+interface IProps {
+    dataEditProduct: TFeed.SelfProduct;
+    setDataEditProduct: (newData: TFeed.SelfProduct) => void;
+    currenciesData: MyOptionType[];
+}
+
+const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData }) => {
+    const { control, watch, setValue } = useForm<FormData>({
+        defaultValues: {
+            name: dataEditProduct.name || '',
+            article: dataEditProduct.article || '',
+            // manufacturer: dataEditProduct.manufacturer || '',
+            manufacturer: '',
+            description: dataEditProduct.description || '',
+            price: dataEditProduct.price?.toString() || '',
+            currency: currenciesData.find(item => item.label === dataEditProduct.currency_id),
+            stock_available: dataEditProduct.stock_available?.toString() || '',
+            stock_quantity: dataEditProduct.stock_quantity?.toString() || '',
+            transit_quantity: dataEditProduct.transit_quantity?.toString() || '',
+            width: dataEditProduct.width || 0,
+            height: dataEditProduct.height || 0,
+            depth: dataEditProduct.depth || 0,
+            weight: dataEditProduct.weight || 0,
+            image: ''
+        },
+    });
+
+    const name = watch('name');
+    const article = watch('article');
+    const manufacturer = watch('manufacturer');
+    const description = watch('description');
+    const price = watch('price');
+    const currency = watch('currency');
+    const stock_available = watch('stock_available');
+    const stock_quantity = watch('stock_quantity');
+    const transit_quantity = watch('transit_quantity');
+    const width = watch('width');
+    const height = watch('height');
+    const depth = watch('depth');
+    const weight = watch('weight');
+    const image = watch('image');
+
+    useEffect(() => {
+        console.log(dataEditProduct)
+        setDataEditProduct({
+            id: dataEditProduct.id,
+            name: name,
+            article: article,
+            description: description,
+            price: price,
+            currency_id: currency?.label || dataEditProduct.currency_id,
+            stock_available: stock_available,
+            stock_quantity: stock_quantity,
+            transit_quantity: transit_quantity,
+            width: width,
+            height: height,
+            depth: depth,
+            weight: weight,
+            photo_url: image
+        })
+    }, [name, article, manufacturer,
+        description, price, currency,
+        stock_available, stock_quantity,
+        transit_quantity, width, height,
+        depth, weight, image])
+
+
+    return (
+        <div className="modal__second-wrapper">
+            <div className="modal__second-body">
+                <div className="editproduct-wrapper">
+                    <h3 className="editproduct-title">Основные данные</h3>
+                    <div className="editproduct-form-one">
+                        <Input control={control} name="name" label="Название" required info="Test" />
+                        <Input control={control} name="article" label="Артикул товара" info="Test" />
+                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Test" />
+                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Test" textArea />
+                    </div>
+                </div>
+
+                <div className="editproduct-wrapper">
+                    <h3 className="editproduct-title">Цена, остатки, условия продажи</h3>
+                    <div className="editproduct-form-two">
+                        <Input control={control} name="price" label="Цена" required info="Test" />
+                        <ReactSelect
+                            control={control}
+                            name='currency'
+                            label='Ваша валюта'
+                            options={currenciesData}
+                            disabled={!currenciesData}
+                        />
+                        <Input control={control} name="stock_available" label="Доступно на складе" info="Test" />
+                        <Input control={control} name="stock_quantity" label="Количество на складе" info="Test" />
+                        <Input control={control} name="transit_quantity" label="Количество в транзите" info="Test" />
+                    </div>
+                </div>
+
+                <div className="editproduct-wrapper">
+                    <h3 className="editproduct-title">Габариты и вес с упаковкой</h3>
+                    <div className="editproduct-form-three">
+                        <Input control={control} name="width" label="Ширина, м" info="Test" />
+                        <Input control={control} name="height" label="Высота, м" info="Test" />
+                        <Input control={control} name="depth" label="Глубина, м" info="Test" />
+                        <Input control={control} name="weight" label="Вес, кг" info="Test" />
+                    </div>
+                </div>
+
+                <div className="editproduct-wrapper">
+                    <h3 className="editproduct-title">Изображение</h3>
+                    <div className="editproduct-form-four">
+                        <Input control={control} name="image" label="Ссылка на изображение" info="Test" />
+                        <Button><AddImageIcon /></Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default EditProductStep;
+
+interface IPropsFooter {
+    dataEditProduct: TFeed.SelfProduct;
+    prevStep: () => void;
+}
+
+export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct }) => {
+    const { addAlertMessage } = useAlertMessage()
+    const onUpdateOneProduct = async () => {
+        await FeedService.updateOneProduct({
+            name: dataEditProduct.name,
+            article: dataEditProduct.article,
+            description: dataEditProduct.description,
+            price: dataEditProduct.price,
+            currency: dataEditProduct.currency_id,
+            stock_available: dataEditProduct.stock_available,
+            stock_quantity: dataEditProduct.stock_quantity,
+            transit_quantity: dataEditProduct.transit_quantity,
+            width: dataEditProduct.width,
+            height: dataEditProduct.height,
+            depth: dataEditProduct.depth,
+            weight: dataEditProduct.weight,
+            photo_url: dataEditProduct.photo_url,
+            manufacturer: ''
+        }, dataEditProduct.id).then(() => {
+            addAlertMessage('Изменения успешно сохраненный', 'success')
+        }).catch(err => {
+            console.log(err.response.data.detail)
+            addAlertMessage(`Ошибка при создании товара ${err}`, 'error')
+        })
+    }
+
+    return (
+        <div className="modal__second-footer">
+            <div className="modal__second-footer__back" onClick={prevStep}>
+                <BackIcon />
+                <span>Назад</span>
+            </div>
+            <button className="modal__second-footer__btn" onClick={onUpdateOneProduct}>Сохранить</button>
+        </div>
+    );
+};
