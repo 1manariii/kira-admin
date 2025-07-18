@@ -212,7 +212,7 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 							</>
 						)}
 					</NavLink>
-					<NavLink to='/account/chat' onClick={onClickButton}>
+					{/* <NavLink to='/account/chat' onClick={onClickButton}>
 						{isResize ? (
 							<ChatIcon />
 						) : (
@@ -221,7 +221,7 @@ const ProfileNav: FC<IProps> = ({ children }) => {
 								<span>Чат поддержки</span>
 							</>
 						)}
-					</NavLink>
+					</NavLink> */}
 					<NavLink to='/account/agent' onClick={onClickButton}>
 						{isResize ? (
 							<PartnerIcon />
