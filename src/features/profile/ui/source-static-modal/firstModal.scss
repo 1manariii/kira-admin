@@ -114,13 +114,14 @@
         gap: 10px;
         width: 100%;
         align-items: flex-start;
+        height: 70vh;
         overflow-y: auto;
-        height: 100%;
         margin-top: 32px;
         padding-bottom: 100px;
 
         .next-previous-page {
           width: 100%;
+          margin-bottom: 160px;
         }
       }
       &-wrapper {
@@ -799,7 +800,11 @@
     justify-content: center;
     flex-direction: column;
     height: 70%;
+    padding: 4rem 0;
 
+    &:has(.modal__full-footer) {
+      bottom: 100px;
+    }
     @media (max-width: 1000px) {
       svg {
         width: 176px;

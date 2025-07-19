@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './modal.style.scss';
 import CloseIcon from './components/icons/CloseIcon';
 
@@ -12,9 +12,12 @@ interface ModalProps {
 }
 
 export default function Modal({ open, title, subTitle, children, footer, setShow }: ModalProps) {
-    return open ? (
-        <div className="modal__full">
-            <div className="modal__full-wrapper">
+    useEffect(() => {
+        console.log(open)
+    }, [open])
+    return (
+        <div className={`modal__full${open ? '-isVisible' : ''}`}>
+            <div className={`modal__full-wrapper${open ? '-isVisible' : ''}`}>
                 <div className="modal__full-head">
                     <div className="modal__head-close">
                         <CloseIcon onClick={setShow} />
@@ -32,5 +35,5 @@ export default function Modal({ open, title, subTitle, children, footer, setShow
                 </div> : null}
             </div>
         </div>
-    ) : null;
+    );
 }

@@ -85,42 +85,41 @@ export default function SecondStep({ addProducts, setAddProducts }: SecondStepIP
                     <SearchIcon />
                 </div>
             </div>
-            <div className="modal__second-empty">
-                {products.length === 0 && (
+            {products.length === 0 && (
+                <div className="modal__second-empty">
                     <EmptyIcon />
-                )}
-                {products.length > 0 && (
-                    <>
-                        <div className='selfproduct-list'>
-                            {products && products.map(product => (
-                                <div className='selfproduct-wrapper' key={product.id + product.article}>
-                                    <div className='selfproduct-image'>{product.photo_url ?
-                                        <img src={product.photo_url} alt={product.manufacturer} /> :
-                                        <PhotoIcon />}
-                                    </div>
-                                    <h3>{product.name}</h3>
-                                    <div className='selfproduct-bts'
-                                        onClick={() => selectAddProducts(product)}
-                                    >
-                                        <Button className={addProducts.includes(product) ? `add` : ''}>{addProducts.includes(product) ? 'Добавлено' : 'Добавить'}</Button>
-                                    </div>
+                </div>
+            )}
+            {products.length > 0 && (
+                <>
+                    <div className='selfproduct-list'>
+                        {products && products.map(product => (
+                            <div className='selfproduct-wrapper' key={product.id + product.article}>
+                                <div className='selfproduct-image'>{product.photo_url ?
+                                    <img src={product.photo_url} alt={product.manufacturer} /> :
+                                    <PhotoIcon />}
                                 </div>
-                            ))}
-                            {page < maxPage && (
-                                <div className='next-previous-page'>
-                                    <ShowMore
-                                        onClick={() => {
-                                            onShowMoreProducts()
-                                        }}
-                                    />
+                                <h3>{product.name}</h3>
+                                <div className='selfproduct-bts'
+                                    onClick={() => selectAddProducts(product)}
+                                >
+                                    <Button className={addProducts.includes(product) ? `add` : ''}>{addProducts.includes(product) ? 'Добавлено' : 'Добавить'}</Button>
                                 </div>
-                            )}
-                        </div>
+                            </div>
+                        ))}
+                        {page < maxPage && (
+                            <div className='next-previous-page'>
+                                <ShowMore
+                                    onClick={() => {
+                                        onShowMoreProducts()
+                                    }}
+                                />
+                            </div>
+                        )}
+                    </div>
 
-                    </>
-                )}
-
-            </div>
+                </>
+            )}
         </div>
     );
 }

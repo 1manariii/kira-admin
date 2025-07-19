@@ -64,7 +64,7 @@ export const footerLink = [
 		name: 'KIRA.Бот',
 		fullUrl: true,
 		otherResources: true,
-		to: 'https://t.me/kira_search_bot',
+		to: 'https://t.me/kirapw_public',
 		icon: <BotSX />
 	},
 	{
@@ -87,7 +87,7 @@ export const footerLink = [
 export const socialIcons = [
 	{
 		name: 'Telegram',
-		to: 'https://t.me/kira_search_bot',
+		to: 'https://t.me/kirapw_public',
 		icon: <FooterTG />
 	},
 	{
