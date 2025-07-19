@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import { Button } from 'shared/ui/form/button';
 import { useMutation } from '@tanstack/react-query';
-import { TrashIcon } from 'assets/search-bar-icons/TrashIcon';
 import FeedService from 'shared/services/feed.service';
 import { useAlertMessage } from 'shared/hooks';
 import { useQueryClient } from '@tanstack/react-query';

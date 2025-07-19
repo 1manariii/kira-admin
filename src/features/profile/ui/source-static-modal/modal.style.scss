@@ -4,6 +4,12 @@
 
 .modal__full-content:has(.selfproduct-list) ~ .modal__full-footer {
   bottom: 144px;
+  @media (max-width: 1640px) {
+    bottom: 170px;
+  }
+  @media (max-width: 1980px) {
+    bottom: 180px;
+  }
 }
 
 .modal__full {

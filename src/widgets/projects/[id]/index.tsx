@@ -14,7 +14,8 @@ import {
 } from 'features/utils/api';
 import fileDownload from 'js-file-download';
 import { FC, useEffect, useRef, useState } from 'react';
-import { ColorResult, TwitterPicker } from 'react-color';
+import { ColorResult } from 'react-color';
+import {TwitterPicker} from 'react-color';
 import { axiosInstance } from 'shared/api';
 import { countryCodeName, URL_SITE } from 'shared/constants/constants';
 import {
@@ -35,8 +36,7 @@ import { SortIcon } from 'assets/search-bar-icons/SortIcon';
 import { SettingsPaletteIcon } from 'assets/search-bar-icons/SettingsPaletteIcon';
 import { CommentIcon } from 'assets/search-bar-icons/CommentIcon';
 import { TrashIcon } from 'assets/search-bar-icons/TrashIcon';
-import { Link, useNavigate } from 'react-router';
-import { useLocation } from 'react-use';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 const tableFields = [
 	{ name: 'Страна', type: 'country_id', disabled: false },
