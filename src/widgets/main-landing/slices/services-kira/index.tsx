@@ -91,7 +91,7 @@ export const ServicesKira = () => {
             id: 'bot',
             bigTitle: '<span>КИРА.</span>Бот',
             title: 'Ваш универсальный помощник',
-            link: 'https://t.me/kirapw_public ',
+            link: 'https://t.me/kira_search_bot',
             isBlank: true,
             isDev: false,
             description:

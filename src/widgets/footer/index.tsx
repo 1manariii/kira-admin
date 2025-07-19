@@ -64,7 +64,7 @@ export const footerLink = [
 		name: 'KIRA.Бот',
 		fullUrl: true,
 		otherResources: true,
-		to: 'https://t.me/kirapw_public',
+		to: 'https://t.me/kira_search_bot',
 		icon: <BotSX />
 	},
 	{
