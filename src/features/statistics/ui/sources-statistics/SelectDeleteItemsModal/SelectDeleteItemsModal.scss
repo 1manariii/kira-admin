@@ -24,21 +24,21 @@
       gap: 7px;
     }
     span {
-      font-family: "Montserrat";
-      display: ruby;
-      font-weight: 500;
-      font-style: Medium;
-      font-size: 18px;
-      line-height: 26px;
-      letter-spacing: 0%;
-      vertical-align: middle;
-      color: rgba(255, 255, 255, 1);
-      margin-right: 17px;
+      font-family: "Montserrat" !important;
+      display: ruby !important;
+      font-weight: 500 !important;
+      font-style: Medium !important;
+      font-size: 18px !important;
+      line-height: 26px !important;
+      letter-spacing: 0% !important;
+      vertical-align: middle !important;
+      color: rgba(255, 255, 255, 1) !important;
+      margin-right: 17px!important;
       @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 16px !important;
       }
       @media (max-width: 540px) {
-        font-size: 12px;
+        font-size: 12px !important;
       }
     }
 
@@ -49,10 +49,10 @@
       cursor: pointer !important;
       color: #999 !important;
       @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 16px !important;
       }
       @media (max-width: 540px) {
-        font-size: 12px;
+        font-size: 12px !important;
       }
     }
   }
