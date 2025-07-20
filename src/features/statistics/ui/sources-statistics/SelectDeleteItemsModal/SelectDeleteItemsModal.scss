@@ -44,9 +44,9 @@
 
     .selectitemsmodal__close {
       background: transparent !important;
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
+      border: none !important;
+      font-size: 18px !important;
+      cursor: pointer !important;
       color: #999 !important;
       @media (max-width: 768px) {
         font-size: 16px;
@@ -58,10 +58,10 @@
   }
 
   &-allselect {
-    height: auto;
-    padding: 11px 30px;
-    width: auto;
-    min-width: fit-content;
+    height: auto !important;
+    padding: 11px 30px !important;
+    width: auto !important;
+    min-width: fit-content !important;
     font-family: Montserrat;
     font-weight: 500;
     font-style: Medium;
@@ -82,11 +82,11 @@
   &-close {
     background: transparent !important;
     color: white !important;
-    min-width: 43px;
-    width: fit-content;
-    height: auto;
-    min-height: 43px;
-    padding: 9px 12.5px;
+    min-width: 43px !important;
+    width: fit-content !important;
+    height: auto !important;
+    min-height: 43px !important;
+    padding: 9px 12.5px !important;
     @media (max-width: 768px) {
       font-size: 16px;
     }
@@ -101,13 +101,13 @@
   }
 
   &-delete {
-    width: fit-content;
-    padding: 9px;
-    height: auto;
+    width: fit-content !important;
+    padding: 9px !important;
+    height: auto !important;
     background-color: white !important;
     color: #8a7de7 !important;
-    min-width: auto;
-    padding: 9px;
+    min-width: auto !important;
+    padding: 9px !important;
     @media (max-width: 768px) {
       font-size: 16px;
     }
