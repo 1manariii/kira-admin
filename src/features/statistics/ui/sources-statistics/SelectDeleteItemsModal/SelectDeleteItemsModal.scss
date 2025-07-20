@@ -86,7 +86,7 @@
     width: fit-content !important;
     height: auto !important;
     min-height: 43px !important;
-    padding: 9px 12.5px !important;
+    padding: 7px 11.5px !important;
     @media (max-width: 768px) {
       font-size: 16px !important;
     }
@@ -102,12 +102,11 @@
 
   &-delete {
     width: fit-content !important;
-    padding: 9px !important;
     height: auto !important;
     background-color: white !important;
     color: #8a7de7 !important;
     min-width: auto !important;
-    padding: 9px !important;
+    padding: 7px !important;
     @media (max-width: 768px) {
       font-size: 16px !important;
     }

@@ -58,7 +58,7 @@
     width: fit-content !important;
     height: auto !important;
     min-height: auto !important;
-    padding: 9px 12.5px !important;
+    padding: 7px 11.5px !important;
   }
 
   &-close:hover {
@@ -68,12 +68,8 @@
 
   &-delete {
     width: fit-content !important;
-    padding: 9px !important;
     height: auto !important;
     min-width: auto !important;
-    padding: 9px !important;
-  }
-
-  &-delete:hover {
+    padding: 7px !important;
   }
 }
