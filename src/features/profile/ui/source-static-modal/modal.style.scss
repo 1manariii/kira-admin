@@ -14,12 +14,10 @@
 
 .modal__full-content:has(.editproduct-wrapper) ~ .modal__full-footer {
   bottom: 10px;
-  // @media (max-width: 1640px) {
-  //   bottom: 10px;
-  // }
-  // @media (max-width: 1980px) {
-  //   bottom: 140px;
-  // }
+  z-index: 10;
+  @media (max-width: 1000px) {
+    bottom: 180px;
+  }
 }
 
 .modal__full {
@@ -82,6 +80,10 @@
       }
       &:has(.editproduct-wrapper) {
         top: 20px;
+      }
+
+      @media (max-width: 500px) {
+        padding: 15px;
       }
     }
   }

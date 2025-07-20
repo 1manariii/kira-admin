@@ -31,7 +31,7 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
     const [email, setEmail] = useState<string>('');
     const [addProducts, setAddProducts] = useState<TProduct.Data[]>([])
     const [dataNewProduct, setDataNewProduct] = useState<TFeed.SearchProduct>({} as TFeed.SearchProduct)
-    const [dataEditProduct, setDataEditProduct] = useState<TFeed.SelfProduct>(initialEditProduct || {} as TFeed.SelfProduct);
+    const [dataEditProduct, setDataEditProduct] = useState<TFeed.SelfProduct>(initialEditProduct as TFeed.SelfProduct);
     const [xml, setXML] = useState<string>('');
     const { data: dataCurrencies } = useGetCurrencies();
     const { data: dataCountries } = useGetCountries();
@@ -90,7 +90,7 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
         5: <EmailStepFooter prevStep={() => setStep(1)} data={{ type: 'EMAIL', source: email }} />,
         6: <XMLStepFooter prevStep={() => setStep(1)} data={{ type: 'URL', source: xml }} />,
         7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} />,
-        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={initialEditProduct || {} as TFeed.SelfProduct} />,
+        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={initialEditProduct as TFeed.SelfProduct} />,
         9: ''
     }
     return (

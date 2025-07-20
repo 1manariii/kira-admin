@@ -5,25 +5,25 @@
     }
   }
 
-  &__checkall {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px 0;
+  // &__checkall {
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: space-between;
+  //   width: 100%;
+  //   padding: 12px 0;
 
-    .input-block {
-      min-width: auto;
-      min-height: auto;
-      border-radius: 6px;
-      margin-bottom: 0;
-      input {
-        min-height: 20px;
-        min-width: 20px;
-        padding: 0;
-      }
-    }
-  }
+  //   .input-block {
+  //     min-width: auto;
+  //     min-height: auto;
+  //     border-radius: 6px;
+  //     margin-bottom: 0;
+  //     input {
+  //       min-height: 20px;
+  //       min-width: 20px;
+  //       padding: 0;
+  //     }
+  //   }
+  // }
 
   &__list {
     display: flex;

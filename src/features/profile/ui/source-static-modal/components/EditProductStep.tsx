@@ -71,7 +71,25 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
     const depth = watch('depth');
     const weight = watch('weight');
     const image = watch('image');
-
+    useEffect(() => {
+        if (dataEditProduct) {
+            setValue('name', dataEditProduct.name || '');
+            setValue('article', dataEditProduct.article || '');
+            // setValue('manufacturer', dataEditProduct.manufacturer || '');
+            setValue('manufacturer', '');
+            setValue('description', dataEditProduct.description || '');
+            setValue('price', dataEditProduct.price?.toString() || '');
+            setValue('currency', currenciesData.find(item => item.label === dataEditProduct.currency_id) as MyOptionType);
+            setValue('stock_available', dataEditProduct.stock_available?.toString() || '');
+            setValue('stock_quantity', dataEditProduct.stock_quantity?.toString() || '');
+            setValue('transit_quantity', dataEditProduct.transit_quantity?.toString() || '');
+            setValue('width', dataEditProduct.width || 0);
+            setValue('height', dataEditProduct.height || 0);
+            setValue('depth', dataEditProduct.depth || 0);
+            setValue('weight', dataEditProduct.weight || 0);
+            setValue('image', '');
+        }
+    }, [dataEditProduct, currenciesData]);
     useEffect(() => {
         console.log(dataEditProduct)
         setDataEditProduct({

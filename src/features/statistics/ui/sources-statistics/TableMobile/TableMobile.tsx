@@ -111,10 +111,6 @@ const TableModile: FC<IProps> = ({ data, onClick, nextPage, currenciesData }) =>
     }, [isShowModalEdit])
     return (
         <>
-            <div className="table-mobile__checkall">
-                Выбрать всё
-                <Input control={control} type="checkbox" name="checkboxAll" onChange={() => onSelectDeleteProduct(0, true)} />
-            </div>
             <div className="table-mobile__wrapper">
                 <div className="table-mobile__list">
                     {data && data.map(item => (
