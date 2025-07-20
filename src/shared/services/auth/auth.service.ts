@@ -37,7 +37,7 @@ const AuthService = {
 	async logout() {
 		const response = await axiosInstance.get(getAuthUrl('/logout'), {});
 		//TODO Удалить 30 числа
-		await axiosInstance.get(getAuthUrl('/logout/old'), {});
+		// await axiosInstance.get(getAuthUrl('/logout/old'), {});
 		removeTokensStorage();
 		return response;
 	},
