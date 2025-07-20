@@ -77,6 +77,12 @@
     .modal__head-close {
       display: flex;
       justify-content: end;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
     }
   }
   &-footer {
@@ -188,12 +194,6 @@
       line-height: 20px;
       letter-spacing: 0%;
       vertical-align: middle;
-    }
-
-    .modal__head-close svg {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
     }
 
     .modal__full-content__wrapper {
