@@ -90,7 +90,7 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
         5: <EmailStepFooter prevStep={() => setStep(1)} data={{ type: 'EMAIL', source: email }} />,
         6: <XMLStepFooter prevStep={() => setStep(1)} data={{ type: 'URL', source: xml }} />,
         7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} />,
-        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={dataEditProduct} />,
+        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={initialEditProduct || {} as TFeed.SelfProduct} />,
         9: ''
     }
     return (
