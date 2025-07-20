@@ -12,6 +12,16 @@
   }
 }
 
+.modal__full-content:has(.editproduct-wrapper) ~ .modal__full-footer {
+  bottom: 10px;
+  // @media (max-width: 1640px) {
+  //   bottom: 10px;
+  // }
+  // @media (max-width: 1980px) {
+  //   bottom: 140px;
+  // }
+}
+
 .modal__full {
   background: #00001566;
   position: fixed;
