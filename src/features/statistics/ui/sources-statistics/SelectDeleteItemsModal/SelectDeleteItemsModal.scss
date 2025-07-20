@@ -15,9 +15,17 @@
     justify-content: space-between;
     min-width: 200px;
     gap: 13px;
-
+    @media (max-width: 768px) {
+      font-size: 16px;
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      padding: 7px 17px;
+      gap: 7px;
+    }
     span {
       font-family: "Montserrat";
+      display: ruby;
       font-weight: 500;
       font-style: Medium;
       font-size: 18px;
@@ -26,14 +34,26 @@
       vertical-align: middle;
       color: rgba(255, 255, 255, 1);
       margin-right: 17px;
+      @media (max-width: 768px) {
+        font-size: 16px;
+      }
+      @media (max-width: 540px) {
+        font-size: 12px;
+      }
     }
 
     .selectitemsmodal__close {
-      background: none;
+      background: transparent !important;
       border: none;
       font-size: 18px;
       cursor: pointer;
-      color: #999;
+      color: #999 !important;
+      @media (max-width: 768px) {
+        font-size: 16px;
+      }
+      @media (max-width: 540px) {
+        font-size: 12px;
+      }
     }
   }
 
@@ -49,35 +69,55 @@
     line-height: 22px;
     letter-spacing: 0%;
     vertical-align: middle;
+    @media (max-width: 768px) {
+      font-size: 16px;
+      padding: 8px 27px;
+    }
+    @media (max-width: 540px) {
+      font-size: 12px;
+      padding: 6px 20px;
+    }
   }
 
   &-close {
-    background: transparent;
-    color: white;
+    background: transparent !important;
+    color: white !important;
     min-width: 43px;
     width: fit-content;
     height: auto;
     min-height: 43px;
     padding: 9px 12.5px;
+    @media (max-width: 768px) {
+      font-size: 16px;
+    }
+    @media (max-width: 540px) {
+      font-size: 12px;
+    }
   }
 
   &-close:hover {
-    background: white;
-    color: rgba(51, 51, 51, 1);
+    background: white !important;
+    color: rgba(51, 51, 51, 1) !important;
   }
 
   &-delete {
     width: fit-content;
     padding: 9px;
     height: auto;
-    background-color: white;
-    color: #8a7de7;
+    background-color: white !important;
+    color: #8a7de7 !important;
     min-width: auto;
     padding: 9px;
+    @media (max-width: 768px) {
+      font-size: 16px;
+    }
+    @media (max-width: 540px) {
+      font-size: 12px;
+    }
   }
 
   &-delete:hover {
-    background-color: #4e41ab;
-    color: white;
+    background-color: #4e41ab !important;
+    color: white !important;
   }
 }

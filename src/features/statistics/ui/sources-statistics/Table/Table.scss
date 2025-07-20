@@ -4,7 +4,10 @@
   margin-top: 35px;
   margin-bottom: 90px;
 }
-
+.tableContainer::-webkit-scrollbar {
+  width: 8px; /* ширина скроллбара (вертикальный) */
+  height: 8px; /* высота скроллбара (горизонтальный) */
+}
 table {
   width: 100%;
   border-collapse: separate;
@@ -24,6 +27,7 @@ table {
       background-color: rgba(249, 249, 251, 1);
       position: relative;
       bottom: 6px;
+      top: 0;
       cursor: pointer;
       border-radius: 4px; /* скругление углов */
       transition: all 0.2s ease;
