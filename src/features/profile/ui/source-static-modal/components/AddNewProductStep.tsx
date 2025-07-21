@@ -41,6 +41,9 @@ export default function AddNewProductStep({
     setDataNewProduct,
     currenciesData
 }: AddNewProductStepIProps) {
+    useEffect(()=>{
+        console.log(currenciesData.find(item => item.label === dataNewProduct.currency))
+    }, [dataNewProduct])
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataNewProduct.name || '',
@@ -48,7 +51,7 @@ export default function AddNewProductStep({
             manufacturer: dataNewProduct.manufacturer || '',
             description: dataNewProduct.description || '',
             price: dataNewProduct.price?.toString() || '',
-            currency: currenciesData.find(item => item.label === dataNewProduct.currency),
+            currency: currenciesData.find(item => item.label === dataNewProduct.currency) || {},
             stock_available: dataNewProduct.stock_available?.toString() || '',
             stock_quantity: dataNewProduct.stock_quantity?.toString() || '',
             transit_quantity: dataNewProduct.transit_quantity?.toString() || '',

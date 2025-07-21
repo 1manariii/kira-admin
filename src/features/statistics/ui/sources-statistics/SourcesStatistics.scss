@@ -445,10 +445,12 @@ text.recharts-text.recharts-cartesian-axis-tick-value {
           align-self: flex-end;
           position: absolute;
           right: 0;
-          width: 12%;
+          width: 12% !important;
           border-top-right-radius: 8px;
           border-bottom-right-radius: 8px;
-
+          @media (max-width: 999px) {
+            width: 18% !important;
+          }
           svg {
             width: 24px !important;
             height: 24px !important;

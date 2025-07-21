@@ -61,7 +61,6 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     useEffect(() => {
         const { price, stock_available, currency } = dirtyFields;
 
-        console.log(watch('stock_available'))
         // ❌ Если изменён только checkbox — не вызываем onSelectUpdateProduct
         if (!price && !stock_available && !currency) {
             return;
@@ -80,7 +79,6 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
             price: price ? watch('price') : item.price,
             currency_id: currency ? watch('currency')?.label : item.currency_id
         };
-        console.log('newData', newData)
         onSelectUpdateProduct(newData);
     }, [currency, stock_available, price]);
 

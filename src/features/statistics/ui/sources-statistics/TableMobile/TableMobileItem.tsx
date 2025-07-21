@@ -7,6 +7,7 @@ import { TFeed } from "shared/services/types/feed.service";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
 import { ReactSelect } from "shared/ui/form/react-select";
+import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse";
 import { MyOptionType } from "shared/ui/form/types";
 
 interface IProps {
@@ -63,15 +64,21 @@ const TableMobileItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectD
             return;
         }
 
+        let valueStockAvailable = '';
+        if (watch("stock_available") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_available").length; i++) {
+                valueStockAvailable += '*'
+            }
+        }
+
         const newData = {
             id: item.id,
-            stock_available: stock_available ? watch('stock_available') : item.stock_available,
+            stock_available: stock_available ? valueStockAvailable : item.stock_available,
             price: price ? watch('price') : item.price,
-            currency_id: currency?.label ? watch('currency')?.label : item.currency_id
+            currency_id: currency ? watch('currency')?.label : item.currency_id
         };
-
         onSelectUpdateProduct(newData);
-    }, [price, stock_available, currency?.label, dirtyFields]);
+    }, [currency, stock_available, price]);
     return (
         <div className="table-mobile-item__wrapper">
             <div className="table-mobile-item__action">
@@ -93,7 +100,13 @@ const TableMobileItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectD
             </div>
             <div className="table-mobile-item__info">
                 <div className="table-mobile-item__info-child">
-                    <Input control={control} name="stock_available" label="Количество, шт. :" className="productQuantity" />
+                    <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
+                        if (typeof (value.label.icon) === 'string') {
+                            setValue('stock_available', value.label.icon, { shouldDirty: true });
+                        } else {
+                            setValue('stock_available', value.label.text, { shouldDirty: true })
+                        }
+                    }} warehouseActiveDefault={stock_available} />
                 </div>
                 <div className="table-mobile-item__info-child">
                     <Input control={control} name="price" label="Стоимость :" className="productQuantity" />
