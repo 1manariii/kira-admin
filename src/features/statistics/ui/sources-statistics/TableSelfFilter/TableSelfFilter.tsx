@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { FC } from 'react';
 import { Button } from 'shared/ui/form/button';
+import './TableSelfFilter.scss';
 
 interface IProps {
   isOpen?: boolean;
