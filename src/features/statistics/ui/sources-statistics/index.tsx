@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRoleUser } from 'shared/hooks';
 import { Button } from 'shared/ui/form/button';
 import { Input } from 'shared/ui/form/input';
@@ -22,15 +22,18 @@ import SourcesStatisticsTitle from './SourcesStatisticsTitle';
 import { useQuery } from '@tanstack/react-query';
 import { Loader } from 'shared/ui/loader';
 import { queryClient } from 'shared/libs/react-query';
+import { TableSelfFilter } from './TableSelfFilter/TableSelfFilter';
 
 const SourcesStatistics = () => {
 	const { isOwnerCompany } = useRoleUser();
+	const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
 	const [isOpenPriceList, setIsOpenPriceList] = useState(false);
 	const [currentPage, setCurrentPage] = useState(1);
 	const [currenciesData, setCurrenciesData] = useState<MyOptionType[]>([]);
 	const { control, watch } = useForm();
 	const search = watch('search');
 	const isMobile = window.innerWidth < 768;
+	const [sortType, setSortType] = useState<'default' | 'asc' | 'desc'>('default');
 
 	// Загрузка товаров через useQuery
 	const {
@@ -102,6 +105,19 @@ const SourcesStatistics = () => {
 	const { data: dataCurrencies } = useGetCurrencies();
 	const { data: dataCountries } = useGetCountries();
 
+	const filteredAndSortedProducts = useMemo(() => {
+		let result = [...selfProducts.results];
+
+		// Сортировка
+		if (sortType === 'asc') {
+			result.sort((a, b) => (+a.price || 0) - (+b.price || 0));
+		} else if (sortType === 'desc') {
+			result.sort((a, b) => (+b.price || 0) - (+a.price || 0));
+		}
+		// 'default' — без сортировки по цене
+
+		return result;
+	}, [selfProducts.results, sortType]);
 	useEffect(() => {
 		if (dataCurrencies && dataCountries) {
 			const currenciesResponseData = dataCurrencies.map(i => {
@@ -136,7 +152,10 @@ const SourcesStatistics = () => {
 									</svg>
 								}
 							/>
-							<Button mode="outline">
+
+							<Button mode="outline"
+								onClick={() => setIsFilterMenuOpen(!isFilterMenuOpen)}
+							>
 								<svg xmlns="http://www.w3.org/2000/svg" fill="none" width={24} viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
 									<path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
 								</svg>
@@ -146,20 +165,19 @@ const SourcesStatistics = () => {
 							<Loader isStatic isMini />
 						) : (
 							<>
-								{
-									isMobile ? (
-										<TableModile
-											data={search ? searchResults.results : selfProducts.results}
-											onClick={handleLoadMore}
-											nextPage={currentPage < selfProducts.num_pages}
-											currenciesData={currenciesData}
-										/>
-									) : (
-										<Table
-											data={search ? searchResults.results : selfProducts.results}
-											currenciesData={currenciesData}
-										/>
-									)}
+								{isMobile ? (
+									<TableModile
+										data={search ? searchResults.results : filteredAndSortedProducts}
+										onClick={handleLoadMore}
+										nextPage={currentPage < selfProducts.num_pages}
+										currenciesData={currenciesData}
+									/>
+								) : (
+									<Table
+										data={search ? searchResults.results : filteredAndSortedProducts}
+										currenciesData={currenciesData}
+									/>
+								)}
 							</>
 						)}
 					</div>
@@ -170,6 +188,7 @@ const SourcesStatistics = () => {
 			<div className="sources-statistics-support">
 				<BannerSupport />
 			</div>
+			<TableSelfFilter isOpen={isFilterMenuOpen} onSubmit={() => setIsFilterMenuOpen(false)} toggleSidebar={() => {}} setSortType={setSortType} />
 		</>
 	);
 };
