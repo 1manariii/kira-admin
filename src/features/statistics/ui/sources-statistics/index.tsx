@@ -188,7 +188,7 @@ const SourcesStatistics = () => {
 			<div className="sources-statistics-support">
 				<BannerSupport />
 			</div>
-			<TableSelfFilter isOpen={isFilterMenuOpen} onSubmit={() => setIsFilterMenuOpen(false)} toggleSidebar={() => {}} setSortType={setSortType} />
+			<TableSelfFilter isOpen={isFilterMenuOpen} onSubmit={() => setIsFilterMenuOpen(false)} toggleSidebar={() => setIsFilterMenuOpen(false)} setSortType={setSortType} />
 		</>
 	);
 };
