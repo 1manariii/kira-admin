@@ -1,3 +1,8 @@
-.sidebar-nav {
+.tariff-content .sidebar-nav {
   width: 100% !important;
+  @media (max-width: 480px) {
+    z-index: 130 !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+  }
 }
