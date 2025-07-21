@@ -104,27 +104,27 @@
     align-items: center;
     justify-content: center;
     position: fixed;
-    bottom: 100px;
+    bottom: 0;
     padding: 0 30px;
     left: 0;
-  }
 
-  &-footer__content {
-    max-width: 1340px;
-    margin: 0 auto;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    @media (max-width: 1060px) {
-      max-width: 960px;
-    }
-    @media (max-width: 768px) {
-      padding: 0 25px;
-    }
-    @media (max-width: 768px) {
-      padding: 0 25px;
+    &__content {
+      max-width: 1340px;
+      margin: 0 auto;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @media (max-width: 1060px) {
+        max-width: 960px;
+      }
+      @media (max-width: 768px) {
+        padding: 0 25px;
+      }
+      @media (max-width: 768px) {
+        padding: 0 25px;
+      }
     }
   }
 
