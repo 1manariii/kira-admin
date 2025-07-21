@@ -12,6 +12,7 @@ import { ReactSelect } from 'shared/ui/form/react-select';
 import { MyOptionType } from 'shared/ui/form/types';
 import { useGetCountries, useGetCurrencies } from 'features/utils/api';
 import { URL_SITE } from 'shared/constants/constants';
+import { ReactSelectWarehouse } from 'shared/ui/form/react-select-warehouse';
 
 interface FormData {
     name: string;
@@ -41,7 +42,7 @@ export default function AddNewProductStep({
     setDataNewProduct,
     currenciesData
 }: AddNewProductStepIProps) {
-    useEffect(()=>{
+    useEffect(() => {
         console.log(currenciesData.find(item => item.label === dataNewProduct.currency))
     }, [dataNewProduct])
     const { control, watch, setValue } = useForm<FormData>({
@@ -52,9 +53,9 @@ export default function AddNewProductStep({
             description: dataNewProduct.description || '',
             price: dataNewProduct.price?.toString() || '',
             currency: currenciesData.find(item => item.label === dataNewProduct.currency) || {},
-            stock_available: dataNewProduct.stock_available?.toString() || '',
-            stock_quantity: dataNewProduct.stock_quantity?.toString() || '',
-            transit_quantity: dataNewProduct.transit_quantity?.toString() || '',
+            stock_available: 'уточняйте.',
+            stock_quantity: 'уточняйте.',
+            transit_quantity: 'уточняйте.',
             width: dataNewProduct.width || 0,
             height: dataNewProduct.height || 0,
             depth: dataNewProduct.depth || 0,
@@ -79,8 +80,27 @@ export default function AddNewProductStep({
     const weight = watch('weight');
     const image = watch('image');
 
+
     // Обновляем dataNewProduct при любом изменении
     useEffect(() => {
+        let valueStockAvailable = '';
+        let valueStockQuantity = '';
+        let valueTransitQuantity = '';
+        if (watch("stock_available") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_available").length; i++) {
+                valueStockAvailable += '*'
+            }
+        }
+        if (watch("stock_quantity") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_quantity").length; i++) {
+                valueStockQuantity += '*'
+            }
+        }
+        if (watch("transit_quantity") !== 'уточняйте.') {
+            for (let i = 0; i < watch("transit_quantity").length; i++) {
+                valueTransitQuantity += '*'
+            }
+        }
         setDataNewProduct((prev) => ({
             ...prev,
             name,
@@ -89,9 +109,9 @@ export default function AddNewProductStep({
             description,
             price: price,
             currency: currency.label as string,
-            stock_available: stock_available ? stock_available : '',
-            stock_quantity: stock_quantity ? stock_quantity : '',
-            transit_quantity: transit_quantity ? transit_quantity : '',
+            stock_available: stock_available ? valueStockAvailable : '',
+            stock_quantity: stock_quantity ? valueStockQuantity : '',
+            transit_quantity: transit_quantity ? valueTransitQuantity : '',
             width: width ? width : 0,
             height: height ? height : 0,
             depth: depth ? depth : 0,
@@ -140,9 +160,36 @@ export default function AddNewProductStep({
                             options={currenciesData}
                             disabled={!currenciesData}
                         />
-                        <Input control={control} name="stock_available" label="Доступно на складе" info="Test" />
-                        <Input control={control} name="stock_quantity" label="Количество на складе" info="Test" />
-                        <Input control={control} name="transit_quantity" label="Количество в транзите" info="Test" />
+                        <div className='addnewproduct-form-reactselect'>
+                            <span>Доступно на складе</span>
+                            <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('stock_available', value.label.icon, { shouldDirty: true });
+                                } else {
+                                    setValue('stock_available', value.label.text, { shouldDirty: true })
+                                }
+                            }} warehouseActiveDefault={stock_available} />
+                        </div>
+                        <div className='addnewproduct-form-reactselect'>
+                            <span>Количество на складе</span>
+                            <ReactSelectWarehouse control={control} name="stock_quantity" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('stock_quantity', value.label.icon, { shouldDirty: true });
+                                } else {
+                                    setValue('stock_quantity', value.label.text, { shouldDirty: true })
+                                }
+                            }} warehouseActiveDefault={stock_quantity} />
+                        </div>
+                        <div className='addnewproduct-form-reactselect'>
+                            <span>Количество в транзите</span>
+                            <ReactSelectWarehouse control={control} name="transit_quantity" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('transit_quantity', value.label.icon, { shouldDirty: true });
+                                } else {
+                                    setValue('transit_quantity', value.label.text, { shouldDirty: true })
+                                }
+                            }} warehouseActiveDefault={transit_quantity} />
+                        </div>
                     </div>
                 </div>
 

@@ -12,6 +12,7 @@ import FeedService from "shared/services/feed.service";
 import BackIcon from "./icons/BackIcon";
 import { TFeed } from "shared/services/types/feed.service";
 import { da } from "date-fns/locale";
+import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse";
 
 interface FormData {
     name: string;
@@ -46,9 +47,9 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             description: dataEditProduct.description || '',
             price: dataEditProduct.price?.toString() || '',
             currency: currenciesData.find(item => item.label === dataEditProduct.currency_id),
-            stock_available: dataEditProduct.stock_available?.toString() || '',
-            stock_quantity: dataEditProduct.stock_quantity?.toString() || '',
-            transit_quantity: dataEditProduct.transit_quantity?.toString() || '',
+            stock_available: dataEditProduct.stock_available || '',
+            stock_quantity: dataEditProduct.stock_quantity || '',
+            transit_quantity: dataEditProduct.transit_quantity || '',
             width: dataEditProduct.width || 0,
             height: dataEditProduct.height || 0,
             depth: dataEditProduct.depth || 0,
@@ -73,6 +74,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
     const image = watch('image');
     useEffect(() => {
         if (dataEditProduct) {
+            console.log('Update')
             setValue('name', dataEditProduct.name || '');
             setValue('article', dataEditProduct.article || '');
             // setValue('manufacturer', dataEditProduct.manufacturer || '');
@@ -80,18 +82,35 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             setValue('description', dataEditProduct.description || '');
             setValue('price', dataEditProduct.price?.toString() || '');
             setValue('currency', currenciesData.find(item => item.label === dataEditProduct.currency_id) as MyOptionType);
-            setValue('stock_available', dataEditProduct.stock_available?.toString() || '');
-            setValue('stock_quantity', dataEditProduct.stock_quantity?.toString() || '');
-            setValue('transit_quantity', dataEditProduct.transit_quantity?.toString() || '');
+            setValue('stock_available', dataEditProduct.stock_available || 'уточняйте.');
+            setValue('stock_quantity', dataEditProduct.stock_quantity || 'уточняйте.');
+            setValue('transit_quantity', dataEditProduct.transit_quantity || 'уточняйте.');
             setValue('width', dataEditProduct.width || 0);
             setValue('height', dataEditProduct.height || 0);
             setValue('depth', dataEditProduct.depth || 0);
             setValue('weight', dataEditProduct.weight || 0);
-            setValue('image', '');
+            setValue('image', dataEditProduct.media_urls);
         }
     }, [dataEditProduct, currenciesData]);
     useEffect(() => {
-        console.log(dataEditProduct)
+        let valueStockAvailable = '';
+        let valueStockQuantity = '';
+        let valueTransitQuantity = '';
+        if (watch("stock_available") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_available").length; i++) {
+                valueStockAvailable += '*'
+            }
+        }
+        if (watch("stock_quantity") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_quantity").length; i++) {
+                valueStockQuantity += '*'
+            }
+        }
+        if (watch("transit_quantity") !== 'уточняйте.') {
+            for (let i = 0; i < watch("transit_quantity").length; i++) {
+                valueTransitQuantity += '*'
+            }
+        }
         setDataEditProduct({
             id: dataEditProduct.id,
             name: name,
@@ -99,9 +118,9 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             description: description,
             price: price,
             currency_id: currency?.label || dataEditProduct.currency_id,
-            stock_available: stock_available,
-            stock_quantity: stock_quantity,
-            transit_quantity: transit_quantity,
+            stock_available: valueStockAvailable,
+            stock_quantity: valueStockQuantity,
+            transit_quantity: valueTransitQuantity,
             width: width,
             height: height,
             depth: depth,
@@ -139,9 +158,36 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                             options={currenciesData}
                             disabled={!currenciesData}
                         />
-                        <Input control={control} name="stock_available" label="Доступно на складе" info="Test" />
-                        <Input control={control} name="stock_quantity" label="Количество на складе" info="Test" />
-                        <Input control={control} name="transit_quantity" label="Количество в транзите" info="Test" />
+                        <div className='editproduct-form-reactselect'>
+                            <span>Доступно на складе</span>
+                            <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('stock_available', value.label.icon);
+                                } else {
+                                    setValue('stock_available', value.label.text)
+                                }
+                            }} warehouseActiveDefault={stock_available} />
+                        </div>
+                        <div className='editproduct-form-reactselect'>
+                            <span>Количество на складе</span>
+                            <ReactSelectWarehouse control={control} name="stock_quantity" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('stock_quantity', value.label.icon);
+                                } else {
+                                    setValue('stock_quantity', value.label.text)
+                                }
+                            }} warehouseActiveDefault={stock_quantity} />
+                        </div>
+                        <div className='editproduct-form-reactselect'>
+                            <span>Количество в транзите</span>
+                            <ReactSelectWarehouse control={control} name="transit_quantity" onClickChange={(value) => {
+                                if (typeof (value.label.icon) === 'string') {
+                                    setValue('transit_quantity', value.label.icon);
+                                } else {
+                                    setValue('transit_quantity', value.label.text)
+                                }
+                            }} warehouseActiveDefault={transit_quantity} />
+                        </div>
                     </div>
                 </div>
 
@@ -177,6 +223,7 @@ interface IPropsFooter {
 export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct }) => {
     const { addAlertMessage } = useAlertMessage()
     const onUpdateOneProduct = async () => {
+        console.log(dataEditProduct.stock_available)
         await FeedService.updateOneProduct({
             name: dataEditProduct.name,
             article: dataEditProduct.article,

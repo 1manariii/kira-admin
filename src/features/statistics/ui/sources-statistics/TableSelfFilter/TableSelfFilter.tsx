@@ -53,13 +53,6 @@ export const TableSelfFilter: FC<IProps> = ({
             </button>
           </div>
           <div className='sidebar-filter-wrapper'>
-            {/* <FilterDropdown title='	Фильтр по складу'>
-              <WarehouseList
-                onChange={v => {
-                  onWareHouseChangeCount?.(v);
-                }}
-              />
-            </FilterDropdown> */}
             <Button onClick={() => setSortType('default')}>По умолчанию</Button>
             <Button onClick={() => setSortType('desc')}>По убыванию</Button>
             <Button onClick={() => setSortType('asc')}>По возрастанию</Button>

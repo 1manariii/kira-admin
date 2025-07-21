@@ -12,13 +12,21 @@
 //   }
 // }
 
-// .modal__full-content:has(.editproduct-wrapper) ~ .modal__full-footer {
-//   bottom: 10px;
-//   z-index: 10;
-//   @media (max-width: 1000px) {
-//     bottom: 180px;
-//   }
-// }
+.modal__full-content:has(.addnewproduct-wrapper) ~ .modal__full-footer {
+  bottom: 0px;
+  z-index: 10;
+  @media (max-width: 560px) {
+    bottom: 200px !important;
+  }
+}
+
+.modal__full-content:has(.editproduct-wrapper) ~ .modal__full-footer {
+  bottom: 00px;
+  z-index: 10;
+  @media (max-width: 560px) {
+    bottom: 240px !important;
+  }
+}
 
 .modal__full {
   background: #00001566;

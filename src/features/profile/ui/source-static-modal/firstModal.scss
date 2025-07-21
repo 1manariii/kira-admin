@@ -577,9 +577,26 @@
             margin-bottom: 0;
             grid-column: span 8;
           }
-          .input-block:nth-child(3),
-          .input-block:nth-child(4),
-          .input-block:nth-child(5) {
+          .warehouse-trigger {
+            min-width: 100%;
+            background-color: #ebf1f8;
+            border-radius: 10px;
+            padding: 17.5px 12px;
+          }
+          .addnewproduct-form-reactselect {
+            span {
+              color: black;
+              font-size: 12px;
+              font-weight: 400;
+              line-height: 14px;
+            }
+            .warehouse-trigger-value {
+              color: #777;
+            }
+          }
+          .addnewproduct-form-reactselect:nth-child(3),
+          .addnewproduct-form-reactselect:nth-child(4),
+          .addnewproduct-form-reactselect:nth-child(5) {
             grid-column: span 10;
           }
           @media (max-width: 750px) {
@@ -693,9 +710,26 @@
             margin-bottom: 0;
             grid-column: span 8;
           }
-          .input-block:nth-child(3),
-          .input-block:nth-child(4),
-          .input-block:nth-child(5) {
+          .warehouse-trigger {
+            min-width: 100%;
+            background-color: #ebf1f8;
+            border-radius: 10px;
+            padding: 17.5px 12px;
+          }
+          .editproduct-form-reactselect {
+            span {
+              color: black;
+              font-size: 12px;
+              font-weight: 400;
+              line-height: 14px;
+            }
+            .warehouse-trigger-value {
+              color: #777;
+            }
+          }
+          .editproduct-form-reactselect:nth-child(3),
+          .editproduct-form-reactselect:nth-child(4),
+          .editproduct-form-reactselect:nth-child(5) {
             grid-column: span 10;
           }
           @media (max-width: 750px) {
@@ -751,7 +785,7 @@
     display: flex;
     flex-direction: column;
     gap: 30px;
-    height: 70vh;
+    height: 80vh;
     padding-bottom: 70px;
     overflow-y: scroll;
   }
