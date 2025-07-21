@@ -35,7 +35,6 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
 
     const checkboxAll = watch('checkboxAll')
     const onEditItem = (item: TFeed.SelfProduct) => {
-        console.log(item)
         setEditItem(item)
         setIsShowModalEdit(true)
     };

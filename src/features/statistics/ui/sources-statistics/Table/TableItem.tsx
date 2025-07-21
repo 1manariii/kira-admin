@@ -54,7 +54,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     const checkbox = watch('checkbox')
     const currency = watch('currency');
     const stock_available = watch('stock_available');
-
+ 
     useEffect(() => {
         const { price, stock_available, currency } = dirtyFields;
 
@@ -67,7 +67,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
             id: item.id,
             stock_available: stock_available ? watch('stock_available') : item.stock_available,
             price: price ? watch('price') : item.price,
-            currency_id: currency?.label ? watch('currency')?.label : item.currency_id
+            currency_id: currency ? watch('currency')?.label : item.currency_id
         };
 
         onSelectUpdateProduct(newData);
