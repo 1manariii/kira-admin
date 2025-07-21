@@ -791,6 +791,9 @@
     border-bottom-right-radius: 10px;
     display: flex;
     align-items: center;
+    svg {
+      cursor: pointer;
+    }
   }
 
   &-empty {
@@ -845,11 +848,11 @@
       vertical-align: middle;
       background-color: transparent;
       width: auto;
-      padding: 10px 25px;
+      padding: 10px 25px !important;
       color: rgba(138, 125, 231, 1);
       border: 1px solid rgba(138, 125, 231, 1);
       box-shadow: 0px 2px 10px 0px rgba(12, 11, 11, 0.05);
-      min-width: auto;
+      min-width: fit-content !important;
       @media (max-width: 999px) {
         font-size: 10px;
         position: absolute;
