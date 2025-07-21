@@ -37,8 +37,8 @@ export namespace TProduct {
 
 		supplier: ProductSupplier;
 		prices: Price[];
-		main_currency?: string;
-		main_price?: string;
+		currency_id?: string;
+		price?: string;
 	};
 
 	export type ProductResponse = TCommon.Response<Data>;
