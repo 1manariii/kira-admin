@@ -12,9 +12,6 @@ interface ModalProps {
 }
 
 export default function Modal({ open, title, subTitle, children, footer, setShow }: ModalProps) {
-    useEffect(() => {
-        console.log(open)
-    }, [open])
     return (
         <div className={`modal__full${open ? '-isVisible' : ''}`}>
             <div className={`modal__full-wrapper${open ? '-isVisible' : ''}`}>

@@ -52,10 +52,6 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
         }
     }, [dataCurrencies, dataCountries]);
 
-    useEffect(() => {
-        console.log('Modal', initialEditProduct)
-    }, [])
-
     const titles = {
         1: 'Загрузка и обновление товаров',
         2: 'Добавление товара',

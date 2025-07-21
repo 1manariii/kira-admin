@@ -1,3 +1,5 @@
+import { ProductWrapperFilter } from "entities/product"
+import { WarehouseList } from "features/product/ui/product-filters/warehouseList"
 import PhotoIcon from "features/profile/ui/source-static-modal/components/icons/PhotoIcon"
 import { useGetCountries, useGetCurrencies } from "features/utils/api"
 import { FC, useEffect, useState } from "react"
@@ -7,6 +9,7 @@ import FeedService from "shared/services/feed.service"
 import { TFeed } from "shared/services/types/feed.service"
 import { Input } from "shared/ui/form/input"
 import { ReactSelect } from "shared/ui/form/react-select"
+import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse"
 import { MyOptionType } from "shared/ui/form/types"
 
 interface IProps {
@@ -34,7 +37,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 value: '',
                 label: ''
             },
-            stock_available: item.stock_available === "Уточняйте" ? '' : item.stock_available,
+            stock_available: item.stock_available ? item.stock_available : '',
         },
         mode: 'onChange'
     });
@@ -42,7 +45,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
         watch,
         control,
         setValue,
-        formState: { isDirty, dirtyFields } // ✅ Добавляем нужные части
+        formState: { dirtyFields } // ✅ Добавляем нужные части
     } = methods;
 
     useEffect(() => {
@@ -54,24 +57,33 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     const checkbox = watch('checkbox')
     const currency = watch('currency');
     const stock_available = watch('stock_available');
- 
+
     useEffect(() => {
         const { price, stock_available, currency } = dirtyFields;
 
+        console.log(watch('stock_available'))
         // ❌ Если изменён только checkbox — не вызываем onSelectUpdateProduct
         if (!price && !stock_available && !currency) {
             return;
         }
 
+        let valueStockAvailable = '';
+        if (watch("stock_available") !== 'уточняйте.') {
+            for (let i = 0; i < watch("stock_available").length; i++) {
+                valueStockAvailable += '*'
+            }
+        }
+
         const newData = {
             id: item.id,
-            stock_available: stock_available ? watch('stock_available') : item.stock_available,
+            stock_available: stock_available ? valueStockAvailable : item.stock_available,
             price: price ? watch('price') : item.price,
             currency_id: currency ? watch('currency')?.label : item.currency_id
         };
-
+        console.log('newData', newData)
         onSelectUpdateProduct(newData);
-    }, [price, stock_available, currency?.label, dirtyFields]);
+    }, [currency, stock_available, price]);
+
     return (
         <tr key={item.id}>
             <td>
@@ -88,7 +100,13 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 </div>
             </td>
             <td>
-                <Input control={control} name="stock_available" className="productQuantity" />
+                <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
+                    if (typeof (value.label.icon) === 'string') {
+                        setValue('stock_available', value.label.icon, { shouldDirty: true });
+                    } else {
+                        setValue('stock_available', value.label.text, { shouldDirty: true })
+                    }
+                }} warehouseActiveDefault={stock_available} />
             </td>
             <td>
                 <Input control={control} name="price" className="productQuantity" />

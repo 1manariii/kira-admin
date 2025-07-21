@@ -1,0 +1,113 @@
+.warehouseTriggerWrapper {
+  position: relative;
+}
+
+.warehouseTrigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f9f9fb;
+  cursor: pointer;
+  min-height: 40px;
+  transition: all 0.2s ease;
+  position: relative;
+  font-size: 14px;
+  color: #333;
+  max-width: 80%;
+
+  &:hover {
+    border-color: #8a7de7;
+  }
+
+  &.active {
+    border-color: #8a7de7;
+    outline: none;
+    box-shadow: 0 0 0 1px rgb(138, 125, 231);
+  }
+}
+
+.warehouseTriggerValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.warehouseTriggerArrow {
+  color: #999;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.warehouseDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 4px;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.2s ease-in-out;
+
+  width: max-content !important;
+}
+
+.warehouseItem {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  justify-content: space-between;
+  transition: background 0.2s ease;
+  font-size: 14px;
+  :first-child {
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    span {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+
+  :last-child {
+    text-align: right;
+  }
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &.active {
+    background-color: #e0e0e0;
+    font-weight: 600;
+    position: relative;
+
+    &::after {
+      content: "✓";
+      margin-left: auto;
+      color: #8a7de7;
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
