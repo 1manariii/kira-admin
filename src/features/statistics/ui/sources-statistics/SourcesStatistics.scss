@@ -423,13 +423,19 @@ text.recharts-text.recharts-cartesian-axis-tick-value {
   .sources-statistics-list-block {
     display: flex;
     flex-direction: column;
-    margin-top: 90px;
+    margin-top: 30px;
     .sources-statistics-list-block-filter {
       display: flex;
       width: 100%;
       justify-content: space-between;
       align-items: center;
       position: relative;
+      &-btn {
+        svg {
+          height: 24px;
+          width: 24px;
+        }
+      }
       .input-block {
         max-width: 440px;
         background-color: rgb(255, 255, 255);

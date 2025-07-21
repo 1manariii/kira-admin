@@ -114,7 +114,7 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
                         <tr>
                             <th className='checkbox-th'><Input control={control} type="checkbox" name="checkboxAll" onChange={() => onSelectDeleteProduct(0, true)} /></th>
                             <th>Название</th>
-                            <th className="quantity-th">Количество, шт.</th>
+                            <th className="quantity-th">Количество</th>
                             <th className="price-th">Стоимость</th>
                             <th className="currency-th">Валюта</th>
                             <th className="action-btn-th"></th>
