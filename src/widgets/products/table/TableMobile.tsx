@@ -95,9 +95,9 @@ export const TableMobile: FC<IProps> = ({
 							<div className='products-mob-item__row'>
 								<div className='products-mob-item__col-name'>Фотография</div>
 								<div className='products-mob-item__col-value'>
-									{i.photo_url ? (
+									{i.media_urls ? (
 										<a
-											href={i.photo_url}
+											href={i.media_urls}
 											target="_blank"
 											rel='noopener noreferrer'
 										>
@@ -188,13 +188,13 @@ export const TableMobile: FC<IProps> = ({
 											<BitDot
 												text={
 													getCurrencyCounty(
-														Number(i.supplier?.prices?.[2]?.price).toFixed(2),
+														Number(i.prices?.[2]?.price).toFixed(2),
 														true,
 														true
 													) || 'Уточняйте'
 												}
 											/>{' '}
-											{!isNaN(Number(i.supplier?.prices?.[2]?.price))
+											{!isNaN(Number(i.prices?.[2]?.price))
 												? currency
 												: ''}
 										</p>

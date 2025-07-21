@@ -106,7 +106,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             height: height,
             depth: depth,
             weight: weight,
-            photo_url: image
+            media_urls: image
         })
     }, [name, article, manufacturer,
         description, price, currency,
@@ -190,7 +190,7 @@ export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProd
             height: dataEditProduct.height,
             depth: dataEditProduct.depth,
             weight: dataEditProduct.weight,
-            photo_url: dataEditProduct.photo_url,
+            photo_url: dataEditProduct.media_urls,
             manufacturer: ''
         }, dataEditProduct.id).then(() => {
             addAlertMessage('Изменения успешно сохраненный', 'success')

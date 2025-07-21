@@ -109,6 +109,6 @@ export namespace TProject {
 
 	export type AddProduct = {
 		count: number;
-		product_supplier_id: number;
+		product_id: number;
 	};
 }

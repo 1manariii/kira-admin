@@ -84,8 +84,8 @@ const TableMobileItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectD
                 <Input control={control} type="checkbox" name="checkbox" checked={checkbox} onChange={() => onSelectDeleteProduct(item.id, false)} />
             </div>
             <div className="table-mobile-item__name">
-                {item.photo_url !== 'None' && item.photo_url ? (
-                    <img src={item.photo_url} />
+                {item.media_urls !== 'None' && item.media_urls ? (
+                    <img src={item.media_urls} />
                 ) : (
                     <PhotoIcon />
                 )}

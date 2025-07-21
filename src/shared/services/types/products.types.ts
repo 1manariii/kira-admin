@@ -13,10 +13,7 @@ export namespace TProduct {
 		id: number;
 		slug: string;
 		name: string;
-		type: TSupplier.SupplerType;
-		prices: Price[];
-		main_currency?: string;
-		main_price?: string;
+		type: TSupplier.SupplerType;		
 	};
 
 	export type Data = {
@@ -35,10 +32,13 @@ export namespace TProduct {
 		transit_available: string;
 		transit_date: string;
 		promo_url: string;
-		photo_url: string;
+		media_urls: string;
 		country_id: string;
 
 		supplier: ProductSupplier;
+		prices: Price[];
+		main_currency?: string;
+		main_price?: string;
 	};
 
 	export type ProductResponse = TCommon.Response<Data>;

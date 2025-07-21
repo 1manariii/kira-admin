@@ -81,7 +81,7 @@ export const ProductToProjectPopup: FC<IProps> = ({ dataProduct, isBlur }) => {
 			await addProductProject.mutateAsync({
 				data: {
 					count,
-					product_supplier_id: productId!
+					product_id: productId!
 				},
 				id: idProduct
 			});

@@ -71,7 +71,7 @@ export const TableProducts: FC<IProps> = ({
 	const openProductImage = (event: React.MouseEvent<HTMLAnchorElement>, i: TProduct.Data) => {
 		event.preventDefault();
 		window.open(
-			i.photo_url,
+			i.media_urls,
 			'photo_window',
 			'width=600,height=600,resizable=no,scrollbars=no'
 		);
@@ -113,7 +113,7 @@ export const TableProducts: FC<IProps> = ({
 							{settingsParam && settingsParam?.includes('prices') && (
 								<th className={clsx('currency-col ')}>
 									<div className={'flex'}>
-										{productsList?.[0]?.supplier?.prices?.[0]?.currency_id ||
+										{productsList?.[0]?.prices?.[0]?.currency_id ||
 											'USD'}
 									</div>
 								</th>
@@ -124,7 +124,7 @@ export const TableProducts: FC<IProps> = ({
 									<th className={clsx('currency-col ')}>
 										<div className={'flex'}>
 											{currentCurrency?.label ||
-												productsList?.[0]?.supplier?.prices?.[2]?.currency_id ||
+												productsList?.[0]?.prices?.[2]?.currency_id ||
 												'RUB'}
 										</div>
 									</th>
@@ -198,14 +198,14 @@ export const TableProducts: FC<IProps> = ({
 									)}
 									{settingsParam && settingsParam?.includes('image') && (
 										<td className='article-col product-wrapper-image' aria-label='Фотография'>
-											{i.photo_url ? (
+											{i.media_urls ? (
 												<a
-													href={i.photo_url}
+													href={i.media_urls}
 													onClick={(event) => openProductImage(event, i)}
 													rel='noopener noreferrer'
 												>
 													<img
-														src={i.photo_url}
+														src={i.media_urls}
 														alt='Фото товара'
 														width='40'
 														height='40'
@@ -227,14 +227,14 @@ export const TableProducts: FC<IProps> = ({
 										<td
 											className='currency-col'
 											aria-label={
-												productsList[0].supplier?.prices?.[0].currency_id
+												productsList[0].prices?.[0].currency_id
 											}
 										>
 
 											<BitDot
 												text={
 													getCurrencyCounty(
-														Number(i.supplier?.prices?.[0]?.price).toFixed(2),
+														Number(i.prices?.[0]?.price).toFixed(2),
 														true,
 														true
 													) || 'Уточняйте'
@@ -249,7 +249,7 @@ export const TableProducts: FC<IProps> = ({
 												<BitDot
 													text={
 														getCurrencyCounty(
-															Number(i.supplier?.prices?.[2]?.price).toFixed(2),
+															Number(i.prices?.[2]?.price).toFixed(2),
 															true,
 															true
 														) || 'Уточняйте'

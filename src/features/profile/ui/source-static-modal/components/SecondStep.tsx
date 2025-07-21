@@ -95,8 +95,8 @@ export default function SecondStep({ addProducts, setAddProducts }: SecondStepIP
                     <div className='selfproduct-list'>
                         {products && products.map(product => (
                             <div className='selfproduct-wrapper' key={product.id + product.article}>
-                                <div className='selfproduct-image'>{product.photo_url ?
-                                    <img src={product.photo_url} alt={product.manufacturer} /> :
+                                <div className='selfproduct-image'>{product.media_urls ?
+                                    <img src={product.media_urls} alt={product.manufacturer} /> :
                                     <PhotoIcon />}
                                 </div>
                                 <h3>{product.name}</h3>
@@ -142,8 +142,8 @@ export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, 
                 name: product.name,
                 article: product.article,
                 description: '',
-                price: product.supplier.main_price as string || '',
-                currency: product.supplier.main_currency || '',
+                price: product.main_price as string || '',
+                currency: product.main_currency || '',
                 stock_available: product.stock_available,
                 stock_quantity: product.stock_quantity,
                 transit_quantity: product.transit_quantity,
@@ -152,7 +152,7 @@ export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, 
                 height: product.height,
                 width: product.weight,
                 depth: product.depth,
-                photo_url: product.photo_url
+                photo_url: product.media_urls
             }));
 
             // Отправляем товары на сервер

@@ -79,8 +79,8 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
             </td>
             <td>
                 <div className="productInfo">
-                    {item.photo_url !== 'None' && item.photo_url ? (
-                        <img src={item.photo_url} alt="" className="productImage" />
+                    {item.media_urls !== 'None' && item.media_urls ? (
+                        <img src={item.media_urls} alt="" className="productImage" />
                     ) : (
                         <PhotoIcon />
                     )}
