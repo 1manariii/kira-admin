@@ -448,6 +448,11 @@ text.recharts-text.recharts-cartesian-axis-tick-value {
           width: 12%;
           border-top-right-radius: 8px;
           border-bottom-right-radius: 8px;
+
+          svg {
+            width: 24px !important;
+            height: 24px !important;
+          }
         }
       }
       button {
