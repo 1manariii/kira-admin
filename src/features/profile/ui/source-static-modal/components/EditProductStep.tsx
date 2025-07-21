@@ -218,9 +218,10 @@ export default EditProductStep;
 interface IPropsFooter {
     dataEditProduct: TFeed.SelfProduct;
     prevStep: () => void;
+    onClose: () => void;
 }
 
-export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct }) => {
+export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct, onClose }) => {
     const { addAlertMessage } = useAlertMessage()
     const onUpdateOneProduct = async () => {
         console.log(dataEditProduct.stock_available)
@@ -240,7 +241,9 @@ export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProd
             photo_url: dataEditProduct.media_urls,
             manufacturer: ''
         }, dataEditProduct.id).then(() => {
-            addAlertMessage('Изменения успешно сохраненный', 'success')
+            addAlertMessage('Изменения успешно сохраненный', 'success');
+            onClose();
+            location.reload();
         }).catch(err => {
             console.log(err.response.data.detail)
             addAlertMessage(`Ошибка при создании товара ${err}`, 'error')

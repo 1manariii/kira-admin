@@ -131,9 +131,10 @@ interface IProps {
     addProducts: TProduct.Data[];
     setAddProducts: React.Dispatch<React.SetStateAction<TProduct.Data[]>>;
     queryClient: QueryClient;
+    onClose: () => void;
 }
 
-export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, setAddProducts, queryClient }) => {
+export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, setAddProducts, queryClient, onClose }) => {
     const { addAlertMessage } = useAlertMessage();
     const countAddProducts = addProducts.length;
     const submitAddManyProducts = async () => {
@@ -164,6 +165,8 @@ export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, 
 
             addAlertMessage('Выбранные товары успешно добавлены', 'success');
             setAddProducts([]); // очищаем выбранные товары
+            onClose()
+            location.reload();
         } catch (err) {
             addAlertMessage('Ошибка при добавлении товаров', 'error');
             console.error('Ошибка:', err);

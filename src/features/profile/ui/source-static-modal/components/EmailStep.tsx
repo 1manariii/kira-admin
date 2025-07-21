@@ -28,10 +28,11 @@ export default function EmailStep({ setEmail }: { setEmail: React.Dispatch<React
 
 interface IProps {
     prevStep: () => void;
-    data: TFeed.Source
+    data: TFeed.Source;
+    onClose: () => void;
 }
 
-export const EmailStepFooter: FC<IProps> = ({ prevStep, data }) => {
+export const EmailStepFooter: FC<IProps> = ({ prevStep, data, onClose }) => {
     const { onAddSourcePriceList } = useFeedActions();
     const { addAlertMessage } = useAlertMessage()
     const onAddSource = (data: TFeed.Source) => {
@@ -42,7 +43,7 @@ export const EmailStepFooter: FC<IProps> = ({ prevStep, data }) => {
         })
             .then((response) => {
                 addAlertMessage('Успешно отправлено', 'success');
-                // Обработка успешного ответа
+                onClose()
             })
             .catch((error) => {
                 addAlertMessage('Ошибка при отправке', 'error');

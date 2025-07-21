@@ -79,16 +79,17 @@ export default function ApiStep() {
 
 interface IProps {
     prevStep: () => void;
+    onClose: () => void;
 }
 
-export const ApiStepFooter: FC<IProps> = ({ prevStep }) => {
+export const ApiStepFooter: FC<IProps> = ({ prevStep,onClose }) => {
     return (
         <div className="modal__second-footer">
             <div className="modal__second-footer__back" onClick={prevStep}>
                 <BackIcon />
                 <span>Назад</span>
             </div>
-            <button className="modal__second-footer__btn">Сохранить</button>
+            <button className="modal__second-footer__btn" onClick={onClose}>Сохранить</button>
         </div>
     );
 };

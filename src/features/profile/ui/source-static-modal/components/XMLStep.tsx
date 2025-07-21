@@ -8,7 +8,7 @@ import { useFeedActions } from 'features/feed/api';
 import { TFeed } from 'shared/services/types/feed.service';
 
 interface FormData {
-  xml: string;
+    xml: string;
 }
 
 export default function XMLStep({ setXML }: { setXML: React.Dispatch<React.SetStateAction<string>> }) {
@@ -19,7 +19,7 @@ export default function XMLStep({ setXML }: { setXML: React.Dispatch<React.SetSt
     });
     return (
         <div className="modal__second-wrapper">
-            <Input control={control} name='xml' label='https://' onChange={()=>setXML(getValues().xml)} />
+            <Input control={control} name='xml' label='https://' onChange={() => setXML(getValues().xml)} />
             <p><a
                 href={`https://kira.pw/media/feed/examples/XML%20manual.pdf`}
                 download={'Инструкция для XML'}
@@ -31,10 +31,11 @@ export default function XMLStep({ setXML }: { setXML: React.Dispatch<React.SetSt
 
 interface IProps {
     prevStep: () => void;
-    data: TFeed.Source
+    data: TFeed.Source;
+    onClose: () => void;
 }
 
-export const XMLStepFooter: FC<IProps> = ({ prevStep, data}) => {
+export const XMLStepFooter: FC<IProps> = ({ prevStep, data, onClose }) => {
     const { onAddSourcePriceList } = useFeedActions();
     const { addAlertMessage } = useAlertMessage()
     const onAddSource = (data: TFeed.Source) => {
@@ -45,7 +46,7 @@ export const XMLStepFooter: FC<IProps> = ({ prevStep, data}) => {
         })
             .then((response) => {
                 addAlertMessage('Успешно отправлено', 'success');
-                // Обработка успешного ответа
+                onClose();
             })
             .catch((error) => {
                 addAlertMessage('Ошибка при отправке', 'error');
@@ -58,7 +59,7 @@ export const XMLStepFooter: FC<IProps> = ({ prevStep, data}) => {
                 <BackIcon />
                 <span>Назад</span>
             </div>
-            <button className="modal__second-footer__btn" onClick={()=>onAddSource(data)}>Сохранить</button>
+            <button className="modal__second-footer__btn" onClick={() => onAddSource(data)}>Сохранить</button>
         </div>
     );
 };

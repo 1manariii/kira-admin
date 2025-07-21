@@ -80,13 +80,13 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
         2: <SecondStepFooter prevStep={() => {
             setStep(defaultStep);
             setAddProducts([])
-        }} nextStep={() => setStep(7)} addProducts={addProducts} setAddProducts={setAddProducts} queryClient={queryClient} />,
+        }} nextStep={() => setStep(7)} addProducts={addProducts} setAddProducts={setAddProducts} queryClient={queryClient} onClose={setShow} />,
         3: <ExcelStepFooter prevStep={() => setStep(1)} />,
-        4: <ApiStepFooter prevStep={() => setStep(1)} />,
-        5: <EmailStepFooter prevStep={() => setStep(1)} data={{ type: 'EMAIL', source: email }} />,
-        6: <XMLStepFooter prevStep={() => setStep(1)} data={{ type: 'URL', source: xml }} />,
-        7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} />,
-        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={dataEditProduct as TFeed.SelfProduct} />,
+        4: <ApiStepFooter prevStep={() => setStep(1)} onClose={setShow} />,
+        5: <EmailStepFooter prevStep={() => setStep(1)} data={{ type: 'EMAIL', source: email }} onClose={setShow} />,
+        6: <XMLStepFooter prevStep={() => setStep(1)} data={{ type: 'URL', source: xml }} onClose={setShow} />,
+        7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} onClose={setShow} />,
+        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={dataEditProduct as TFeed.SelfProduct} onClose={setShow} />,
         9: ''
     }
     return (

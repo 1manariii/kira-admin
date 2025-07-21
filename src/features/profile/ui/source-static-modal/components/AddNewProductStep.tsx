@@ -219,13 +219,16 @@ export default function AddNewProductStep({
 interface IProps {
     dataNewProduct: TFeed.SearchProduct;
     prevStep: () => void;
+    onClose: () => void;
 }
 
-export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct }) => {
+export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct, onClose }) => {
     const { addAlertMessage } = useAlertMessage()
     const onAddOneProduct = async () => {
         await FeedService.addOneProduct(dataNewProduct).then(() => {
-            addAlertMessage('Товар успешно добавлен', 'success')
+            addAlertMessage('Товар успешно добавлен', 'success');
+            onClose();
+            location.reload();
         }).catch(err => {
             addAlertMessage(`Ошибка при создании товара ${err}`, 'error')
         })
