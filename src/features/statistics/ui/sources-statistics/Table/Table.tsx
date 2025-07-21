@@ -26,7 +26,7 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
     const [editItem, setEditItem] = useState<TFeed.SelfProduct>({} as TFeed.SelfProduct)
     const [selectDeleteProducts, setSelectDeleteProducts] = useState<number[]>([])
     const [selectUpdateProducts, setSelectUpdateProducts] = useState<TFeed.UpdateShortProduct[]>([])
-    
+
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             checkboxAll: false
@@ -122,14 +122,17 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
                     </thead>
                     <tbody>
                         {data.map((item) => (
-                            <TableItem
-                                key={item.id}
-                                item={item}
-                                onEditItem={() => onEditItem(item)}
-                                currenciesData={currenciesData}
-                                selectDeleteProducts={selectDeleteProducts}
-                                onSelectDeleteProduct={onSelectDeleteProduct}
-                                onSelectUpdateProduct={onSelectUpdateProduct} />
+                            <>
+                                <tr className='transperent-tr'></tr>
+                                <TableItem
+                                    key={item.id}
+                                    item={item}
+                                    onEditItem={() => onEditItem(item)}
+                                    currenciesData={currenciesData}
+                                    selectDeleteProducts={selectDeleteProducts}
+                                    onSelectDeleteProduct={onSelectDeleteProduct}
+                                    onSelectUpdateProduct={onSelectUpdateProduct} />
+                            </>
                         ))}
                     </tbody>
                 </table>
