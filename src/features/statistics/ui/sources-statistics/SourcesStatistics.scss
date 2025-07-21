@@ -313,7 +313,7 @@
   max-width: 1183px;
   width: 100%;
   @media (max-width: 768px) {
-    padding-top: 50px;    
+    padding-top: 50px;
   }
 }
 
@@ -435,6 +435,20 @@ text.recharts-text.recharts-cartesian-axis-tick-value {
         background-color: rgb(255, 255, 255);
         margin: 0;
         width: inherit;
+
+        .end-icon {
+          background: #8a7de7;
+          color: white;
+          height: 100%;
+          width: 12%;
+          display: flex;
+          align-self: flex-end;
+          position: absolute;
+          right: 0;
+          width: 12%;
+          border-top-right-radius: 8px;
+          border-bottom-right-radius: 8px;
+        }
       }
       button {
         width: auto;
