@@ -36,6 +36,7 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
     const { data: dataCurrencies } = useGetCurrencies();
     const { data: dataCountries } = useGetCountries();
     const [currenciesData, setCurrenciesData] = useState<MyOptionType[]>([]);
+    const [photoFile, setPhotoFile] = useState<null | File>(null)
 
     useEffect(() => {
         if (dataCurrencies && dataCountries) {
@@ -85,8 +86,8 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
         4: <ApiStepFooter prevStep={() => setStep(1)} onClose={setShow} />,
         5: <EmailStepFooter prevStep={() => setStep(1)} data={{ type: 'EMAIL', source: email }} onClose={setShow} />,
         6: <XMLStepFooter prevStep={() => setStep(1)} data={{ type: 'URL', source: xml }} onClose={setShow} />,
-        7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} onClose={setShow} />,
-        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={dataEditProduct as TFeed.SelfProduct} onClose={setShow} />,
+        7: <AddNewProductStepFooter prevStep={() => setStep(1)} dataNewProduct={dataNewProduct} onClose={setShow} photoFile={photoFile} setPhotoFile={setPhotoFile} />,
+        8: <EditProductStepFooter prevStep={() => setStep(1)} dataEditProduct={dataEditProduct as TFeed.SelfProduct} onClose={setShow} photoFile={photoFile} setPhotoFile={setPhotoFile} />,
         9: ''
     }
     return (
@@ -106,8 +107,8 @@ const FirstModal: FC<IProps> = ({ show, setShow, defaultStep, initialEditProduct
             {step === 4 ? <ApiStep /> : null}
             {step === 5 ? <EmailStep setEmail={setEmail} /> : null}
             {step === 6 ? <XMLStep setXML={setXML} /> : null}
-            {step === 7 ? <AddNewProductStep dataNewProduct={dataNewProduct} setDataNewProduct={setDataNewProduct} currenciesData={currenciesData} /> : null}
-            {step === 8 ? <EditProductStep dataEditProduct={initialEditProduct as TFeed.SelfProduct} setDataEditProduct={(newData: TFeed.SelfProduct) => setDataEditProduct(newData)} currenciesData={currenciesData} /> : null}
+            {step === 7 ? <AddNewProductStep dataNewProduct={dataNewProduct} setDataNewProduct={setDataNewProduct} currenciesData={currenciesData} setPhotoFile={setPhotoFile} /> : null}
+            {step === 8 ? <EditProductStep dataEditProduct={initialEditProduct as TFeed.SelfProduct} setDataEditProduct={(newData: TFeed.SelfProduct) => setDataEditProduct(newData)} currenciesData={currenciesData} setPhotoFile={setPhotoFile} /> : null}
             {step === 9 ? <InstructionsStep /> : null}
         </Modal>
     );

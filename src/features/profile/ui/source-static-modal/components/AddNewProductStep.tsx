@@ -1,5 +1,5 @@
 
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import BackIcon from './icons/BackIcon';
 import { Input } from 'shared/ui/form/input';
 import { useForm } from 'react-hook-form';
@@ -29,22 +29,22 @@ interface FormData {
     depth: number;
     weight: number;
     image: string;
+    photoFile?: null | File,
 }
 
 interface AddNewProductStepIProps {
     dataNewProduct: TFeed.SearchProduct;
     setDataNewProduct: React.Dispatch<React.SetStateAction<TFeed.SearchProduct>>;
     currenciesData: MyOptionType[];
+    setPhotoFile: React.Dispatch<React.SetStateAction<File | null>>;
 }
 
 export default function AddNewProductStep({
     dataNewProduct,
     setDataNewProduct,
-    currenciesData
+    currenciesData,
+    setPhotoFile
 }: AddNewProductStepIProps) {
-    useEffect(() => {
-        console.log(currenciesData.find(item => item.label === dataNewProduct.currency))
-    }, [dataNewProduct])
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataNewProduct.name || '',
@@ -61,6 +61,7 @@ export default function AddNewProductStep({
             depth: dataNewProduct.depth || 0,
             weight: dataNewProduct.weight || 0,
             image: '',
+            photoFile: null,
         },
     });
 
@@ -79,11 +80,22 @@ export default function AddNewProductStep({
     const depth = watch('depth');
     const weight = watch('weight');
     const image = watch('image');
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const handleButtonClick = () => {
+        fileInputRef.current?.click();
+    };
+    useEffect(() => {
+        const subscription = watch((value, { name }) => {
+            if (name === 'photoFile') {
+                setPhotoFile(value.photoFile as File | null);
+            }
+        });
 
+        return () => subscription.unsubscribe();
+    }, [watch, setPhotoFile]);
 
     // Обновляем dataNewProduct при любом изменении
     useEffect(() => {
-        console.log(image)
         let valueStockAvailable = '';
         let valueStockQuantity = '';
         let valueTransitQuantity = '';
@@ -207,12 +219,58 @@ export default function AddNewProductStep({
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Изображение</h3>
                     <div className="addnewproduct-form-four">
-                        <Input control={control} name="image" label="Ссылка на изображение" info="Введите url изображения" />
-                        <Button><AddImageIcon /></Button>
+                        {!watch('photoFile') ? (
+                            <>
+                                <Input
+                                    control={control}
+                                    name="image"
+                                    label="Ссылка на изображение"
+                                    info="Введите URL изображения или загрузите файл"
+                                />
+                                <label className="custom-file-upload" htmlFor="upload-photo-input">
+                                    <input
+                                        id="upload-photo-input"
+                                        type="file"
+                                        accept="image/*"
+                                        ref={fileInputRef}
+                                        style={{ display: 'none' }}
+                                        onChange={(e) => {
+                                            if (e.target.files && e.target.files[0]) {
+                                                const file = e.target.files[0];
+                                                setValue('photoFile', file, { shouldDirty: true });
+                                                setValue('image', '');
+                                            }
+                                        }}
+                                    />
+                                    <Button type="button" onClick={() => handleButtonClick()}>
+                                        <AddImageIcon />
+                                    </Button>
+                                </label>
+                            </>
+                        ) : (
+                            <div className="uploaded-file-info" style={{
+                                width: "100%",
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center"
+                            }}>
+                                <span>Фото: {watch('photoFile')?.name}</span>
+                                <Button
+                                    mode="landing"
+                                    type="button"
+                                    onClick={() => {
+                                        setValue('photoFile', null);
+                                        setValue('image', ''); // Можно оставить предыдущий URL пустым
+                                    }}
+                                >
+                                    Удалить
+                                </Button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 
@@ -221,37 +279,63 @@ interface IProps {
     dataNewProduct: TFeed.SearchProduct;
     prevStep: () => void;
     onClose: () => void;
+    photoFile: null | File;
+    setPhotoFile: React.Dispatch<React.SetStateAction<File | null>>;
 }
 
-export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct, onClose }) => {
+export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct, onClose, photoFile, setPhotoFile }) => {
     const { addAlertMessage } = useAlertMessage()
     const onAddOneProduct = async () => {
-        console.log('footerImg', dataNewProduct.photo_url)
-        await FeedService.addOneProduct(dataNewProduct
-            // {
-            //     name: dataNewProduct.name,
-            //     article: dataNewProduct.article,
-            //     description: dataNewProduct.description,
-            //     price: dataNewProduct.price,
-            //     currency: dataNewProduct.currency,
-            //     photo_url: dataNewProduct.photo_url,
-            //     stock_available: dataNewProduct.stock_available,
-            //     stock_quantity: dataNewProduct.stock_quantity,
-            //     transit_quantity: dataNewProduct.transit_quantity,
-            //     manufacturer: dataNewProduct.manufacturer,
-            //     weight: dataNewProduct.weight,
-            //     height: dataNewProduct.height,
-            //     width: dataNewProduct.width,
-            //     depth: dataNewProduct.depth
-            // }
-        ).then(() => {
+        try {
+            // Формируем тело запроса без photo_url, если он пустой
+            const productData = {
+                name: dataNewProduct.name,
+
+                // Остальные поля — только если имеют "истинное" значение
+                ...(dataNewProduct.description && { description: dataNewProduct.description }),
+                ...(dataNewProduct.price && { price: dataNewProduct.price }),
+                ...(dataNewProduct.currency && { currency: dataNewProduct.currency }),
+                ...(dataNewProduct.stock_available && { stock_available: dataNewProduct.stock_available }),
+                ...(dataNewProduct.stock_quantity && { stock_quantity: dataNewProduct.stock_quantity }),
+                ...(dataNewProduct.transit_quantity && { transit_quantity: dataNewProduct.transit_quantity }),
+                ...(dataNewProduct.manufacturer && { manufacturer: dataNewProduct.manufacturer }),
+                ...(dataNewProduct.height && { height: dataNewProduct.height }),
+                ...(dataNewProduct.width && { width: dataNewProduct.width }),
+                ...(dataNewProduct.depth && { depth: dataNewProduct.depth }),
+                ...(dataNewProduct.weight && { weight: dataNewProduct.weight }),
+                ...(dataNewProduct.article && { article: dataNewProduct.article }),
+                ...(dataNewProduct.photo_url && { photo_url: dataNewProduct.photo_url })
+            };
+
+            console.log('Отправляем данные:', productData);
+
+            // 1. Создаём товар
+            const response = await FeedService.addOneProduct(productData);
+            const newProduct = response.data;
+            if (!newProduct.id) {
+                throw new Error('Сервер не вернул ID товара');
+            }
+
+            console.log('Товар создан с ID:', newProduct.id);
+
+            // // 2. Если выбран файл — загружаем фото
+            if (photoFile) {
+                console.log('Загружаем фото:', photoFile.name);
+                await FeedService.updateProductPhoto(newProduct.id, photoFile);
+            }
+
             addAlertMessage('Товар успешно добавлен', 'success');
             onClose();
+            setPhotoFile(null)
             location.reload();
-        }).catch(err => {
-            addAlertMessage(`Ошибка при создании товара ${err}`, 'error')
-        })
-    }
+        } catch (err: any) {
+            console.error('Ошибка при создании товара:', err);
+            addAlertMessage(
+                `Ошибка: ${err.message || err.toString()}`,
+                'error'
+            );
+        }
+    };
 
     return (
         <div className="modal__second-footer">

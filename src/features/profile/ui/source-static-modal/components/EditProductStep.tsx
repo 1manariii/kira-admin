@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
 import AddImageIcon from "./icons/AddImageIcon";
@@ -29,15 +29,17 @@ interface FormData {
     depth: number;
     weight: number;
     image: string;
+    photoFile?: null | File,
 }
 
 interface IProps {
     dataEditProduct: TFeed.SelfProduct;
     setDataEditProduct: (newData: TFeed.SelfProduct) => void;
     currenciesData: MyOptionType[];
+    setPhotoFile: React.Dispatch<React.SetStateAction<File | null>>;
 }
 
-const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData }) => {
+const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData, setPhotoFile }) => {
 
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
@@ -72,6 +74,10 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
     const depth = watch('depth');
     const weight = watch('weight');
     const image = watch('image');
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const handleButtonClick = () => {
+        fileInputRef.current?.click();
+    };
     useEffect(() => {
         if (dataEditProduct) {
             setValue('name', dataEditProduct.name || '');
@@ -132,7 +138,15 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
         transit_quantity, width, height,
         depth, weight, image])
 
+    useEffect(() => {
+        const subscription = watch((value, { name }) => {
+            if (name === 'photoFile') {
+                setPhotoFile(value.photoFile as File | null);
+            }
+        });
 
+        return () => subscription.unsubscribe();
+    }, [watch, setPhotoFile]);
     return (
         <div className="modal__second-wrapper">
             <div className="modal__second-body">
@@ -203,8 +217,54 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Изображение</h3>
                     <div className="editproduct-form-four">
-                        <Input control={control} name="image" label="Ссылка на изображение" info="Введите url изображения" />
-                        <Button><AddImageIcon /></Button>
+                        {!watch('photoFile') ? (
+                            <>
+                                <Input
+                                    control={control}
+                                    name="image"
+                                    label="Ссылка на изображение"
+                                    info="Введите URL изображения или загрузите файл"
+                                />
+                                <label className="custom-file-upload" htmlFor="upload-photo-input">
+                                    <input
+                                        id="upload-photo-input"
+                                        type="file"
+                                        accept="image/*"
+                                        ref={fileInputRef}
+                                        style={{ display: 'none' }}
+                                        onChange={(e) => {
+                                            if (e.target.files && e.target.files[0]) {
+                                                const file = e.target.files[0];
+                                                setValue('photoFile', file, { shouldDirty: true });
+                                                setValue('image', '');
+                                            }
+                                        }}
+                                    />
+                                    <Button type="button" onClick={() => handleButtonClick()}>
+                                        <AddImageIcon />
+                                    </Button>
+                                </label>
+                            </>
+                        ) : (
+                            <div className="uploaded-file-info" style={{
+                                width: "100%",
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center"
+                            }}>
+                                <span>Фото: {watch('photoFile')?.name}</span>
+                                <Button
+                                    mode="landing"
+                                    type="button"
+                                    onClick={() => {
+                                        setValue('photoFile', null);
+                                        setValue('image', ''); // Можно оставить предыдущий URL пустым
+                                    }}
+                                >
+                                    Удалить
+                                </Button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
@@ -218,36 +278,60 @@ interface IPropsFooter {
     dataEditProduct: TFeed.SelfProduct;
     prevStep: () => void;
     onClose: () => void;
+    photoFile: null | File;
+    setPhotoFile: React.Dispatch<React.SetStateAction<File | null>>;
 }
 
-export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct, onClose }) => {
+export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct, onClose, photoFile, setPhotoFile }) => {
     const { addAlertMessage } = useAlertMessage()
+
     const onUpdateOneProduct = async () => {
-        console.log('1', dataEditProduct.manufacturer)
-        await FeedService.updateOneProduct({
-            name: dataEditProduct.name,
-            article: dataEditProduct.article,
-            description: dataEditProduct.description,
-            price: dataEditProduct.price,
-            currency: dataEditProduct.currency_id,
-            stock_available: dataEditProduct.stock_available,
-            stock_quantity: dataEditProduct.stock_quantity,
-            transit_quantity: dataEditProduct.transit_quantity,
-            width: dataEditProduct.width,
-            height: dataEditProduct.height,
-            depth: dataEditProduct.depth,
-            weight: dataEditProduct.weight,
-            photo_url: dataEditProduct.media_urls[0],
-            manufacturer: dataEditProduct.manufacturer
-        }, dataEditProduct.id).then(() => {
-            addAlertMessage('Изменения успешно сохраненный', 'success');
+        try {
+            // Формируем тело запроса без photo_url, если он пустой
+            const productData = {
+                name: dataEditProduct.name,
+
+                // Остальные поля — только если имеют "истинное" значение
+                ...(dataEditProduct.description && { description: dataEditProduct.description }),
+                ...(dataEditProduct.price && { price: dataEditProduct.price }),
+                ...(dataEditProduct.currency_id && { currency: dataEditProduct.currency_id }),
+                ...(dataEditProduct.stock_available && { stock_available: dataEditProduct.stock_available }),
+                ...(dataEditProduct.stock_quantity && { stock_quantity: dataEditProduct.stock_quantity }),
+                ...(dataEditProduct.transit_quantity && { transit_quantity: dataEditProduct.transit_quantity }),
+                ...(dataEditProduct.manufacturer && { manufacturer: dataEditProduct.manufacturer }),
+                ...(dataEditProduct.height && { height: dataEditProduct.height }),
+                ...(dataEditProduct.width && { width: dataEditProduct.width }),
+                ...(dataEditProduct.depth && { depth: dataEditProduct.depth }),
+                ...(dataEditProduct.weight && { weight: dataEditProduct.weight }),
+                ...(dataEditProduct.article && { article: dataEditProduct.article }),
+                ...(!photoFile && { photo_url: dataEditProduct.media_urls[0] })
+            };
+
+            console.log('Отправляем данные:', productData);
+
+            await FeedService.updateOneProduct(productData, dataEditProduct.id);
+
+            console.log('Товар создан с ID:', dataEditProduct.id);
+
+            // // 2. Если выбран файл — загружаем фото
+            if (photoFile) {
+                console.log('Загружаем фото:', photoFile.name);
+                await FeedService.updateProductPhoto(dataEditProduct.id, photoFile);
+            }
+
+            addAlertMessage('Изменения успешно сохраненны', 'success');
             onClose();
+            setPhotoFile(null);
             location.reload();
-        }).catch(err => {
-            console.log(err.response.data.detail)
-            addAlertMessage(`Ошибка при создании товара ${err}`, 'error')
-        })
-    }
+        } catch (err: any) {
+            console.error('Ошибка при создании товара:', err);
+            addAlertMessage(
+                `Ошибка: ${err.message || err.toString()}`,
+                'error'
+            );
+        }
+    };
+
 
     return (
         <div className="modal__second-footer">

@@ -39,20 +39,21 @@ export namespace TFeed {
   };
 
   export type SearchProduct = {
+    id?: number;
     name: string;
-    article: string;
-    description: string;
-    price: string;
-    currency: string;
-    stock_available: string;
-    stock_quantity: string;
-    transit_quantity: string;
-    photo_url: string;
-    manufacturer: string;
-    weight: number;
-    height: number;
-    width: number;
-    depth: number;
+    article?: string;
+    description?: string;
+    price?: string;
+    currency?: string;
+    stock_available?: string;
+    stock_quantity?: string;
+    transit_quantity?: string;
+    photo_url?: string;
+    manufacturer?: string;
+    weight?: number;
+    height?: number;
+    width?: number;
+    depth?: number;
   };
 
   export type SelfParams = {

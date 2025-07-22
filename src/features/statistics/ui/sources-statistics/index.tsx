@@ -171,8 +171,8 @@ const SourcesStatistics = () => {
 								onClick={() => setIsFilterMenuOpen(!isFilterMenuOpen)}
 							>
 								<svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
-									<path d="M10.0625 11.875L10.0625 10.4167M10.0625 3.125L13.125 6.13281M10.0625 3.125L7 6.13281M10.0625 3.125L10.0625 8.22917" stroke="currentColor" strokeLinecap="round" stroke-linejoin="round"></path>
-									<path d="M3.9375 11.875L7 8.86719M3.9375 11.875L0.875 8.86719M3.9375 11.875L3.9375 6.77083M3.9375 3.125V4.58333" stroke="currentColor" strokeLinecap="round" stroke-linejoin="round"></path>
+									<path d="M10.0625 11.875L10.0625 10.4167M10.0625 3.125L13.125 6.13281M10.0625 3.125L7 6.13281M10.0625 3.125L10.0625 8.22917" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"></path>
+									<path d="M3.9375 11.875L7 8.86719M3.9375 11.875L0.875 8.86719M3.9375 11.875L3.9375 6.77083M3.9375 3.125V4.58333" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"></path>
 								</svg>
 							</Button>
 						</div>

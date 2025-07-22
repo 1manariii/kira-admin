@@ -10,7 +10,9 @@ const FeedService = {
   },
 
   async getCheckIsSuppliers() {
-    const response = await axiosInstance.get<TFeed.PriceList>(getSupplierUrl(`/check`));
+    const response = await axiosInstance.get<TFeed.PriceList>(
+      getSupplierUrl(`/check`)
+    );
     return response;
   },
 
@@ -29,19 +31,40 @@ const FeedService = {
     );
     return response;
   },
+  
+  async updateProductPhoto(productId: number, photo: File) {
+    // Создаём FormData объект
+    const formData = new FormData();
+    formData.append("photo", photo);
+
+    // Строим URL с ID продукта
+    const url = getFeedUrl(`/product/${productId}/photo`);
+
+    try {
+      // Отправляем PUT-запрос с formData
+      const response = await axiosInstance.put(url, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      return response.data;
+    } catch (error) {
+      // Обработка ошибок
+      throw error;
+    }
+  },
 
   async updateAllProducts(data: TFeed.UpdateShortProduct[]) {
     const response = await axiosInstance.patch<TFeed.SearchProduct>(
-      getFeedUrl('/product/short'),
+      getFeedUrl("/product/short"),
       data
     );
     return response;
   },
 
   async deleteOneProduct(id: number) {
-    const response = await axiosInstance.delete(
-      getFeedUrl(`/product/${id}`)
-    );
+    const response = await axiosInstance.delete(getFeedUrl(`/product/${id}`));
     return response;
   },
 
@@ -54,7 +77,7 @@ const FeedService = {
   },
 
   async addOneProduct(data: TFeed.SearchProduct) {
-    const response = await axiosInstance.post<TFeed.SearchProduct[]>(
+    const response = await axiosInstance.post<TFeed.SearchProduct>(
       getFeedUrl("/product"),
       data
     );
