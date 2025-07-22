@@ -9,6 +9,8 @@ import { Input } from 'shared/ui/form/input';
 import './Table.scss';
 import SelectDeleteItemsModal from '../SelectDeleteItemsModal/SelectDeleteItemsModal';
 import SelectUpdateItemsModal from '../SelectUpdateItemsModal/SelectUpdateItemsModal';
+import { useFeedActions } from 'features/feed/api';
+import { useAlertMessage } from 'shared/hooks';
 
 interface IProps {
     data: TFeed.SelfProduct[];
@@ -26,7 +28,8 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
     const [editItem, setEditItem] = useState<TFeed.SelfProduct>({} as TFeed.SelfProduct)
     const [selectDeleteProducts, setSelectDeleteProducts] = useState<number[]>([])
     const [selectUpdateProducts, setSelectUpdateProducts] = useState<TFeed.UpdateShortProduct[]>([])
-
+    const { onCheckSupplier } = useFeedActions()
+    const {addAlertMessage} = useAlertMessage()
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             checkboxAll: false
@@ -34,9 +37,23 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
     });
 
     const checkboxAll = watch('checkboxAll')
+
     const onEditItem = (item: TFeed.SelfProduct) => {
-        setEditItem(item)
-        setIsShowModalEdit(true)
+        onCheckSupplier.mutate(undefined, {
+            onSuccess: () => {
+                // Пользователь — поставщик → открываем форму
+                setEditItem(item)
+                setIsShowModalEdit(true)
+            },
+            onError: (error) => {
+                if (error.message === 'Forbidden') {
+                    addAlertMessage('Вы не являетесь поставщиком', 'error');
+                } else {
+                    addAlertMessage('Ошибка при проверке статуса поставщика', 'error');
+                    console.error('Ошибка:', error);
+                }
+            }
+        });
     };
 
     const onSelectUpdateProduct = (newItem: TFeed.UpdateShortProduct) => {

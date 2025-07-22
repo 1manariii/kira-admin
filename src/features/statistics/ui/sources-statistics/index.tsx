@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useRoleUser } from 'shared/hooks';
+import { useAlertMessage, useRoleUser } from 'shared/hooks';
 import { Button } from 'shared/ui/form/button';
 import { Input } from 'shared/ui/form/input';
 import { useForm } from 'react-hook-form';
@@ -23,6 +23,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Loader } from 'shared/ui/loader';
 import { queryClient } from 'shared/libs/react-query';
 import { TableSelfFilter } from './TableSelfFilter/TableSelfFilter';
+import { useFeedActions } from 'features/feed/api';
 
 const SourcesStatistics = () => {
 	const { isOwnerCompany } = useRoleUser();
@@ -31,19 +32,40 @@ const SourcesStatistics = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [currenciesData, setCurrenciesData] = useState<MyOptionType[]>([]);
 	const { control, watch } = useForm();
+	const { addAlertMessage } = useAlertMessage()
+	const { onCheckSupplier } = useFeedActions()
 	const search = watch('search');
 	const isMobile = window.innerWidth < 768;
-	const [sortType, setSortType] = useState<'default' | 'asc' | 'desc'>('default');
+	const [sortType, setSortType] = useState<'price' | '-price' | 'updated_at' | '-updated_at' | 'stock_available' | '-stock_available' | 'default'>('default');
+	const [isSearching, setIsSearching] = useState(false);
 
+	const onOpenAddPriceList = () => {
+		onCheckSupplier.mutate(undefined, {
+			onSuccess: () => {
+				// Пользователь — поставщик → открываем форму
+				setIsOpenPriceList(true);
+			},
+			onError: (error) => {
+				if (error.message === 'Forbidden') {
+					addAlertMessage('Вы не являетесь поставщиком', 'error');
+				} else {
+					addAlertMessage('Ошибка при проверке статуса поставщика', 'error');
+					console.error('Ошибка:', error);
+				}
+			}
+		});
+	};
 	// Загрузка товаров через useQuery
 	const {
 		data: selfProducts = { results: [], num_pages: 1 },
 		isLoading,
 		refetch
 	} = useQuery<TFeed.ResultResponseSelfProduct>({
-		queryKey: ['all self product list', currentPage, isMobile],
+		queryKey: ['all self product list', currentPage, isMobile, sortType],
 		queryFn: async () => {
-			const params = isMobile ? { page_size: 7, page: currentPage } : {};
+			const orderByMobile = sortType === 'default' ? { page_size: 7, page: currentPage } : { page_size: 7, page: currentPage, order_by: sortType };
+			const orderByDesktop = sortType === 'default' ? {} : { order_by: sortType };
+			const params = isMobile ? orderByMobile : orderByDesktop;
 			const res = await FeedService.getYourProducts(params);
 
 			// На мобильной версии: если page > 1, добавляем к уже загруженным
@@ -70,17 +92,22 @@ const SourcesStatistics = () => {
 	} = useQuery<TFeed.ResultResponseSelfProduct>({
 		queryKey: ['self product search', search],
 		queryFn: () => FeedService.getYourProducts({ search }),
-		enabled: false
+		enabled: !!search,
 	});
 
 	// Загрузка товаров
 	const onSearch = () => {
 		if (search) {
+			setIsSearching(true);
 			refetchSearch();
 		} else {
-			refetch();
+			setIsSearching(false); // Возвращаемся к основному списку
 		}
 	};
+
+	useEffect(() => {
+		setIsSearching(false);
+	}, [search])
 
 	const handleLoadMore = () => {
 		if (currentPage < selfProducts.num_pages) {
@@ -88,36 +115,10 @@ const SourcesStatistics = () => {
 		}
 	};
 
-	// Блокировка скролла
-	useEffect(() => {
-		const appElement = document.querySelector('html') as HTMLElement;
-		if (isOpenPriceList) {
-			appElement.style.overflowY = 'hidden';
-		} else {
-			appElement.style.overflowY = '';
-		}
-		return () => {
-			appElement.style.overflowY = '';
-		};
-	}, [isOpenPriceList]);
-
 	// Подготовка данных для ReactSelect
 	const { data: dataCurrencies } = useGetCurrencies();
 	const { data: dataCountries } = useGetCountries();
 
-	const filteredAndSortedProducts = useMemo(() => {
-		let result = [...selfProducts.results];
-
-		// Сортировка
-		if (sortType === 'asc') {
-			result.sort((a, b) => (+a.price || 0) - (+b.price || 0));
-		} else if (sortType === 'desc') {
-			result.sort((a, b) => (+b.price || 0) - (+a.price || 0));
-		}
-		// 'default' — без сортировки по цене
-
-		return result;
-	}, [selfProducts.results, sortType]);
 	useEffect(() => {
 		if (dataCurrencies && dataCountries) {
 			const currenciesResponseData = dataCurrencies.map(i => {
@@ -131,6 +132,19 @@ const SourcesStatistics = () => {
 			setCurrenciesData(currenciesResponseData);
 		}
 	}, [dataCurrencies, dataCountries]);
+	// Блокировка скролла
+
+	useEffect(() => {
+		const appElement = document.querySelector('html') as HTMLElement;
+		if (isOpenPriceList) {
+			appElement.style.overflowY = 'hidden';
+		} else {
+			appElement.style.overflowY = '';
+		}
+		return () => {
+			appElement.style.overflowY = '';
+		};
+	}, [isOpenPriceList]);
 
 	return (
 		<>
@@ -138,7 +152,7 @@ const SourcesStatistics = () => {
 
 			<div className="sources-statistics">
 				<div className="profile-container">
-					<SourcesStatisticsTitle onClick={() => setIsOpenPriceList(true)} />
+					<SourcesStatisticsTitle onClick={onOpenAddPriceList} />
 
 					<div className="sources-statistics-list-block">
 						<div className="sources-statistics-list-block-filter">
@@ -157,8 +171,8 @@ const SourcesStatistics = () => {
 								onClick={() => setIsFilterMenuOpen(!isFilterMenuOpen)}
 							>
 								<svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
-									<path d="M10.0625 11.875L10.0625 10.4167M10.0625 3.125L13.125 6.13281M10.0625 3.125L7 6.13281M10.0625 3.125L10.0625 8.22917" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
-									<path d="M3.9375 11.875L7 8.86719M3.9375 11.875L0.875 8.86719M3.9375 11.875L3.9375 6.77083M3.9375 3.125V4.58333" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+									<path d="M10.0625 11.875L10.0625 10.4167M10.0625 3.125L13.125 6.13281M10.0625 3.125L7 6.13281M10.0625 3.125L10.0625 8.22917" stroke="currentColor" strokeLinecap="round" stroke-linejoin="round"></path>
+									<path d="M3.9375 11.875L7 8.86719M3.9375 11.875L0.875 8.86719M3.9375 11.875L3.9375 6.77083M3.9375 3.125V4.58333" stroke="currentColor" strokeLinecap="round" stroke-linejoin="round"></path>
 								</svg>
 							</Button>
 						</div>
@@ -168,14 +182,14 @@ const SourcesStatistics = () => {
 							<>
 								{isMobile ? (
 									<TableModile
-										data={search ? searchResults.results : filteredAndSortedProducts}
+										data={isSearching ? searchResults.results : selfProducts.results}
 										onClick={handleLoadMore}
 										nextPage={currentPage < selfProducts.num_pages}
 										currenciesData={currenciesData}
 									/>
 								) : (
 									<Table
-										data={search ? searchResults.results : filteredAndSortedProducts}
+										data={isSearching ? searchResults.results : selfProducts.results}
 										currenciesData={currenciesData}
 									/>
 								)}

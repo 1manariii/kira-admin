@@ -38,7 +38,7 @@ interface IProps {
 }
 
 const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData }) => {
-    console.log(dataEditProduct.manufacturer)
+
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataEditProduct.name || '',
@@ -91,7 +91,6 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
         }
     }, [dataEditProduct, currenciesData]);
     useEffect(() => {
-        console.log("2", manufacturer)
         let valueStockAvailable = '';
         let valueStockQuantity = '';
         let valueTransitQuantity = '';

@@ -1,11 +1,16 @@
 import { axiosInstance } from "../api";
-import { getFeedUrl } from "../api/config";
+import { getFeedUrl, getSupplierUrl } from "../api/config";
 import { toFormData } from "../utils";
 import { TFeed } from "./types/feed.service";
 
 const FeedService = {
   async getPriceList() {
     const response = await axiosInstance.get<TFeed.PriceList>(getFeedUrl(``));
+    return response;
+  },
+
+  async getCheckIsSuppliers() {
+    const response = await axiosInstance.get<TFeed.PriceList>(getSupplierUrl(`/check`));
     return response;
   },
 

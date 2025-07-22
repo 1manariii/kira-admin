@@ -9,7 +9,7 @@ interface IProps {
   isOpen?: boolean;
   toggleSidebar: () => void;
   onSubmit: () => void;
-  setSortType: React.Dispatch<React.SetStateAction<"default" | "asc" | "desc">>
+  setSortType: React.Dispatch<React.SetStateAction<"price" | "-price" | "updated_at" | "-updated_at" | "stock_available" | "-stock_available" | "default">>;
 }
 export const TableSelfFilter: FC<IProps> = ({
   isOpen,
@@ -54,8 +54,12 @@ export const TableSelfFilter: FC<IProps> = ({
           </div>
           <div className='sidebar-filter-wrapper'>
             <Button onClick={() => setSortType('default')}>По умолчанию</Button>
-            <Button onClick={() => setSortType('desc')}>По убыванию</Button>
-            <Button onClick={() => setSortType('asc')}>По возрастанию</Button>
+            <Button onClick={() => setSortType('-price')}>По убыванию цены</Button>
+            <Button onClick={() => setSortType('price')}>По возрастанию цены</Button>
+            <Button onClick={() => setSortType('-stock_available')}>По убыванию кол-ва</Button>
+            <Button onClick={() => setSortType('stock_available')}>По возрастанию кол-ва</Button>
+            <Button onClick={() => setSortType('-updated_at')}>По дате обновления (вниз)</Button>
+            <Button onClick={() => setSortType('updated_at')}>По дате обновления (верх)</Button>
           </div>
 
           <div>

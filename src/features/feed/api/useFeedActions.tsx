@@ -14,6 +14,38 @@ export const useFeedActions = () => {
 		}
 	});
 
+
+	const onCheckSupplier = useMutation({
+		mutationFn: async () => {
+			const res = await FeedService.getCheckIsSuppliers();
+
+			// Если статус 403 — выбрасываем ошибку
+			if (res.status === 403) {
+				throw new Error('Forbidden');
+			}
+
+			// Если всё ок — возвращаем данные
+			if (res.status === 204) {
+				return true; 
+			}
+
+			// На всякий случай — другие ошибки
+			throw new Error(`Unexpected status: ${res.status}`);
+		},
+		mutationKey: ['addPriceList'],
+		retry: 0,
+		onSuccess: () => {
+			console.log('Пользователь — поставщик'); // можно использовать этот флаг дальше
+		},
+		onError: (error) => {
+			if (error.message === 'Forbidden') {
+				return false
+			} else {
+				console.error('Ошибка при проверке поставщика:', error);
+			}
+		}
+	});
+
 	const onGetPriceList = useMutation({
 		mutationFn: (params: TFeed.SelfParams) => FeedService.getYourProducts(params),
 		mutationKey: ['getSelfProductList'],
@@ -45,6 +77,7 @@ export const useFeedActions = () => {
 		onGetPriceList,
 		onUpdatePriceList,
 		onUpdatePriceListApi,
-		onAddSourcePriceList
+		onAddSourcePriceList,
+		onCheckSupplier
 	};
 };

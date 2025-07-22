@@ -59,6 +59,7 @@ export namespace TFeed {
     page?: number;
     page_size?: number;
     search?: string;
+    order_by?: 'price' | '-price' | 'updated_at' | '-updated_at' | 'stock_available' | '-stock_available';
   };
 
   export type DataFile = {

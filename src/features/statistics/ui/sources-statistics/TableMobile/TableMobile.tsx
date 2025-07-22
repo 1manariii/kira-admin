@@ -9,6 +9,8 @@ import SelectDeleteItemsModal from "../SelectDeleteItemsModal/SelectDeleteItemsM
 import SelectUpdateItemsModal from "../SelectUpdateItemsModal/SelectUpdateItemsModal";
 import { useForm } from "react-hook-form";
 import { Input } from "shared/ui/form/input";
+import { useFeedActions } from "features/feed/api";
+import { useAlertMessage } from "shared/hooks";
 
 interface IProps {
     data: TFeed.SelfProduct[];
@@ -28,7 +30,9 @@ const TableModile: FC<IProps> = ({ data, onClick, nextPage, currenciesData }) =>
     const [editItem, setEditItem] = useState<TFeed.SelfProduct>({} as TFeed.SelfProduct)
     const [selectDeleteProducts, setSelectDeleteProducts] = useState<number[]>([])
     const [selectUpdateProducts, setSelectUpdateProducts] = useState<TFeed.UpdateShortProduct[]>([])
-
+    const { onCheckSupplier } = useFeedActions()
+    const { addAlertMessage } = useAlertMessage()
+    
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             checkboxAll: false
@@ -36,10 +40,23 @@ const TableModile: FC<IProps> = ({ data, onClick, nextPage, currenciesData }) =>
     });
 
     const checkboxAll = watch('checkboxAll')
+
     const onEditItem = (item: TFeed.SelfProduct) => {
-        console.log(item)
-        setEditItem(item)
-        setIsShowModalEdit(true)
+        onCheckSupplier.mutate(undefined, {
+            onSuccess: () => {
+                // Пользователь — поставщик → открываем форму
+                setEditItem(item)
+                setIsShowModalEdit(true)
+            },
+            onError: (error) => {
+                if (error.message === 'Forbidden') {
+                    addAlertMessage('Вы не являетесь поставщиком', 'error');
+                } else {
+                    addAlertMessage('Ошибка при проверке статуса поставщика', 'error');
+                    console.error('Ошибка:', error);
+                }
+            }
+        });
     };
 
     const onSelectUpdateProduct = (newItem: TFeed.UpdateShortProduct) => {
