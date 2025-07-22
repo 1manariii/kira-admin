@@ -67,7 +67,6 @@ export const ReviewList: FC<IProps> = memo(({ data, setReview, userData }) => {
 	};
 
 	const userReview = reviewsList.data?.user_review;
-
 	const isShowMore =
 		(reviewsList.data?.count || 0) > (reviewsList.data?.results?.length || 0);
 
