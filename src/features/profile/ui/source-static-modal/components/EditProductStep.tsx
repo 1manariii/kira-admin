@@ -38,12 +38,12 @@ interface IProps {
 }
 
 const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData }) => {
+    console.log(dataEditProduct.manufacturer)
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataEditProduct.name || '',
             article: dataEditProduct.article || '',
-            // manufacturer: dataEditProduct.manufacturer || '',
-            manufacturer: '',
+            manufacturer: dataEditProduct.manufacturer || '',
             description: dataEditProduct.description || '',
             price: dataEditProduct.price?.toString() || '',
             currency: currenciesData.find(item => item.label === dataEditProduct.currency_id),
@@ -54,7 +54,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             height: dataEditProduct.height || 0,
             depth: dataEditProduct.depth || 0,
             weight: dataEditProduct.weight || 0,
-            image: ''
+            image: dataEditProduct.media_urls && dataEditProduct.media_urls[0] || ''
         },
     });
 
@@ -74,11 +74,9 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
     const image = watch('image');
     useEffect(() => {
         if (dataEditProduct) {
-            console.log('Update')
             setValue('name', dataEditProduct.name || '');
             setValue('article', dataEditProduct.article || '');
-            // setValue('manufacturer', dataEditProduct.manufacturer || '');
-            setValue('manufacturer', '');
+            setValue('manufacturer', dataEditProduct.manufacturer || '');
             setValue('description', dataEditProduct.description || '');
             setValue('price', dataEditProduct.price?.toString() || '');
             setValue('currency', currenciesData.find(item => item.label === dataEditProduct.currency_id) as MyOptionType);
@@ -89,10 +87,11 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             setValue('height', dataEditProduct.height || 0);
             setValue('depth', dataEditProduct.depth || 0);
             setValue('weight', dataEditProduct.weight || 0);
-            setValue('image', dataEditProduct.media_urls);
+            setValue('image', dataEditProduct.media_urls && dataEditProduct.media_urls[0] || '')
         }
     }, [dataEditProduct, currenciesData]);
     useEffect(() => {
+        console.log("2", manufacturer)
         let valueStockAvailable = '';
         let valueStockQuantity = '';
         let valueTransitQuantity = '';
@@ -125,7 +124,8 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             height: height,
             depth: depth,
             weight: weight,
-            media_urls: image
+            media_urls: [image],
+            manufacturer: manufacturer
         })
     }, [name, article, manufacturer,
         description, price, currency,
@@ -140,17 +140,17 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Основные данные</h3>
                     <div className="editproduct-form-one">
-                        <Input control={control} name="name" label="Название" required info="Test" />
-                        <Input control={control} name="article" label="Артикул товара" info="Test" />
-                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Test" />
-                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Test" textArea />
+                        <Input control={control} name="name" label="Название" required info="Укажите точное и полное название товара без сокращений" />
+                        <Input control={control} name="article" label="Артикул товара" info="Укажите артикул производителя" />
+                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Укажите название компании-производителя" />
+                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Напишите краткое описание товара" textArea />
                     </div>
                 </div>
 
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Цена, остатки, условия продажи</h3>
                     <div className="editproduct-form-two">
-                        <Input control={control} name="price" label="Цена" required info="Test" />
+                        <Input control={control} name="price" label="Цена" required info="Укажите цену товара" />
                         <ReactSelect
                             control={control}
                             name='currency'
@@ -194,17 +194,17 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Габариты и вес с упаковкой</h3>
                     <div className="editproduct-form-three">
-                        <Input control={control} name="width" label="Ширина, м" info="Test" />
-                        <Input control={control} name="height" label="Высота, м" info="Test" />
-                        <Input control={control} name="depth" label="Глубина, м" info="Test" />
-                        <Input control={control} name="weight" label="Вес, кг" info="Test" />
+                        <Input control={control} name="width" label="Ширина, м" info="Укажите ширину товара с упаковкой в метрах" />
+                        <Input control={control} name="height" label="Высота, м" info="Укажите высоту товара с упаковкой в метрах" />
+                        <Input control={control} name="depth" label="Глубина, м" info="Укажите глубину товара с упаковкой в метрах" />
+                        <Input control={control} name="weight" label="Вес, кг" info="Укажите вес товара с упаковкой в кг" />
                     </div>
                 </div>
 
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Изображение</h3>
                     <div className="editproduct-form-four">
-                        <Input control={control} name="image" label="Ссылка на изображение" info="Test" />
+                        <Input control={control} name="image" label="Ссылка на изображение" info="Введите url изображения" />
                         <Button><AddImageIcon /></Button>
                     </div>
                 </div>
@@ -224,7 +224,7 @@ interface IPropsFooter {
 export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProduct, onClose }) => {
     const { addAlertMessage } = useAlertMessage()
     const onUpdateOneProduct = async () => {
-        console.log(dataEditProduct.stock_available)
+        console.log('1', dataEditProduct.manufacturer)
         await FeedService.updateOneProduct({
             name: dataEditProduct.name,
             article: dataEditProduct.article,
@@ -238,8 +238,8 @@ export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProd
             height: dataEditProduct.height,
             depth: dataEditProduct.depth,
             weight: dataEditProduct.weight,
-            photo_url: dataEditProduct.media_urls,
-            manufacturer: ''
+            photo_url: dataEditProduct.media_urls[0],
+            manufacturer: dataEditProduct.manufacturer
         }, dataEditProduct.id).then(() => {
             addAlertMessage('Изменения успешно сохраненный', 'success');
             onClose();

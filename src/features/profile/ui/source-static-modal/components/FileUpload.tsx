@@ -62,7 +62,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesSelected, fileName, setF
       <label htmlFor="file-upload" className="file-label">
         <span className="file-text">
           {fileName ? `Выбран файл: ${fileName}` : <><span>Выберите файл</span> или перетащите сюда</>} <br />
-          <span className='file-text-sub'>Формат — XL. Размер не больше 10 МБ.</span>
+          <span className='file-text-sub'>Формат — Excel. Размер не больше 10 МБ.</span>
         </span>
       </label>
     </div>

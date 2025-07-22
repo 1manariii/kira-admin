@@ -69,6 +69,7 @@ export default function ApiStep() {
                 <a
                     href={`https://kira.pw/media/feed/examples/API%20manual.pdf `}
                     download={'Инструкция для API'}
+                    target="_blank"
                 >
                     Скачать
                 </a> инструкцию

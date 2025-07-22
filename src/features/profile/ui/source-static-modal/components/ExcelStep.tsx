@@ -40,10 +40,11 @@ export default function ExcelStep() {
             <div className='info__steplist-wrapper'>
                 <div className='info__steplist-block'>
                     <div className='info__step-block'>
-                        <p className='info__step-block-title'>1. Ознакомтесь с инструкцией</p>
+                        <p className='info__step-block-title'>1. Ознакомьтесь с инструкцией</p>
                         <a
                             href={`https://kira.pw/media/feed/examples/XLSX%20manual.pdf`}
                             download={'Инструкция для XLSX'}
+                            target="_blank"
                         >
                             <Button>Посмотреть инструкцию</Button></a>
                     </div>

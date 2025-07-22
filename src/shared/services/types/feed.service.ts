@@ -23,7 +23,7 @@ export namespace TFeed {
   export type SelfProduct = {
     id: number;
     name: string;
-    media_urls: string;
+    media_urls: string[];
     article: string;
     description: string;
     weight: number;
@@ -35,6 +35,7 @@ export namespace TFeed {
     transit_quantity: string;
     price: string;
     currency_id: string;
+    manufacturer: string;
   };
 
   export type SearchProduct = {

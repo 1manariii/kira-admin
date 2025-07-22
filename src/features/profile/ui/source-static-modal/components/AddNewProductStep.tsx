@@ -83,6 +83,7 @@ export default function AddNewProductStep({
 
     // Обновляем dataNewProduct при любом изменении
     useEffect(() => {
+        console.log(image)
         let valueStockAvailable = '';
         let valueStockQuantity = '';
         let valueTransitQuantity = '';
@@ -116,7 +117,7 @@ export default function AddNewProductStep({
             height: height ? height : 0,
             depth: depth ? depth : 0,
             weight: weight ? weight : 0,
-            image: image ? image : ''
+            photo_url: image ? image : ''
         }));
     }, [
         name,
@@ -142,17 +143,17 @@ export default function AddNewProductStep({
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Основные данные</h3>
                     <div className="addnewproduct-form-one">
-                        <Input control={control} name="name" label="Название" required info="Test" />
-                        <Input control={control} name="article" label="Артикул товара" info="Test" />
-                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Test" />
-                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Test" textArea />
+                        <Input control={control} name="name" label="Название" required info="Укажите точное и полное название товара без сокращений" />
+                        <Input control={control} name="article" label="Артикул товара" info="Укажите артикул производителя" />
+                        <Input control={control} name="manufacturer" label="Бренд или производитель" info="Укажите название компании-производителя" />
+                        <Input control={control} name="description" label="Описание товара, до 6 000 символов" info="Напишите краткое описание товара" textArea />
                     </div>
                 </div>
 
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Цена, остатки, условия продажи</h3>
                     <div className="addnewproduct-form-two">
-                        <Input control={control} name="price" label="Цена" required info="Test" />
+                        <Input control={control} name="price" label="Цена" required info="Укажите цену товара" />
                         <ReactSelect
                             control={control}
                             name='currency'
@@ -196,17 +197,17 @@ export default function AddNewProductStep({
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Габариты и вес с упаковкой</h3>
                     <div className="addnewproduct-form-three">
-                        <Input control={control} name="width" label="Ширина, м" info="Test" />
-                        <Input control={control} name="height" label="Высота, м" info="Test" />
-                        <Input control={control} name="depth" label="Глубина, м" info="Test" />
-                        <Input control={control} name="weight" label="Вес, кг" info="Test" />
+                        <Input control={control} name="width" label="Ширина, м" info="Укажите ширину товара с упаковкой в метрах" />
+                        <Input control={control} name="height" label="Высота, м" info="Укажите высоту товара с упаковкой в метрах" />
+                        <Input control={control} name="depth" label="Глубина, м" info="Укажите глубину товара с упаковкой в метрах" />
+                        <Input control={control} name="weight" label="Вес, кг" info="Укажите вес товара с упаковкой в кг" />
                     </div>
                 </div>
 
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Изображение</h3>
                     <div className="addnewproduct-form-four">
-                        <Input control={control} name="image" label="Ссылка на изображение" info="Test" />
+                        <Input control={control} name="image" label="Ссылка на изображение" info="Введите url изображения" />
                         <Button><AddImageIcon /></Button>
                     </div>
                 </div>
@@ -225,7 +226,25 @@ interface IProps {
 export const AddNewProductStepFooter: FC<IProps> = ({ prevStep, dataNewProduct, onClose }) => {
     const { addAlertMessage } = useAlertMessage()
     const onAddOneProduct = async () => {
-        await FeedService.addOneProduct(dataNewProduct).then(() => {
+        console.log('footerImg', dataNewProduct.photo_url)
+        await FeedService.addOneProduct(dataNewProduct
+            // {
+            //     name: dataNewProduct.name,
+            //     article: dataNewProduct.article,
+            //     description: dataNewProduct.description,
+            //     price: dataNewProduct.price,
+            //     currency: dataNewProduct.currency,
+            //     photo_url: dataNewProduct.photo_url,
+            //     stock_available: dataNewProduct.stock_available,
+            //     stock_quantity: dataNewProduct.stock_quantity,
+            //     transit_quantity: dataNewProduct.transit_quantity,
+            //     manufacturer: dataNewProduct.manufacturer,
+            //     weight: dataNewProduct.weight,
+            //     height: dataNewProduct.height,
+            //     width: dataNewProduct.width,
+            //     depth: dataNewProduct.depth
+            // }
+        ).then(() => {
             addAlertMessage('Товар успешно добавлен', 'success');
             onClose();
             location.reload();

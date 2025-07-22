@@ -23,6 +23,7 @@ export default function XMLStep({ setXML }: { setXML: React.Dispatch<React.SetSt
             <p><a
                 href={`https://kira.pw/media/feed/examples/XML%20manual.pdf`}
                 download={'Инструкция для XML'}
+                target="_blank"
             >Скачать</a> инструкцию</p>
         </div>
     );
