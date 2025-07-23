@@ -30,7 +30,7 @@ export const BaseSupplier = () => {
 									</div>
 								</div>
 							</div>
-							<div className={styles.item}>
+							{/* <div className={styles.item}>
 								<div className={styles.name}>
 									Агентская сеть в <b>120+</b> странах
 								</div>
@@ -40,7 +40,7 @@ export const BaseSupplier = () => {
 										<img src={countryList} />
 									</div>
 								</div>
-							</div>
+							</div> */}
 							<div className={styles.item}>
 								<div className={styles.name}>
 									Свыше

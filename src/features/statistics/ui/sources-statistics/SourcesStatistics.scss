@@ -461,6 +461,14 @@ text.recharts-text.recharts-cartesian-axis-tick-value {
             width: 24px !important;
             height: 24px !important;
           }
+
+          &:hover {
+            background-color: #5b4cca;
+          }
+
+          &:active {
+            background-color: #3f358d;
+          }
         }
       }
       button {

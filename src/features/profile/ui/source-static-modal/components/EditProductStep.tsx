@@ -47,7 +47,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             article: dataEditProduct.article || '',
             manufacturer: dataEditProduct.manufacturer || '',
             description: dataEditProduct.description || '',
-            price: dataEditProduct.price?.toString() || '',
+            price: dataEditProduct.price ? parseFloat(dataEditProduct.price.toString()).toFixed(1) : '0.0',
             currency: currenciesData.find(item => item.label === dataEditProduct.currency_id),
             stock_available: dataEditProduct.stock_available || '',
             stock_quantity: dataEditProduct.stock_quantity || '',
@@ -85,7 +85,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
             setValue('article', dataEditProduct.article || '');
             setValue('manufacturer', dataEditProduct.manufacturer || '');
             setValue('description', dataEditProduct.description || '');
-            setValue('price', dataEditProduct.price?.toString() || '');
+            setValue('price', dataEditProduct.price ? parseFloat(dataEditProduct.price.toString()).toFixed(1) : '0.0');
             setValue('currency', currenciesData.find(item => item.label === dataEditProduct.currency_id) as MyOptionType);
             setValue('stock_available', dataEditProduct.stock_available || 'уточняйте.');
             setValue('stock_quantity', dataEditProduct.stock_quantity || 'уточняйте.');

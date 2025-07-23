@@ -38,7 +38,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     const methods = useForm<FormData>({
         defaultValues: {
             checkbox: selectDeleteProducts.includes(item.id),
-            price: item.price?.toString() || '0',
+            price: item.price ? parseFloat(item.price.toString()).toFixed(1) : '0.0',
             currency: currenciesData.find(i => i.label === item.currency_id) || null,
             stock_available: item.stock_available ? item.stock_available : "уточняйте.",
         },

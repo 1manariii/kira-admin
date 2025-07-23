@@ -47,27 +47,38 @@ export const TariffItem: FC<IProps> = ({
 				{!!sale && <div className={'tariff-sale'}>Скидка {sale} %</div>}
 
 				<div className='tariff__name'>{data.name}</div>
-				<div className='tariff__price'>
-					<span className='price'>
-						{!!sale && <div className='prev_price'>{salePrice}</div>}
-						<span>
-							<strong>{price}</strong> <>{currency}</>
+				{price === "0" ? (
+					<div className='tariff__price'>
+							<span className='price'>
+						<strong>Бесплатно</strong>
 						</span>
-					</span>
-					<span className='period'> / мес</span>
-				</div>
-				{activeTab !== 1 && (
-					<div className='full-price'>
-						<span className='price'>
-							<div className='prev_price'>
-								({priceFull}
-								<> {currency}</>
-							</div>
-						</span>
-						<span className='period'>/ {selectedTariffTag})</span>
 					</div>
+				) : (
+					<>
+						<div className='tariff__price'>
+							<span className='price'>
+								{!!sale && <div className='prev_price'>{salePrice}</div>}
+								<span>
+									<strong>{price}</strong> <>{currency}</>
+								</span>
+							</span>
+							<span className='period'> / мес</span>
+						</div>
+						{activeTab !== 1 && (
+							<div className='full-price'>
+								<span className='price'>
+									<div className='prev_price'>
+										({priceFull}
+										<> {currency}</>
+									</div>
+								</span>
+								<span className='period'>/ {selectedTariffTag})</span>
+							</div>
+						)}
+					</>
 				)}
-			</div>
+
+			</div >
 			<div className='tariff__options'>
 				<ul>
 					{data?.features?.map((value: TSubscription.FeatureData) => {
@@ -177,6 +188,6 @@ export const TariffItem: FC<IProps> = ({
 					</Link>
 				</div>
 			</div>
-		</div>
+		</div >
 	);
 };

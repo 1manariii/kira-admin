@@ -75,7 +75,7 @@ export const ProductPartnerModal: FC<IProps> = ({
 											<TextToggle text={i.name || ''} />
 										</td>
 										<td className='currency-col' aria-label='Цена'>
-											<p> {getCurrencyCounty(i.price)}</p>
+											<p> {getCurrencyCounty(Number(i.price).toFixed(1))}</p>
 										</td>
 									</tr>
 								);

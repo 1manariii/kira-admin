@@ -230,11 +230,10 @@ export const TableProducts: FC<IProps> = ({
 												productsList[0].prices?.[0].currency_id
 											}
 										>
-
 											<BitDot
 												text={
 													getCurrencyCounty(
-														Number(i.prices?.[0]?.price).toFixed(2),
+														Number(i.prices?.[0]?.price).toFixed(1),
 														true,
 														true
 													) || 'Уточняйте'
@@ -249,7 +248,7 @@ export const TableProducts: FC<IProps> = ({
 												<BitDot
 													text={
 														getCurrencyCounty(
-															Number(i.prices?.[2]?.price).toFixed(2),
+															Number(i.prices?.[2]?.price).toFixed(1),
 															true,
 															true
 														) || 'Уточняйте'

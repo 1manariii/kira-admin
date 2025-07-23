@@ -1,1241 +1,1283 @@
-@use '@app/styles/mixins' as mixins;
+@use "@app/styles/mixins" as mixins;
 
 .firstWrapper {
-	border: 1px solid #f6f6f6;
-	box-shadow: 0px 2px 14px 0px #0c0b0b0d;
-	border-bottom-right-radius: 100px;
-	border-bottom-left-radius: 100px;
-	height: 665px;
-	position: relative;
-	overflow: hidden;
+  border: 1px solid #f6f6f6;
+  box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+  border-bottom-right-radius: 100px;
+  border-bottom-left-radius: 100px;
+  height: 665px;
+  position: relative;
+  overflow: hidden;
 
-	@include mixins.lg-block {
-		height: 587px;
-	}
+  @include mixins.lg-block {
+    height: 587px;
+  }
 
-	@include mixins.md-block {
-		height: 600px;
-		border-radius: 50px;
-	}
+  @include mixins.md-block {
+    height: 700px;
+    border-radius: 50px;
+  }
 
-	@include mixins.xs-block {
-		height: 430px;
-		border-radius: 30px;
-	}
+  @include mixins.sm-block {
+    height: 870px;
+    border-radius: 40px;
+  }
+
+  @include mixins.xs-block {
+    height: 430px;
+    border-radius: 30px;
+  }
 }
 
 .first {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
 
-	@include mixins.sm-block {
-		margin-top: 20px;
-		align-items: flex-start;
-		gap: 0;
-	}
+  @include mixins.sm-block {
+    margin-top: 20px;
+    align-items: flex-start;
+    gap: 0;
+	padding: 0;
+  }
 
-	.left {
-		flex: 0 0 66%;
-		position: relative;
-		z-index: 1;
-		@include mixins.sm-block {
-			flex: 100%;
-			background: #f9f9fb;
-			padding-bottom: 10px;
-			border-radius: 10px;
-		}
+  .left {
+    flex: 0 0 66%;
+    position: relative;
+    z-index: 1;
+    @include mixins.sm-block {
+      flex: 100%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        #ffffff 100%
+      );
+	  padding: 0 10px;
+      height: 100%;
+      padding-bottom: 10px;
+      border-radius: 10px;
+    }
 
-		.title {
-			font-size: 48px;
-			font-weight: 700;
-			text-transform: uppercase;
-			line-height: 56px;
+    .title {
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 56px;
 
-			@include mixins.lg-block {
-				font-size: 42px;
-				line-height: 50px;
-			}
+      @include mixins.lg-block {
+        font-size: 42px;
+        line-height: 50px;
+      }
 
-			@include mixins.md-block {
-				font-size: 30px;
-				line-height: 38px;
-			}
+      @include mixins.md-block {
+        font-size: 30px;
+        line-height: 38px;
+      }
 
-			@include mixins.xs-block {
-				font-size: 18px;
-				line-height: 24px;
-			}
+      @include mixins.xs-block {
+        font-size: 18px;
+        line-height: 24px;
+      }
 
-			span {
-				color: var(--main-color);
-			}
-		}
+      span {
+        color: var(--main-color);
+      }
+    }
+    .description {
+      font-size: 16px;
+      line-height: 1.5;
 
-		p {
-			margin-top: 20px;
-			@include mixins.md-block {
-				margin-top: 15px;
-				font-size: 14px;
-			}
-			@include mixins.xs-block {
-				font-size: 10px;
-				margin-top: 10px;
-			}
-		}
+      .mainText {
+        font-size: 16px;
+        @include mixins.md-block {
+          font-size: 14px;
+        }
+        @include mixins.xs-block {
+          font-size: 10px;
+        }
+      }
 
-		.button {
-			margin-top: 90px;
-			display: flex;
-			align-items: center;
-			gap: 20px;
+      .subText {
+        font-size: 13px;
+        @include mixins.md-block {
+          font-size: 11px;
+        }
+        @include mixins.xs-block {
+          font-size: 7px;
+        }
+      }
+    }
+    p {
+      margin-top: 20px;
+      @include mixins.md-block {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+      @include mixins.xs-block {
+        font-size: 10px;
+        margin-top: 10px;
+      }
+    }
 
-			@include mixins.lg-block {
-				margin-top: 70px;
-			}
+    .button {
+      margin-top: 90px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
 
-			@include mixins.md-block {
-				margin-top: 50px;
-			}
-			@include mixins.xs-block {
-				margin-top: 20px;
-				gap: 10px;
-			}
+      @include mixins.lg-block {
+        margin-top: 70px;
+      }
 
-			button {
-				max-width: 347px;
+      @include mixins.md-block {
+        margin-top: 50px;
+      }
+      @include mixins.xs-block {
+        margin-top: 20px;
+        gap: 10px;
+      }
 
-				@include mixins.md-block {
-					// font-size: 14px;
-				}
-				@include mixins.xs-block {
-					max-width: 140px;
-					padding: 0 5px;
-				}
-			}
-			.info {
-				color: var(--secondary-text);
-				font-size: 16px;
-				span {
-					color: var(--green);
-				}
+      button {
+        max-width: 347px;
 
-				@include mixins.md-block {
-					font-size: 14px;
-				}
-				@include mixins.xs-block {
-					font-size: 10px;
-				}
-			}
-		}
-	}
-	.right {
-		img {
-			position: absolute;
-			right: -10%;
-			top: 0;
-			bottom: 0;
+        @include mixins.md-block {
+          // font-size: 14px;
+        }
+        @include mixins.xs-block {
+          max-width: 140px;
+          padding: 0 5px;
+        }
+      }
+      .info {
+        color: var(--secondary-text);
+        font-size: 16px;
+        span {
+          color: var(--green);
+        }
 
-			@include mixins.lg-block {
-				right: -25%;
-			}
+        @include mixins.md-block {
+          font-size: 14px;
+        }
+        @include mixins.xs-block {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+  .right {
+    img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
 
-			@include mixins.sm-block {
-				// right: -65%;
-				transform: rotate(20deg);
-				top: 58%;
-				right: -2%;
-				bottom: auto;
-				max-width: 366px;
-			}
-		}
-	}
+      @include mixins.lg-block {
+        right: 0;
+        width: 50%;
+        height: 100%;
+      }
+
+      @include mixins.md-block {
+        right: -20%;
+        width: 70%;
+        height: 100%;
+      }
+
+      @include mixins.sm-block {
+        transform: rotate(7deg);
+        top: 56%;
+        right: -10%;
+        bottom: auto;
+        width: 366px;
+        height: 424px;
+      }
+    }
+  }
 }
 
 .section {
-	margin-top: 100px;
+  margin-top: 100px;
 
-	@include mixins.md-block {
-		margin-top: 80px;
-	}
-	@include mixins.xs-block {
-		margin-top: 50px;
-	}
+  @include mixins.md-block {
+    margin-top: 80px;
+  }
+  @include mixins.xs-block {
+    margin-top: 50px;
+  }
 
-	.rowTitle {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 50px;
+  .rowTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
 
-		@include mixins.md-block {
-			margin-bottom: 43px;
-		}
-		@include mixins.sm-block {
-			flex-direction: column;
-			gap: 17px;
-			align-items: flex-start;
-		}
-		@include mixins.xs-block {
-			gap: 10px;
-			margin-bottom: 35px;
-		}
+    @include mixins.md-block {
+      margin-bottom: 43px;
+    }
+    @include mixins.sm-block {
+      flex-direction: column;
+      gap: 17px;
+      align-items: flex-start;
+    }
+    @include mixins.xs-block {
+      gap: 10px;
+      margin-bottom: 35px;
+    }
 
-		.description {
-			color: var(--secondary-text);
-			font-weight: 400;
-			max-width: 516px;
+    .description {
+      color: var(--secondary-text);
+      font-weight: 400;
+      max-width: 516px;
 
-			text-align: right;
-			@include mixins.md-block {
-				font-size: 14px;
-			}
-			@include mixins.sm-block {
-				text-align: left;
-			}
+      text-align: right;
+      @include mixins.md-block {
+        font-size: 14px;
+      }
+      @include mixins.sm-block {
+        text-align: left;
+      }
 
-			@include mixins.xs-block {
-				font-size: 10px;
-				text-align: left;
-			}
-		}
-	}
-	
-	.rowTitleLeft {
-		display: flex;
-		align-items: center;
-		margin-bottom: 50px;
+      @include mixins.xs-block {
+        font-size: 10px;
+        text-align: left;
+      }
+    }
+  }
 
-		@include mixins.md-block {
-			margin-bottom: 43px;
-		}
-		@include mixins.sm-block {
-			flex-direction: column;
-			gap: 17px;
-			align-items: flex-start;
-		}
-		@include mixins.xs-block {
-			gap: 10px;
-			margin-bottom: 35px;
-		}
+  .rowTitleLeft {
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
 
-		.description {
-			color: var(--secondary-text);
-			font-weight: 400;
-			max-width: 516px;
+    @include mixins.md-block {
+      margin-bottom: 43px;
+    }
+    @include mixins.sm-block {
+      flex-direction: column;
+      gap: 17px;
+      align-items: flex-start;
+    }
+    @include mixins.xs-block {
+      gap: 10px;
+      margin-bottom: 35px;
+    }
 
-			text-align: right;
-			@include mixins.md-block {
-				font-size: 14px;
-			}
-			@include mixins.sm-block {
-				text-align: left;
-			}
+    .description {
+      color: var(--secondary-text);
+      font-weight: 400;
+      max-width: 516px;
 
-			@include mixins.xs-block {
-				font-size: 10px;
-				text-align: left;
-			}
-		}
-	}
-	
-	.title {
-		font-size: 32px;
-		font-weight: 700;
-		color: #222222;
-		text-transform: uppercase;
-		line-height: 46px;
+      text-align: right;
+      @include mixins.md-block {
+        font-size: 14px;
+      }
+      @include mixins.sm-block {
+        text-align: left;
+      }
 
-		@include mixins.md-block {
-			font-size: 24px;
-			line-height: 28px;
-		}
-		@include mixins.xs-block {
-			font-size: 14px;
-			line-height: 20px;
-		}
-		span {
-			color: var(--main-color);
-		}
-	}
-	
-	.titleLeft {
-		font-size: 32px;
-		font-weight: 700;
-		color: #222222;
-		text-transform: uppercase;
-		line-height: 46px;
+      @include mixins.xs-block {
+        font-size: 10px;
+        text-align: left;
+      }
+    }
+  }
 
-		@include mixins.md-block {
-			font-size: 24px;
-			line-height: 28px;
-		}
-		@include mixins.xs-block {
-			font-size: 14px;
-			line-height: 20px;
-		}
-		span {
-			color: var(--main-color);
-		}
-	}
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222222;
+    text-transform: uppercase;
+    line-height: 46px;
+
+    @include mixins.md-block {
+      font-size: 24px;
+      line-height: 28px;
+    }
+    @include mixins.xs-block {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    span {
+      color: var(--main-color);
+    }
+  }
+
+  .titleLeft {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222222;
+    text-transform: uppercase;
+    line-height: 46px;
+
+    @include mixins.md-block {
+      font-size: 24px;
+      line-height: 28px;
+    }
+    @include mixins.xs-block {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    span {
+      color: var(--main-color);
+    }
+  }
 }
 
 .two {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
 
-	@include mixins.lg-block {
-		gap: 23px;
-	}
+  @include mixins.lg-block {
+    gap: 23px;
+  }
 
-	@include mixins.md-block {
-		gap: 15px;
-		grid-template-columns: 1fr;
-	}
+  @include mixins.md-block {
+    gap: 15px;
+    grid-template-columns: 1fr;
+  }
 
-	.card {
-		box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+  .card {
+    box-shadow: 0px 2px 14px 0px #0c0b0b0d;
 
-		border: 1px solid #f6f6f6;
-		border-radius: 20px;
-		padding: 50px;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		position: relative;
+    border: 1px solid #f6f6f6;
+    border-radius: 20px;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
 
-		@include mixins.lg-block {
-			padding: 35px;
-		}
+    @include mixins.lg-block {
+      padding: 35px;
+    }
 
-		@include mixins.md-block {
-			padding: 25px;
-		}
-		@include mixins.sm-block {
-			padding: 17px;
-			flex-direction: column;
-			align-items: flex-start;
-		}
+    @include mixins.md-block {
+      padding: 25px;
+    }
+    @include mixins.sm-block {
+      padding: 17px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
-		.info {
-			position: relative;
-			z-index: 2;
-		}
+    .info {
+      position: relative;
+      z-index: 2;
+    }
 
-		.name {
-			color: #222222;
-			font-size: 22px;
-			font-weight: 600;
+    .name {
+      color: #222222;
+      font-size: 22px;
+      font-weight: 600;
 
-			@include mixins.lg-block {
-				font-size: 20px;
-			}
+      @include mixins.lg-block {
+        font-size: 20px;
+      }
 
-			@include mixins.md-block {
-				font-size: 16px;
-			}
-			@include mixins.xs-block {
-				font-size: 12px;
-			}
-		}
+      @include mixins.md-block {
+        font-size: 16px;
+      }
+      @include mixins.xs-block {
+        font-size: 12px;
+      }
+    }
 
-		.list {
-			margin-top: 20px;
-			display: flex;
-			flex-direction: column;
-			gap: 7px;
+    .list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
 
-			@include mixins.lg-block {
-				font-size: 20px;
-			}
+      @include mixins.lg-block {
+        font-size: 20px;
+      }
 
-			@include mixins.md-block {
-				padding: 6px 13px;
-			}
-			@include mixins.sm-block {
-				font-size: 12px;
-				flex-wrap: wrap;
-				flex-direction: row;
-			}
+      @include mixins.md-block {
+        padding: 6px 13px;
+      }
+      @include mixins.sm-block {
+        font-size: 12px;
+        flex-wrap: wrap;
+        flex-direction: row;
+      }
 
-			.item {
-				border-radius: 5px;
-				background: #f0f2fb;
-				color: #333333;
-				padding: 6px 15px;
+      .item {
+        border-radius: 5px;
+        background: #f0f2fb;
+        color: #333333;
+        padding: 6px 15px;
 
-				@include mixins.lg-block {
-					padding: 6px 13px;
-				}
-				@include mixins.md-block {
-					padding: 5px 11px;
-					font-size: 14px;
-				}
-				@include mixins.xs-block {
-					font-size: 9px;
-					padding: 3px 7px;
-				}
-			}
-		}
+        @include mixins.lg-block {
+          padding: 6px 13px;
+        }
+        @include mixins.md-block {
+          padding: 5px 11px;
+          font-size: 14px;
+        }
+        @include mixins.xs-block {
+          font-size: 9px;
+          padding: 3px 7px;
+        }
+      }
+    }
 
-		.image {
-			position: absolute;
-			right: 0;
-			bottom: 0;
-			height: calc(100% + 10px);
-			img {
-				height: 100%;
-			}
+    .image {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: calc(100% + 10px);
+      img {
+        height: 100%;
+      }
 
-			@include mixins.sm-block {
-				height: 100%;
-				width: 100%;
-				max-width: 200px;
-				position: relative;
-				max-height: 120px;
-				align-self: flex-end;
-				img {
-					margin-left: auto;
-					text-align: right;
-					display: block;
-				}
-			}
-		}
-	}
+      @include mixins.sm-block {
+        height: 100%;
+        width: 100%;
+        max-width: 200px;
+        position: relative;
+        max-height: 120px;
+        align-self: flex-end;
+        img {
+          margin-left: auto;
+          text-align: right;
+          display: block;
+        }
+      }
+    }
+  }
 
-	> div {
-		&:last-child {
-			grid-column: span 2;
-			overflow: hidden;
-			@include mixins.md-block {
-				grid-column: 1;
-			}
+  > div {
+    &:last-child {
+      grid-column: span 2;
+      overflow: hidden;
+      @include mixins.md-block {
+        grid-column: 1;
+      }
 
-			img {
-				@include mixins.md-block {
-					grid-column: 1;
-					position: relative;
-					right: -50%;
-				}
-			}
-		}
-	}
+      img {
+        @include mixins.md-block {
+          grid-column: 1;
+          position: relative;
+          right: -50%;
+        }
+      }
+    }
+  }
 }
 
 .three {
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
 
-	@include mixins.lg-block {
-		grid-template-columns: 1fr 1fr;
-	}
+  @include mixins.lg-block {
+    grid-template-columns: 1fr 1fr;
+  }
 
-	@include mixins.sm-block {
-		grid-template-columns: 1fr;
-	}
+  @include mixins.sm-block {
+    grid-template-columns: 1fr;
+  }
 
-	.card {
-		box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+  .card {
+    box-shadow: 0px 2px 14px 0px #0c0b0b0d;
 
-		border: 1px solid #f6f6f6;
-		border-radius: 20px;
-		padding: 35px;
-		display: flex;
-		// align-items: center;
-		justify-content: space-between;
-		position: relative;
-		min-height: 350px;
-		transition: all 0.3s ease 0s;
-		
-		@include mixins.lg-block {
-			min-height: 195px;
-		}
+    border: 1px solid #f6f6f6;
+    border-radius: 20px;
+    padding: 35px;
+    display: flex;
+    // align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 350px;
+    transition: all 0.3s ease 0s;
 
-		// @include mixins.sm-block {
-		// 	grid-template-columns: 1fr;
-		// }
+    @include mixins.lg-block {
+      min-height: 195px;
+    }
 
-		@media (any-hover: hover) {
-			&:hover {
-				transform: translateY(-20px);
-				background: linear-gradient(132.05deg, #8a7de7 0%, #2b2173 105.42%);
-				color: #fff;
+    // @include mixins.sm-block {
+    // 	grid-template-columns: 1fr;
+    // }
 
-				.name {
-					color: #fff;
-				}
+    @media (any-hover: hover) {
+      &:hover {
+        transform: translateY(-20px);
+        background: linear-gradient(132.05deg, #8a7de7 0%, #2b2173 105.42%);
+        color: #fff;
 
-				.list {
-					.item {
-						&::after {
-							background: #fff;
-						}
-					}
-				}
+        .name {
+          color: #fff;
+        }
 
-				.image {
-					opacity: 0.3;
-					path {
-						fill: #8a7de74d;
-					}
-				}
-			}
-		}
+        .list {
+          .item {
+            &::after {
+              background: #fff;
+            }
+          }
+        }
 
-		.info {
-			position: relative;
-			z-index: 2;
-			width: 100%;
-		}
-		.name {
-			color: #222222;
-			font-size: 22px;
-			font-weight: 600;
-			@include mixins.lg-block {
-				font-size: 20px;
-			}
+        .image {
+          opacity: 0.3;
+          path {
+            fill: #8a7de74d;
+          }
+        }
+      }
+    }
 
-			@include mixins.md-block {
-				font-size: 16px;
-			}
-			@include mixins.xs-block {
-				font-size: 12px;
-			}
-		}
+    .info {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .name {
+      color: #222222;
+      font-size: 22px;
+      font-weight: 600;
+      @include mixins.lg-block {
+        font-size: 20px;
+      }
 
-		.list {
-			margin-top: 20px;
-			display: flex;
-			flex-direction: column;
-			gap: 5px;
+      @include mixins.md-block {
+        font-size: 16px;
+      }
+      @include mixins.xs-block {
+        font-size: 12px;
+      }
+    }
 
-			.item {
-				position: relative;
-				padding-left: 17px;
+    .list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
 
-				@include mixins.md-block {
-					font-size: 14px;
-				}
-				@include mixins.xs-block {
-					font-size: 10px;
-				}
+      .item {
+        position: relative;
+        padding-left: 17px;
 
-				&::after {
-					content: '';
-					position: absolute;
-					width: 8px;
-					height: 8px;
-					border-radius: 100%;
-					background: var(--main-color);
-					left: 0;
-					top: 6px;
-				}
-			}
-		}
+        @include mixins.md-block {
+          font-size: 14px;
+        }
+        @include mixins.xs-block {
+          font-size: 10px;
+        }
 
-		.image {
-			height: 150px;
-			position: absolute;
-			right: 40px;
-			bottom: -5px;
-			display: flex;
-			justify-content: flex-end;
-			height: 130px;
+        &::after {
+          content: "";
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          border-radius: 100%;
+          background: var(--main-color);
+          left: 0;
+          top: 6px;
+        }
+      }
+    }
 
-			svg {
-				height: 100%;
-			}
-			@include mixins.md-block {
-				height: 100px;
-				width: 100px;
-				right: 0;
-			}
-			@include mixins.sm-block {
-				height: 60px;
-				width: 90px;
-				right: 0;
-			}
-		}
-	}
+    .image {
+      height: 150px;
+      position: absolute;
+      right: 40px;
+      bottom: -5px;
+      display: flex;
+      justify-content: flex-end;
+      height: 130px;
+
+      svg {
+        height: 100%;
+      }
+      @include mixins.md-block {
+        height: 100px;
+        width: 100px;
+        right: 0;
+      }
+      @include mixins.sm-block {
+        height: 60px;
+        width: 90px;
+        right: 0;
+      }
+    }
+  }
 }
 
 .wrapperFull {
-	padding: 100px 50px;
-	border-radius: 50px;
-	background: linear-gradient(132.05deg, #8a7de7 0%, #2b2173 105.42%);
-	color: #fff;
+  padding: 100px 50px;
+  border-radius: 50px;
+  background: linear-gradient(132.05deg, #8a7de7 0%, #2b2173 105.42%);
+  color: #fff;
 
-	@include mixins.md-block {
-		padding: 80px 30px;
-	}
-	@include mixins.sm-block {
-		padding: 50px 20px;
-		border-radius: 25px;
-	}
+  @include mixins.md-block {
+    padding: 80px 30px;
+  }
+  @include mixins.sm-block {
+    padding: 50px 20px;
+    border-radius: 25px;
+  }
 
-	&.contactWrapper {
-		border-bottom-right-radius: 0;
-		border-bottom-left-radius: 0;
-		overflow: hidden;
+  &.contactWrapper {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    overflow: hidden;
 
-		.wrapperInfo {
-			align-items: center;
-			@include mixins.md-block {
-				grid-template-columns: 1fr;
-			}
-		}
-	}
+    .wrapperInfo {
+      align-items: center;
+      @include mixins.md-block {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
 
-	.wrapperInfo {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 114px;
+  .wrapperInfo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 114px;
 
-		@include mixins.lg-block {
-			gap: 92px;
-		}
-		@include mixins.md-block {
-			gap: 62px;
-		}
-		@include mixins.sm-block {
-			gap: 25px;
-			grid-template-columns: 1fr;
-		}
+    @include mixins.lg-block {
+      gap: 92px;
+    }
+    @include mixins.md-block {
+      gap: 62px;
+    }
+    @include mixins.sm-block {
+      gap: 25px;
+      grid-template-columns: 1fr;
+    }
 
-		.mainInfo {
-			display: flex;
-			flex-direction: column;
-			font-weight: 400;
-			.name {
-				font-size: 32px;
-				font-weight: 700;
-				margin-bottom: 20px;
-				text-transform: uppercase;
+    .mainInfo {
+      display: flex;
+      flex-direction: column;
+      font-weight: 400;
+      .name {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-transform: uppercase;
 
-				@include mixins.md-block {
-					font-size: 24px;
-				}
-				@include mixins.xs-block {
-					font-size: 14px;
-				}
-			}
+        @include mixins.md-block {
+          font-size: 24px;
+        }
+        @include mixins.xs-block {
+          font-size: 14px;
+        }
+      }
 
-			p {
-				font-weight: 400;
-				@include mixins.md-block {
-					font-size: 14px;
-				}
-				@include mixins.xs-block {
-					font-size: 10px;
-				}
-				span {
-					font-weight: 500;
-				}
-			}
+      p {
+        font-weight: 400;
+        @include mixins.md-block {
+          font-size: 14px;
+        }
+        @include mixins.xs-block {
+          font-size: 10px;
+        }
+        span {
+          font-weight: 500;
+        }
+      }
 
-			.actions {
-				font-weight: 400;
-				margin-top: auto;
-				display: flex;
-				align-items: center;
-				gap: 17px;
+      .actions {
+        font-weight: 400;
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 17px;
 
-				@include mixins.md-block {
-					margin-top: 10px;
-				}
-				@include mixins.sm-block {
-					// font-size: 10px;
-				}
+        @include mixins.md-block {
+          margin-top: 10px;
+        }
+        @include mixins.sm-block {
+          // font-size: 10px;
+        }
 
-				button {
-					color: var(--main-color);
-					font-weight: 400;
-					max-width: 299px;
-				}
-			}
-		}
+        button {
+          color: var(--main-color);
+          font-weight: 400;
+          max-width: 299px;
+        }
+      }
+    }
 
-		.secondInfo {
-			.secondList {
-				display: flex;
-				flex-direction: column;
-				gap: 50px;
+    .secondInfo {
+      .secondList {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
 
-				@include mixins.md-block {
-					gap: 32px;
-				}
-				@include mixins.sm-block {
-					gap: 20px;
-				}
+        @include mixins.md-block {
+          gap: 32px;
+        }
+        @include mixins.sm-block {
+          gap: 20px;
+        }
 
-				.list {
-					img {
-						width: 100%;
-					}
-				}
-				.item {
-					.name {
-						font-size: 22px;
-						b {
-							font-size: 38px;
-							font-weight: 600;
+        .list {
+          img {
+            width: 100%;
+          }
+        }
+        .item {
+          .name {
+            font-size: 22px;
+            b {
+              font-size: 38px;
+              font-weight: 600;
 
-							@include mixins.md-block {
-								font-size: 32px px;
-							}
-							@include mixins.sm-block {
-								font-size: 20px;
-							}
-						}
+              @include mixins.md-block {
+                font-size: 32px px;
+              }
+              @include mixins.sm-block {
+                font-size: 20px;
+              }
+            }
 
+            @include mixins.lg-block {
+              font-size: 20px;
+            }
 
-						@include mixins.lg-block {
-							font-size: 20px;
-						}
+            @include mixins.md-block {
+              font-size: 16px;
+            }
+            @include mixins.sm-block {
+              font-size: 12px;
+            }
+          }
+          .list {
+            margin-top: 15px;
+            border-radius: 20px;
+            border: 1px solid #dae0fc;
+            box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+            padding: 30px 0;
 
-						@include mixins.md-block {
-							font-size: 16px;
-						}
-						@include mixins.sm-block {
-							font-size: 12px;
-						}
-					}
-					.list {
-						margin-top: 15px;
-						border-radius: 20px;
-						border: 1px solid #dae0fc;
-						box-shadow: 0px 2px 14px 0px #0c0b0b0d;
-						padding: 30px 0;
+            @include mixins.md-block {
+              padding: 25px 0;
+            }
+            @include mixins.sm-block {
+              padding: 17px 0;
+              border-radius: 13px;
+            }
+          }
+        }
+      }
+    }
 
-						@include mixins.md-block {
-							padding: 25px 0;
-						}
-						@include mixins.sm-block {
-							padding: 17px 0;
-							border-radius: 13px;
-						}
-					}
-				}
-			}
-		}
+    .secondBenefits {
+      .secondList {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .item {
+          padding: 10px;
+          border-radius: 20px;
+          border: 1px solid #f6f6f6;
+          box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+          background: #ffffff1a;
+          display: flex;
+          align-items: center;
+          gap: 17px;
+          transition: all 0.3s ease 0s;
 
-		.secondBenefits {
-			.secondList {
-				display: flex;
-				flex-direction: column;
-				gap: 20px;
-				.item {
-					padding: 10px;
-					border-radius: 20px;
-					border: 1px solid #f6f6f6;
-					box-shadow: 0px 2px 14px 0px #0c0b0b0d;
-					background: #ffffff1a;
-					display: flex;
-					align-items: center;
-					gap: 17px;
-					transition: all 0.3s ease 0s;
+          @include mixins.md-block {
+            border-radius: 15px;
+          }
+          @include mixins.sm-block {
+            border-radius: 13px;
+          }
+          @media (any-hover: hover) {
+            &:hover {
+              background: #fff;
+              transform: translateX(-20px);
 
-					@include mixins.md-block {
-						border-radius: 15px;
-					}
-					@include mixins.sm-block {
-						border-radius: 13px;
-					}
-					@media (any-hover: hover) {
-						&:hover {
-							background: #fff;
-							transform: translateX(-20px);
+              .icon {
+                background: var(--main-color);
 
-							.icon {
-								background: var(--main-color);
+                svg {
+                  width: 100%;
+                  height: 100%;
 
-								svg {
-									width: 100%;
-									height: 100%;
+                  path,
+                  circle {
+                    stroke: #fff;
+                  }
+                }
+              }
+              .name {
+                color: var(--main-text);
+              }
 
-									path,
-									circle {
-										stroke: #fff;
-									}
-								}
-							}
-							.name {
-								color: var(--main-text);
-							}
+              .listItem {
+                background: #f0f2fb;
+              }
+            }
+          }
+          .icon {
+            width: 90px;
+            height: 90px;
+            padding: 17px;
+            border-radius: 17px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            flex: 0 0 90px;
 
-							.listItem {
-								background: #f0f2fb;
-							}
-						}
-					}
-					.icon {
-						width: 90px;
-						height: 90px;
-						padding: 17px;
-						border-radius: 17px;
-						background: #fff;
-						display: flex;
-						align-items: center;
-						flex: 0 0 90px;
+            justify-content: center;
 
-						justify-content: center;
+            @include mixins.md-block {
+              width: 71px;
+              height: 71px;
+              flex: 0 0 71px;
+            }
+            @include mixins.sm-block {
+              height: 59px;
+              width: 59px;
+              flex: 0 0 59px;
+            }
+            svg {
+              width: 100%;
+              height: 100%;
 
-						@include mixins.md-block {
-							width: 71px;
-							height: 71px;
-							flex: 0 0 71px;
-						}
-						@include mixins.sm-block {
-							height: 59px;
-							width: 59px;
-							flex: 0 0 59px;
-						}
-						svg {
-							width: 100%;
-							height: 100%;
+              path,
+              circle {
+                stroke: var(--main-color);
+              }
+            }
+          }
+          .name {
+            font-size: 20px;
+            font-weight: 600;
 
-							path,
-							circle {
-								stroke: var(--main-color);
-							}
-						}
-					}
-					.name {
-						font-size: 20px;
-						font-weight: 600;
+            @include mixins.md-block {
+              font-size: 16px;
+            }
+            @include mixins.xs-block {
+              font-size: 12px;
+            }
+          }
+          .list {
+            margin-top: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            border-radius: 5px;
+            font-weight: 400;
+          }
+          .listItem {
+            border-radius: 5px;
+            font-weight: 400;
+            padding: 6px 15px;
+            background: #fff;
+            color: var(--main-text);
 
-						@include mixins.md-block {
-							font-size: 16px;
-						}
-						@include mixins.xs-block {
-							font-size: 12px;
-						}
-					}
-					.list {
-						margin-top: 13px;
-						display: flex;
-						align-items: center;
-						gap: 7px;
-						flex-wrap: wrap;
-						border-radius: 5px;
-						font-weight: 400;
-					}
-					.listItem {
-						border-radius: 5px;
-						font-weight: 400;
-						padding: 6px 15px;
-						background: #fff;
-						color: var(--main-text);
+            @include mixins.md-block {
+              font-size: 12px;
+            }
+            @include mixins.xs-block {
+              font-size: 8px;
+            }
+          }
+        }
+      }
+    }
+  }
 
-						@include mixins.md-block {
-							font-size: 12px;
-						}
-						@include mixins.xs-block {
-							font-size: 8px;
-						}
-					}
-				}
-			}
-		}
-	}
-
-	.infoActions {
-		font-size: 15px;
-		@include mixins.md-block {
-			font-size: 12px;
-		}
-		@include mixins.xs-block {
-			font-size: 9px;
-		}
-	}
+  .infoActions {
+    font-size: 15px;
+    @include mixins.md-block {
+      font-size: 12px;
+    }
+    @include mixins.xs-block {
+      font-size: 9px;
+    }
+  }
 }
 
 .contactWrapper {
-	min-height: 387px;
+  min-height: 387px;
 
-	@include mixins.md-block {
-		height: 403px;
-	}
-	.wrapperInfo {
-		gap: 10px;
-		grid-template-columns: 70% 30%;
-	}
+  @include mixins.md-block {
+    height: 403px;
+  }
+  .wrapperInfo {
+    gap: 10px;
+    grid-template-columns: 70% 30%;
+  }
 
-	.contact {
-		p {
-			margin-top: 20px;
-			color: #fff;
-			a {
-				color: #fff;
-			}
-		}
-	}
-	.formContact {
-		display: grid;
-		grid-template-columns: 1fr 1fr 1fr;
+  .contact {
+    p {
+      margin-top: 20px;
+      color: #fff;
+      a {
+        color: #fff;
+      }
+    }
+  }
+  .formContact {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
 
-		gap: 10px;
-		@include mixins.md-block {
-			grid-template-columns: 1fr 1fr;
-		}
+    gap: 10px;
+    @include mixins.md-block {
+      grid-template-columns: 1fr 1fr;
+    }
 
-		button {
-			height: 58px;
-			@include mixins.md-block {
-				font-size: 12px;
-				grid-column: span 2;
-			}
-		}
-	}
+    button {
+      height: 58px;
+      @include mixins.md-block {
+        font-size: 12px;
+        grid-column: span 2;
+      }
+    }
+  }
 
-	.secondInfo {
-		img {
-			position: absolute;
-			right: 0;
-			bottom: -128px;
-			@include mixins.md-block {
-				bottom: -50%;
-				right: -50px;
-				position: relative;
-				height: 230px;
-			}
-		}
-	}
+  .secondInfo {
+    img {
+      position: absolute;
+      right: 0;
+      bottom: -128px;
+      @include mixins.md-block {
+        bottom: -50%;
+        right: -50px;
+        position: relative;
+        height: 230px;
+      }
+    }
+  }
 }
 
 .four {
-	display: flex;
-	flex-direction: column;
-	gap: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 
-	.card {
-		box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+  .card {
+    box-shadow: 0px 2px 14px 0px #0c0b0b0d;
 
-		border: 1px solid #f6f6f6;
-		border-radius: 20px;
-		padding: 21px;
+    border: 1px solid #f6f6f6;
+    border-radius: 20px;
+    padding: 21px;
 
-		position: relative;
+    position: relative;
 
-		.cardFlex {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
+    .cardFlex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
 
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
 
-			@include mixins.md-block {
-				display: flex;
-				flex-direction: column-reverse;
-			}
-		}
+      @include mixins.md-block {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+    }
 
-		.images {
-			display: flex;
-			gap: 10px;
-			width: 100%;
-			img {
-				&.full {
-					width: 100% !important;
-				}
-				width: 27%;
-				&:first-child {
-					width: 70%;
-				}
-			}
-		}
+    .images {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      img {
+        &.full {
+          width: 100% !important;
+        }
+        width: 27%;
+        &:first-child {
+          width: 70%;
+        }
+      }
+    }
 
-		.row {
-			display: flex;
-			gap: 10px;
-			align-items: center;
-			justify-content: space-between;
-			margin-bottom: 20px;
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
 
-			.bigTitle {
-				display: flex;
-				gap: 15px;
-				align-items: center;
-			}
-			.name {
-				background: var(--main-color);
-				border-radius: 55px;
-				padding: 6px 20px;
-				color: #fff;
-				font-weight: 400;
+      .bigTitle {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+      .name {
+        background: var(--main-color);
+        border-radius: 55px;
+        padding: 6px 20px;
+        color: #fff;
+        font-weight: 400;
 
-				@include mixins.lg-block {
-					font-size: 17px;
-				}
+        @include mixins.lg-block {
+          font-size: 17px;
+        }
 
-				@include mixins.md-block {
-					font-size: 15px;
-				}
-				@include mixins.xs-block {
-					font-size: 11px;
-				}
-				span {
-					font-weight: 700;
-				}
-			}
+        @include mixins.md-block {
+          font-size: 15px;
+        }
+        @include mixins.xs-block {
+          font-size: 11px;
+        }
+        span {
+          font-weight: 700;
+        }
+      }
 
-			.inDev {
-				font-size: 14px;
-				font-weight: 400;
-				color: var(--green);
+      .inDev {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--green);
 
-				@include mixins.md-block {
-					font-size: 12px;
-				}
-				@include mixins.xs-block {
-					font-size: 8px;
-				}
-			}
+        @include mixins.md-block {
+          font-size: 12px;
+        }
+        @include mixins.xs-block {
+          font-size: 8px;
+        }
+      }
 
-			.navigate {
-				width: 34px;
-				height: 34px;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				color: #fff;
-				background: var(--main-color);
-				border-radius: 100%;
-				cursor: pointer;
+      .navigate {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        background: var(--main-color);
+        border-radius: 100%;
+        cursor: pointer;
 
-				&.disabled {
-					opacity: 0.3;
-					cursor: default;
-				}
-			}
-		}
+        &.disabled {
+          opacity: 0.3;
+          cursor: default;
+        }
+      }
+    }
 
-		.title {
-			color: #222222;
-			font-size: 20px;
-			font-weight: 600;
-			margin-bottom: 10px;
+    .title {
+      color: #222222;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
 
-			@include mixins.md-block {
-				font-size: 16px;
-			}
-			@include mixins.xs-block {
-				font-size: 12px;
-			}
-		}
-		.description {
-			color: #222222;
-			@include mixins.md-block {
-				font-size: 14px;
-				margin-bottom: 20px;
-			}
-			@include mixins.xs-block {
-				font-size: 10px;
-				margin-bottom: 10px;
-			}
-		}
+      @include mixins.md-block {
+        font-size: 16px;
+      }
+      @include mixins.xs-block {
+        font-size: 12px;
+      }
+    }
+    .description {
+      color: #222222;
+      @include mixins.md-block {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      @include mixins.xs-block {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+    }
 
-		.list {
-			margin-top: 30px;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 9px;
+    .list {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
 
-			@include mixins.md-block {
-				margin-top: 15px;
-			}
-			@include mixins.sm-block {
-				margin-top: 10px;
-			}
+      @include mixins.md-block {
+        margin-top: 15px;
+      }
+      @include mixins.sm-block {
+        margin-top: 10px;
+      }
 
-			.item {
-				position: relative;
-				padding: 6px 15px;
-				display: flex;
-				align-items: center;
-				gap: 7px;
-				font-size: 15px;
-				font-weight: 400;
-				border-radius: 5px;
-				background: #f0f2fb;
+      .item {
+        position: relative;
+        padding: 6px 15px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 15px;
+        font-weight: 400;
+        border-radius: 5px;
+        background: #f0f2fb;
 
-				@include mixins.md-block {
-					font-size: 13px;
-				}
-				@include mixins.xs-block {
-					font-size: 9px;
-				}
-			}
-		}
+        @include mixins.md-block {
+          font-size: 13px;
+        }
+        @include mixins.xs-block {
+          font-size: 9px;
+        }
+      }
+    }
 
-		.itemIcon {
-			height: 18px;
-			@include mixins.md-block {
-				height: 16px;
-			}
-			@include mixins.xs-block {
-				height: 12px;
-			}
-			svg {
-				height: 100%;
-			}
-		}
+    .itemIcon {
+      height: 18px;
+      @include mixins.md-block {
+        height: 16px;
+      }
+      @include mixins.xs-block {
+        height: 12px;
+      }
+      svg {
+        height: 100%;
+      }
+    }
 
-		.image {
-			position: absolute;
-			right: 0;
-			bottom: 0;
-		}
-	}
+    .image {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+  }
 }
 
 .tariffFirst {
-	.tariffList {
-		display: grid;
-		grid-template-columns: 1fr 1fr 1fr 1fr;
+  .tariffList {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
 
-		@include mixins.md-block {
-			grid-template-columns: 1fr 1fr;
-		}
+    @include mixins.md-block {
+      grid-template-columns: 1fr 1fr;
+    }
 
-		@include mixins.sm-block {
-			grid-template-columns: 1fr;
-		}
+    @include mixins.sm-block {
+      grid-template-columns: 1fr;
+    }
 
-		:global {
-			.tariff {
-				width: 100%;
-			}
-		}
-	}
-	.cardTariff {
-		border-radius: 20px;
-		background: #fff;
-		padding: 25px;
-		display: flex;
-		flex-direction: column;
-		position: relative;
-		min-height: 450px;
-	}
+    :global {
+      .tariff {
+        width: 100%;
+      }
+    }
+  }
+  .cardTariff {
+    border-radius: 20px;
+    background: #fff;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 450px;
+  }
 
-	.cardTitle {
-		font-size: 21px;
-		font-weight: 700;
-		text-transform: uppercase;
-		margin-bottom: 15px;
-		span {
-			color: var(--main-color);
-		}
-	}
+  .cardTitle {
+    font-size: 21px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    span {
+      color: var(--main-color);
+    }
+  }
 
-	.cardDescription {
-		font-size: 14px;
-		color: #222;
-		line-height: 20px;
-		p {
-			font-weight: 400;
-		}
-		span {
-			color: var(--main-color);
-		}
-	}
+  .cardDescription {
+    font-size: 14px;
+    color: #222;
+    line-height: 20px;
+    p {
+      font-weight: 400;
+    }
+    span {
+      color: var(--main-color);
+    }
+  }
 
-	.actions {
-		margin-top: auto;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		align-items: center;
+  .actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
 
-		.info {
-			color: var(--secondary-text);
-			font-size: 13px;
-			height: 20px;
-			span {
-				color: var(--green);
-			}
-		}
-	}
+    .info {
+      color: var(--secondary-text);
+      font-size: 13px;
+      height: 20px;
+      span {
+        color: var(--green);
+      }
+    }
+  }
 }
 
 .five {
-	display: flex;
-	gap: 20px;
-	overflow: auto;
-	padding-bottom: 10px;
-	justify-content: space-between;
-	.card {
-		background: #fff;
-		box-shadow: 0px 2px 14px 0px #0c0b0b0d;
-		border: 1px solid #f6f6f6;
-		border-radius: 20px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		height: 110px;
-		transition: all 0.3s ease 0s;
-		flex: 0 0 250px;
-		svg {
-			height: 100%;
-			.keep-white {
-				fill: white !important; // Явно указываем белый цвет
-			  }
-		  
-			  path:not(.keep-white):hover {
-				fill: var(--main-color) !important;
-				fill-opacity: 1;
-			  }
-		}
+  display: flex;
+  gap: 20px;
+  overflow: auto;
+  padding-bottom: 10px;
+  justify-content: space-between;
+  .card {
+    background: #fff;
+    box-shadow: 0px 2px 14px 0px #0c0b0b0d;
+    border: 1px solid #f6f6f6;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    transition: all 0.3s ease 0s;
+    flex: 0 0 250px;
+    svg {
+      height: 100%;
+      .keep-white {
+        fill: white !important; // Явно указываем белый цвет
+      }
 
-		@include mixins.lg-block {
-			flex: 0 0 225px;
-			height: 99px;
-			width: 225px;
-		}
-		@include mixins.md-block {
-			flex: 0 0 189px;
-			height: 83px;
-			width: 189px;
-		}
+      path:not(.keep-white):hover {
+        fill: var(--main-color) !important;
+        fill-opacity: 1;
+      }
+    }
 
-		@include mixins.sm-block {
-			flex: 0 0 116px;
-			height: 51px;
-			padding: 18px;
-			width: 116px;
-			border-radius: 10px;
-		}
+    @include mixins.lg-block {
+      flex: 0 0 225px;
+      height: 99px;
+      width: 225px;
+    }
+    @include mixins.md-block {
+      flex: 0 0 189px;
+      height: 83px;
+      width: 189px;
+    }
 
-		@media (any-hover: hover) {
-			&:hover {
-				path:not(.keep-white) {
-					fill: var(--main-color);
-					fill-opacity: 1;
-				}
-			}
-		}
+    @include mixins.sm-block {
+      flex: 0 0 116px;
+      height: 51px;
+      padding: 18px;
+      width: 116px;
+      border-radius: 10px;
+    }
 
-		&::after {
-			content: '';
-		}
-	}
+    @media (any-hover: hover) {
+      &:hover {
+        path:not(.keep-white) {
+          fill: var(--main-color);
+          fill-opacity: 1;
+        }
+      }
+    }
+
+    &::after {
+      content: "";
+    }
+  }
 }
 
 .fullWidthImage {
-	width: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	margin: 50px 0;
-	flex-direction: column;
-	
-	img {
-		max-width: 80%;
-		height: auto;
-		object-fit: contain;
-	}
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 50px 0;
+  flex-direction: column;
+
+  img {
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+  }
 }
