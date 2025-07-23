@@ -3,6 +3,7 @@ import { warehouseList } from 'features/product/constants';
 import { FC, ReactNode, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import './styles.scss'
+import { useOutsideClick } from 'shared/hooks';
 
 interface ReactSelectWarehouseProps {
     control: any;
@@ -30,6 +31,7 @@ export const ReactSelectWarehouse: FC<ReactSelectWarehouseProps> = ({
     warehouseActiveDefault
 }) => {
     const [isOpen, setIsOpen] = useState(false);
+    const { ref, isActive, setIsActive } = useOutsideClick(setIsOpen);
     const selected = warehouseList.find((item) => {
         if (warehouseActiveDefault === null || item.label.text === 'уточняйте.') {
             return item
@@ -44,7 +46,7 @@ export const ReactSelectWarehouse: FC<ReactSelectWarehouseProps> = ({
             rules={rules}
             render={({ field: { value, onChange } }) => {
                 return (
-                    <div className="warehouse-trigger__wrapper">
+                    <div className="warehouse-trigger__wrapper" ref={ref}>
                         {label && <div className="input-placeholder">{label}</div>}
 
                         {/* Триггер выпадающего списка */}
