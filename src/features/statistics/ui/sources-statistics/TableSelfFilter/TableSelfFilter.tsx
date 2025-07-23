@@ -53,13 +53,25 @@ export const TableSelfFilter: FC<IProps> = ({
             </button>
           </div>
           <div className='sidebar-filter-wrapper'>
-            <Button onClick={() => setSortType('default')}>По умолчанию</Button>
-            <Button onClick={() => setSortType('-price')}>По убыванию цены</Button>
-            <Button onClick={() => setSortType('price')}>По возрастанию цены</Button>
-            <Button onClick={() => setSortType('-stock_available')}>По убыванию кол-ва</Button>
-            <Button onClick={() => setSortType('stock_available')}>По возрастанию кол-ва</Button>
-            <Button onClick={() => setSortType('-updated_at')}>По дате обновления (вниз)</Button>
-            <Button onClick={() => setSortType('updated_at')}>По дате обновления (верх)</Button>
+            <Button onClick={() => setSortType('default')} mode='outline'>По умолчанию</Button>
+            <FilterDropdown title='Цена' children={
+              <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
+                <Button onClick={() => setSortType('-price')}>По убыванию цены</Button>
+                <Button onClick={() => setSortType('price')}>По возрастанию цены</Button>
+              </div>
+            } />
+            <FilterDropdown title='Количество' children={
+              <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
+                <Button onClick={() => setSortType('-stock_available')}>По убыванию кол-ва</Button>
+                <Button onClick={() => setSortType('stock_available')}>По возрастанию кол-ва</Button>
+              </div>
+            } />
+            <FilterDropdown title='По дате обновления' children={
+              <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
+                <Button onClick={() => setSortType('-stock_available')}>От нового к старому</Button>
+                <Button onClick={() => setSortType('stock_available')}>От старого к новому</Button>
+              </div>
+            } />
           </div>
 
           <div>

@@ -52,6 +52,7 @@
         }
       }
       &__item {
+        width: 100%;
         display: flex;
         gap: 12px;
         align-items: flex-start;
@@ -581,17 +582,21 @@
             min-width: 100%;
             background-color: #ebf1f8;
             border-radius: 10px;
-            padding: 17.5px 12px;
+            padding: 17.5px 20px;
           }
           .addnewproduct-form-reactselect {
-            span {
-              color: black;
+            &-title {
+              color: #222;
               font-size: 12px;
               font-weight: 400;
-              line-height: 14px;
+              line-height: 30px;
             }
+
             .warehouse-trigger-value {
-              color: #777;
+              span {
+                color: #777;
+                padding-left: 10px;
+              }
             }
           }
           .addnewproduct-form-reactselect:nth-child(3),
@@ -787,7 +792,7 @@
     gap: 30px;
     height: 80vh;
     padding-bottom: 70px;
-    overflow-y: scroll;
+    overflow-y: auto;
   }
   &-search {
     border-radius: 10px;
