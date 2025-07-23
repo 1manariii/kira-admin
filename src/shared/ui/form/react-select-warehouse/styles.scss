@@ -161,3 +161,12 @@ td .MuiFormControl-root {
     }
   }
 }
+
+.MuiPaper-root {
+  max-height: 300px !important;
+}
+
+.MuiSelect-select {
+  padding: 7px !important;
+  background-color: rgb(249, 249, 251) !important;
+}

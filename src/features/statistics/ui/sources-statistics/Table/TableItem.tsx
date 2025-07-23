@@ -12,6 +12,7 @@ import { Input } from "shared/ui/form/input"
 import { ReactSelect } from "shared/ui/form/react-select"
 import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse"
 import BasicSelect from "shared/ui/form/react-select-warehouse/BasicSelect"
+import FlagSelect from "shared/ui/form/react-select-warehouse/FlagSelect"
 import { MyOptionType } from "shared/ui/form/types"
 
 interface IProps {
@@ -26,19 +27,19 @@ interface IProps {
 interface FormData {
     checkbox: boolean;
     price: string;
-    currency: MyOptionType;
+    currency: MyOptionType | null;
     stock_available: string;
 }
 
 const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteProducts, onSelectDeleteProduct, onSelectUpdateProduct }) => {
+    const [selectedCurrency, setSelectedCurrency] = useState<MyOptionType | null>(null);
+    const [dirtyFields, setDirtyFields] = useState<Record<string, boolean>>({});
+
     const methods = useForm<FormData>({
         defaultValues: {
             checkbox: selectDeleteProducts.includes(item.id),
             price: item.price?.toString() || '0',
-            currency: currenciesData.find(i => i.label === item.currency_id) || {
-                value: '',
-                label: ''
-            },
+            currency: currenciesData.find(i => i.label === item.currency_id) || null,
             stock_available: item.stock_available ? item.stock_available : "уточняйте.",
         },
         mode: 'onChange'
@@ -48,17 +49,29 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
         watch,
         control,
         setValue,
-        formState: { dirtyFields }
+        formState
     } = methods;
 
     useEffect(() => {
         setValue('checkbox', selectDeleteProducts.includes(item.id));
     }, [selectDeleteProducts]);
 
+    // Инициализация выбранной валюты
+    useEffect(() => {
+        const initialCurrency = currenciesData.find(i => i.label === item.currency_id) || null;
+        setSelectedCurrency(initialCurrency);
+        setValue('currency', initialCurrency);
+    }, [currenciesData, item.currency_id]);
+
     const price = watch('price');
     const checkbox = watch('checkbox');
-    const currency = watch('currency');
     const stock_available = watch('stock_available');
+
+    // Отслеживаем изменения формы
+    useEffect(() => {
+        // @ts-ignore
+        setDirtyFields(formState.dirtyFields);
+    }, [formState.dirtyFields]);
 
     // Функция для получения текстового представления по количеству звезд
     const getStockTextByStars = (starsCount: number) => {
@@ -76,10 +89,16 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
         setValue('stock_available', textValue, { shouldDirty: true });
     };
 
-    useEffect(() => {
-        const { price, stock_available, currency } = dirtyFields;
+    // Обработчик изменения валюты
+    const handleCurrencyChange = (option: MyOptionType | null) => {
+        setSelectedCurrency(option);
+        setValue('currency', option, { shouldDirty: true });
+    };
 
-        if (!price && !stock_available && !currency) {
+    useEffect(() => {
+        const { price: priceDirty, stock_available: stockDirty, currency: currencyDirty } = dirtyFields;
+
+        if (!priceDirty && !stockDirty && !currencyDirty) {
             return;
         }
 
@@ -94,19 +113,18 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 }
             }
         }
-        console.log(stock_available ? valueStockAvailable : item.stock_available)
+
         const newData = {
             id: item.id,
-            stock_available: stock_available ? valueStockAvailable : item.stock_available,
-            price: price ? watch('price') : item.price,
-            currency_id: currency ? watch('currency')?.label : item.currency_id
+            stock_available: stockDirty ? valueStockAvailable : item.stock_available,
+            price: priceDirty ? watch('price') : item.price,
+            currency_id: currencyDirty && selectedCurrency ? selectedCurrency.label : item.currency_id
         };
         onSelectUpdateProduct(newData);
-    }, [currency, stock_available, price]);
+    }, [selectedCurrency, stock_available, price, dirtyFields]);
 
     // Функция для определения initialValue для BasicSelect
     const getInitialSelectValue = () => {
-        console.log(item.stock_available)
         // Если stock_available это "уточняйте." или пустая строка
         if (stock_available === "уточняйте." || !stock_available) {
             return '0';
@@ -127,7 +145,13 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     return (
         <tr key={item.id}>
             <td>
-                <Input control={control} type="checkbox" name="checkbox" checked={checkbox} onChange={() => onSelectDeleteProduct(item.id, false)} />
+                <Input 
+                    control={control} 
+                    type="checkbox" 
+                    name="checkbox" 
+                    checked={checkbox} 
+                    onChange={() => onSelectDeleteProduct(item.id, false)} 
+                />
             </td>
             <td>
                 <div className="productInfo">
@@ -150,11 +174,12 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 <Input control={control} name="price" className="productQuantity" />
             </td>
             <td>
-                <ReactSelect
-                    control={control}
-                    name='currency'
+                <FlagSelect
+                    label="Валюта"
+                    value={selectedCurrency}
                     options={currenciesData}
-                    disabled={!currenciesData}
+                    onChange={handleCurrencyChange}
+                    required
                 />
             </td>
             <td>
