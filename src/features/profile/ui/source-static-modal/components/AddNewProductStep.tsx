@@ -45,6 +45,7 @@ export default function AddNewProductStep({
     currenciesData,
     setPhotoFile
 }: AddNewProductStepIProps) {
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataNewProduct.name || '',
@@ -93,6 +94,22 @@ export default function AddNewProductStep({
 
         return () => subscription.unsubscribe();
     }, [watch, setPhotoFile]);
+
+    useEffect(() => {
+        // Очищаем предыдущий URL, чтобы избежать утечек памяти
+        if (imagePreviewUrl) {
+            URL.revokeObjectURL(imagePreviewUrl);
+        }
+
+        const file = watch('photoFile');
+        if (file) {
+            // Создаем новый URL для выбранного файла
+            const url = URL.createObjectURL(file);
+            setImagePreviewUrl(url);
+        } else {
+            setImagePreviewUrl(null);
+        }
+    }, [watch('photoFile')]);
 
     // Обновляем dataNewProduct при любом изменении
     useEffect(() => {
@@ -221,6 +238,7 @@ export default function AddNewProductStep({
                     <div className="addnewproduct-form-four">
                         {!watch('photoFile') ? (
                             <>
+                                <img src={image} alt="Предварительный просмотр" />
                                 <Input
                                     control={control}
                                     name="image"
@@ -254,7 +272,7 @@ export default function AddNewProductStep({
                                 justifyContent: "space-between",
                                 alignItems: "center"
                             }}>
-                                <span>Фото: {watch('photoFile')?.name}</span>
+                                {imagePreviewUrl && <img src={imagePreviewUrl} alt="Предварительный просмотр" />}
                                 <Button
                                     mode="landing"
                                     type="button"

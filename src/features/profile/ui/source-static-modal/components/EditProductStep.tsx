@@ -219,6 +219,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                     <div className="editproduct-form-four">
                         {!watch('photoFile') ? (
                             <>
+                                <img src={image} alt="Предварительный просмотр" />
                                 <Input
                                     control={control}
                                     name="image"

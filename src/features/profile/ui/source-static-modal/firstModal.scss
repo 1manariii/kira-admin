@@ -837,6 +837,13 @@
     svg {
       cursor: pointer;
     }
+    &:hover {
+      background-color: #7469c5;
+    }
+
+    &:active {
+      background-color: #5a4fb8;
+    }
   }
 
   &-empty {
