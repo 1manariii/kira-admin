@@ -29,7 +29,7 @@ const Table: FC<IProps> = ({ data, currenciesData }) => {
     const [selectDeleteProducts, setSelectDeleteProducts] = useState<number[]>([])
     const [selectUpdateProducts, setSelectUpdateProducts] = useState<TFeed.UpdateShortProduct[]>([])
     const { onCheckSupplier } = useFeedActions()
-    const {addAlertMessage} = useAlertMessage()
+    const { addAlertMessage } = useAlertMessage()
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             checkboxAll: false

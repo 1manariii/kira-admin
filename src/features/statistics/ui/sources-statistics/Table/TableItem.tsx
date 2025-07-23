@@ -1,4 +1,5 @@
 import { ProductWrapperFilter } from "entities/product"
+import { warehouseList } from "features/product/constants"
 import { WarehouseList } from "features/product/ui/product-filters/warehouseList"
 import PhotoIcon from "features/profile/ui/source-static-modal/components/icons/PhotoIcon"
 import { useGetCountries, useGetCurrencies } from "features/utils/api"
@@ -10,6 +11,7 @@ import { TFeed } from "shared/services/types/feed.service"
 import { Input } from "shared/ui/form/input"
 import { ReactSelect } from "shared/ui/form/react-select"
 import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse"
+import BasicSelect from "shared/ui/form/react-select-warehouse/BasicSelect"
 import { MyOptionType } from "shared/ui/form/types"
 
 interface IProps {
@@ -37,42 +39,62 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 value: '',
                 label: ''
             },
-            stock_available: item.stock_available ? item.stock_available : '',
+            stock_available: item.stock_available ? item.stock_available : "уточняйте.",
         },
         mode: 'onChange'
     });
+
     const {
         watch,
         control,
         setValue,
-        formState: { dirtyFields } // ✅ Добавляем нужные части
+        formState: { dirtyFields }
     } = methods;
 
     useEffect(() => {
         setValue('checkbox', selectDeleteProducts.includes(item.id));
     }, [selectDeleteProducts]);
 
-
     const price = watch('price');
-    const checkbox = watch('checkbox')
+    const checkbox = watch('checkbox');
     const currency = watch('currency');
     const stock_available = watch('stock_available');
+
+    // Функция для получения текстового представления по количеству звезд
+    const getStockTextByStars = (starsCount: number) => {
+        const found = warehouseList.find(item => item.value === starsCount);
+        return found ? found.label.text : "уточняйте.";
+    };
+
+    // Обработчик изменения BasicSelect
+    const handleStockAvailableChange = (newValue: string) => {
+        // Находим текстовое представление для выбранного значения
+        const selectedValue = warehouseList.find(item => String(item.value) === newValue);
+        const textValue = selectedValue ? selectedValue.label.text : "уточняйте.";
+
+        // Устанавливаем новое значение в форму
+        setValue('stock_available', textValue, { shouldDirty: true });
+    };
 
     useEffect(() => {
         const { price, stock_available, currency } = dirtyFields;
 
-        // ❌ Если изменён только checkbox — не вызываем onSelectUpdateProduct
         if (!price && !stock_available && !currency) {
             return;
         }
 
         let valueStockAvailable = '';
         if (watch("stock_available") !== 'уточняйте.') {
-            for (let i = 0; i < watch("stock_available").length; i++) {
-                valueStockAvailable += '*'
+            // Генерируем звездочки на основе текста
+            const currentText = watch("stock_available");
+            const foundItem = warehouseList.find(item => item.label.text === currentText);
+            if (foundItem) {
+                if (typeof foundItem.label.icon === 'string') {
+                    valueStockAvailable = '*'.repeat(foundItem.value);
+                }
             }
         }
-
+        console.log(stock_available ? valueStockAvailable : item.stock_available)
         const newData = {
             id: item.id,
             stock_available: stock_available ? valueStockAvailable : item.stock_available,
@@ -81,6 +103,26 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
         };
         onSelectUpdateProduct(newData);
     }, [currency, stock_available, price]);
+
+    // Функция для определения initialValue для BasicSelect
+    const getInitialSelectValue = () => {
+        console.log(item.stock_available)
+        // Если stock_available это "уточняйте." или пустая строка
+        if (stock_available === "уточняйте." || !stock_available) {
+            return '0';
+        }
+
+        // Если stock_available содержит звездочки, считаем их количество
+        if (stock_available.includes('*')) {
+            const starsCount = stock_available.length;
+            const found = warehouseList.find(item => item.value === starsCount);
+            return found ? String(found.value) : '0';
+        }
+
+        // Если stock_available содержит текстовое описание
+        const found = warehouseList.find(item => item.label.text === stock_available);
+        return found ? String(found.value) : '0';
+    };
 
     return (
         <tr key={item.id}>
@@ -98,13 +140,11 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                 </div>
             </td>
             <td>
-                <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
-                    if (typeof (value.label.icon) === 'string') {
-                        setValue('stock_available', value.label.icon, { shouldDirty: true });
-                    } else {
-                        setValue('stock_available', value.label.text, { shouldDirty: true })
-                    }
-                }} warehouseActiveDefault={stock_available} />
+                <BasicSelect
+                    label="Кол-во"
+                    initialValue={getInitialSelectValue()}
+                    onChange={handleStockAvailableChange}
+                />
             </td>
             <td>
                 <Input control={control} name="price" className="productQuantity" />

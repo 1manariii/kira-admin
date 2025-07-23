@@ -172,7 +172,7 @@ export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, 
                 height: product.height,
                 width: product.weight,
                 depth: product.depth,
-                photo_url: product.media_urls
+                photo_url: product.media_urls[0]
             }));
 
             // Отправляем товары на сервер

@@ -58,7 +58,7 @@ export const ReactSelectWarehouse: FC<ReactSelectWarehouseProps> = ({
                                 {selected ? (
                                     <>
                                         {typeof (selected.label.icon) === 'string' ? (
-                                            <span>{selected.label.icon}</span>
+                                            <span style={{ color: '#8a7de7', display: 'flex', alignItems: 'center' }}>{selected.label.icon}</span>
                                         ) : (
                                             <>
                                                 <span>{selected.label.text}</span>
@@ -85,7 +85,7 @@ export const ReactSelectWarehouse: FC<ReactSelectWarehouseProps> = ({
                                             className={`warehouse-item ${warehouseActiveDefault === v.label.icon && 'active'}`}
                                             key={v.value}
                                         >
-                                            <span>{v.label.icon} <span>—</span></span> <span>{v.label.text}</span>
+                                            <span style={{ color: '#8a7de7' }}>{v.label.icon}</span> <span>{v.label.text}</span>
                                         </div>
                                     );
                                 })}

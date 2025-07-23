@@ -99,13 +99,6 @@
       background-color: #e0e0e0;
       font-weight: 600;
       position: relative;
-
-      &::after {
-        content: "✓";
-        margin-left: auto;
-        color: #8a7de7;
-        font-weight: bold;
-      }
     }
   }
 }
@@ -118,5 +111,53 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+#select-stock-available {
+  .mui-none {
+    display: none;
+  }
+}
+
+.MuiSelect-root:hover {
+  .MuiOutlinedInput-notchedOutline {
+    border: 0;
+  }
+}
+td .MuiFormControl-root {
+  width: 80%;
+}
+.MuiFormControl-root {
+  label {
+    background-color: transparent !important;
+    border: transparent !important;
+    :focus {
+      color: #8a7de7;
+    }
+  }
+  #select-stock-available {
+    background-color: rgb(249, 249, 251);
+    padding: 7px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+  }
+  .Mui-focused {
+    color: #8a7de7;
+    .MuiOutlinedInput-notchedOutline {
+      border: #8a7de7 1px solid !important;
+    }
+    label {
+      color: #8a7de7;
+    }
+  }
+  .MuiOutlinedInput-notchedOutline {
+    border: 1px solid rgb(238, 238, 238);
+    :hover {
+    }
+    :focus {
+      border: #8a7de7 1px solid !important;
+    }
   }
 }
