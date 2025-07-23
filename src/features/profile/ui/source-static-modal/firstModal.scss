@@ -722,14 +722,18 @@
             padding: 17.5px 12px;
           }
           .editproduct-form-reactselect {
-            span {
-              color: black;
+            &-title {
+              color: #222;
               font-size: 12px;
               font-weight: 400;
-              line-height: 14px;
+              line-height: 30px;
             }
+
             .warehouse-trigger-value {
-              color: #777;
+              span {
+                color: #777;
+                padding-left: 10px;
+              }
             }
           }
           .editproduct-form-reactselect:nth-child(3),

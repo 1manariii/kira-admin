@@ -172,7 +172,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                             disabled={!currenciesData}
                         />
                         <div className='editproduct-form-reactselect'>
-                            <span>Доступно на складе</span>
+                            <span className='editproduct-form-reactselect-title'>Доступно на складе</span>
                             <ReactSelectWarehouse control={control} name="stock_available" onClickChange={(value) => {
                                 if (typeof (value.label.icon) === 'string') {
                                     setValue('stock_available', value.label.icon);
@@ -182,7 +182,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                             }} warehouseActiveDefault={stock_available} />
                         </div>
                         <div className='editproduct-form-reactselect'>
-                            <span>Количество на складе</span>
+                            <span className='editproduct-form-reactselect-title'>Количество на складе</span>
                             <ReactSelectWarehouse control={control} name="stock_quantity" onClickChange={(value) => {
                                 if (typeof (value.label.icon) === 'string') {
                                     setValue('stock_quantity', value.label.icon);
@@ -192,7 +192,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                             }} warehouseActiveDefault={stock_quantity} />
                         </div>
                         <div className='editproduct-form-reactselect'>
-                            <span>Количество в транзите</span>
+                            <span className='editproduct-form-reactselect-title'>Количество в транзите</span>
                             <ReactSelectWarehouse control={control} name="transit_quantity" onClickChange={(value) => {
                                 if (typeof (value.label.icon) === 'string') {
                                     setValue('transit_quantity', value.label.icon);
