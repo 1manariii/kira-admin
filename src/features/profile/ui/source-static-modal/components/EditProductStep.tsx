@@ -40,7 +40,7 @@ interface IProps {
 }
 
 const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, currenciesData, setPhotoFile }) => {
-
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
     const { control, watch, setValue } = useForm<FormData>({
         defaultValues: {
             name: dataEditProduct.name || '',
@@ -78,6 +78,7 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
     const handleButtonClick = () => {
         fileInputRef.current?.click();
     };
+
     useEffect(() => {
         if (dataEditProduct) {
             setValue('name', dataEditProduct.name || '');
@@ -138,6 +139,21 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
         transit_quantity, width, height,
         depth, weight, image])
 
+    useEffect(() => {
+        // Очищаем предыдущий URL, чтобы избежать утечек памяти
+        if (imagePreviewUrl) {
+            URL.revokeObjectURL(imagePreviewUrl);
+        }
+
+        const file = watch('photoFile');
+        if (file) {
+            // Создаем новый URL для выбранного файла
+            const url = URL.createObjectURL(file);
+            setImagePreviewUrl(url);
+        } else {
+            setImagePreviewUrl(null);
+        }
+    }, [watch('photoFile')]);
     useEffect(() => {
         const subscription = watch((value, { name }) => {
             if (name === 'photoFile') {
@@ -216,10 +232,12 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
 
                 <div className="editproduct-wrapper">
                     <h3 className="editproduct-title">Изображение</h3>
+                    {!watch('photoFile') && (
+                        <img src={image} alt="Предварительный просмотр" width={150} style={{ marginTop: '20px' }} />
+                    )}
                     <div className="editproduct-form-four">
                         {!watch('photoFile') ? (
                             <>
-                                <img src={image} alt="Предварительный просмотр" />
                                 <Input
                                     control={control}
                                     name="image"
@@ -253,13 +271,16 @@ const EditProductStep: FC<IProps> = ({ dataEditProduct, setDataEditProduct, curr
                                 justifyContent: "space-between",
                                 alignItems: "center"
                             }}>
-                                <span>Фото: {watch('photoFile')?.name}</span>
+                                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                    {imagePreviewUrl && <img src={imagePreviewUrl} alt="Предварительный просмотр" width={150} />}
+                                    <span>Фото: {watch('photoFile')?.name}</span>
+                                </div>
                                 <Button
                                     mode="landing"
                                     type="button"
                                     onClick={() => {
                                         setValue('photoFile', null);
-                                        setValue('image', ''); // Можно оставить предыдущий URL пустым
+                                        setValue('image', dataEditProduct.media_urls[0]); // Можно оставить предыдущий URL пустым
                                     }}
                                 >
                                     Удалить
@@ -336,10 +357,7 @@ export const EditProductStepFooter: FC<IPropsFooter> = ({ prevStep, dataEditProd
 
     return (
         <div className="modal__second-footer">
-            <div className="modal__second-footer__back" onClick={prevStep}>
-                <BackIcon />
-                <span>Назад</span>
-            </div>
+            <div></div>
             <button className="modal__second-footer__btn" onClick={onUpdateOneProduct}>Сохранить</button>
         </div>
     );

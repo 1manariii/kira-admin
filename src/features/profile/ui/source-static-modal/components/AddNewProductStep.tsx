@@ -235,10 +235,12 @@ export default function AddNewProductStep({
 
                 <div className="addnewproduct-wrapper">
                     <h3 className="addnewproduct-title">Изображение</h3>
+                    {!watch('photoFile') && (
+                        <img src={image} alt="Предварительный просмотр" width={150} style={{ marginTop: '20px' }} />
+                    )}
                     <div className="addnewproduct-form-four">
                         {!watch('photoFile') ? (
                             <>
-                                <img src={image} alt="Предварительный просмотр" />
                                 <Input
                                     control={control}
                                     name="image"
@@ -272,7 +274,10 @@ export default function AddNewProductStep({
                                 justifyContent: "space-between",
                                 alignItems: "center"
                             }}>
-                                {imagePreviewUrl && <img src={imagePreviewUrl} alt="Предварительный просмотр" />}
+                                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                    {imagePreviewUrl && <img src={imagePreviewUrl} alt="Предварительный просмотр" width={150} />}
+                                    <span>Фото: {watch('photoFile')?.name}</span>
+                                </div>
                                 <Button
                                     mode="landing"
                                     type="button"
