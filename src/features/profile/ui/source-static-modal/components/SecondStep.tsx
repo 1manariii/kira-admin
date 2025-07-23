@@ -17,6 +17,7 @@ import AddImageIcon from './icons/AddImageIcon';
 import { ShowMore } from 'shared/ui/form/show-more';
 import 'widgets/products/ProductPage.scss';
 import { QueryClient } from '@tanstack/react-query';
+import { Loader } from 'shared/ui/loader';
 interface SecondStepIProps {
     addProducts: TProduct.Data[];
     setAddProducts: React.Dispatch<React.SetStateAction<TProduct.Data[]>>;
@@ -25,11 +26,15 @@ interface SecondStepIProps {
 export default function SecondStep({ addProducts, setAddProducts }: SecondStepIProps) {
     const [search, setSearch] = useState('');
     const [products, setProducts] = useState<TProduct.Data[]>([])
+    const [isLoading, setIsLoading] = useState(false)
+    const [isLoadingMore, setIsLoadingMore] = useState(false)
     const { addAlertMessage } = useAlertMessage();
     const params = useQueryParams() as any;
     const [page, setPage] = useState<number>(1)
     const [maxPage, setMaxPage] = useState<number>(0)
     const onSearch = async () => {
+        setAddProducts([])
+        setIsLoading(true)
         const fields = [] as string[]
         await ProductService.getList({ search: search, fields, ...params, page: page }).then(res => {
             setMaxPage(res.data.num_pages as number);
@@ -42,6 +47,7 @@ export default function SecondStep({ addProducts, setAddProducts }: SecondStepIP
             setProducts([])
             addAlertMessage(`Не найдено товаров`, 'info')
         });
+        setIsLoading(false)
     }
 
     const onShowMoreProducts = () => {
@@ -55,6 +61,7 @@ export default function SecondStep({ addProducts, setAddProducts }: SecondStepIP
             setProducts([])
             addAlertMessage(`Не найдено товаров`, 'info')
         });
+        setIsLoadingMore(false)
     }
 
     const selectAddProducts = (product: TProduct.Data) => {
@@ -85,39 +92,51 @@ export default function SecondStep({ addProducts, setAddProducts }: SecondStepIP
                     <SearchIcon />
                 </div>
             </div>
-            {products.length === 0 && (
-                <div className="modal__second-empty">
-                    <EmptyIcon />
-                </div>
-            )}
-            {products.length > 0 && (
+            {isLoading ? (
                 <>
-                    <div className='selfproduct-list'>
-                        {products && products.map(product => (
-                            <div className='selfproduct-wrapper' key={product.id + product.article}>
-                                <div className='selfproduct-image'>{product.media_urls ?
-                                    <img src={product.media_urls} alt={product.manufacturer} /> :
-                                    <PhotoIcon />}
-                                </div>
-                                <h3>{product.name}</h3>
-                                <div className='selfproduct-bts'
-                                    onClick={() => selectAddProducts(product)}
-                                >
-                                    <Button className={addProducts.includes(product) ? `add` : ''}>{addProducts.includes(product) ? 'Добавлено' : 'Добавить'}</Button>
-                                </div>
+                    <Loader isStatic isMini />
+                </>
+            ) : (
+                <>
+                    {products.length === 0 && (
+                        <div className="modal__second-empty">
+                            <EmptyIcon />
+                        </div>
+                    )}
+                    {products.length > 0 && (
+                        <>
+                            <div className='selfproduct-list'>
+                                {products && products.map(product => (
+                                    <div className='selfproduct-wrapper' key={product.id + product.article}>
+                                        <div className='selfproduct-image'>{product.media_urls ?
+                                            <img src={product.media_urls} alt={product.manufacturer} /> :
+                                            <PhotoIcon />}
+                                        </div>
+                                        <h3>{product.name}</h3>
+                                        <div className='selfproduct-bts'
+                                            onClick={() => selectAddProducts(product)}
+                                        >
+                                            <Button className={addProducts.includes(product) ? `add` : ''}>{addProducts.includes(product) ? 'Добавлено' : 'Добавить'}</Button>
+                                        </div>
+                                    </div>
+                                ))}
+                                {isLoadingMore && (
+                                    <Loader isStatic isMini />
+                                )}
+                                {page < maxPage && (
+                                    <div className='next-previous-page'>
+                                        <ShowMore
+                                            onClick={() => {
+                                                setIsLoadingMore(true)
+                                                onShowMoreProducts()
+                                            }}
+                                        />
+                                    </div>
+                                )}
                             </div>
-                        ))}
-                        {page < maxPage && (
-                            <div className='next-previous-page'>
-                                <ShowMore
-                                    onClick={() => {
-                                        onShowMoreProducts()
-                                    }}
-                                />
-                            </div>
-                        )}
-                    </div>
 
+                        </>
+                    )}
                 </>
             )}
         </div>
