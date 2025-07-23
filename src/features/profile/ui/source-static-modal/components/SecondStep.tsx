@@ -158,22 +158,25 @@ export const SecondStepFooter: FC<IProps> = ({ prevStep, nextStep, addProducts, 
     const countAddProducts = addProducts.length;
     const submitAddManyProducts = async () => {
         try {
-            const data = addProducts.map(product => ({
-                name: product.name,
-                article: product.article,
-                description: '',
-                price: product.price as string || '',
-                currency: product.currency_id || '',
-                stock_available: product.stock_available,
-                stock_quantity: product.stock_quantity,
-                transit_quantity: product.transit_quantity,
-                manufacturer: product.manufacturer,
-                weight: product.weight,
-                height: product.height,
-                width: product.weight,
-                depth: product.depth,
-                photo_url: product.media_urls[0]
-            }));
+            const data = addProducts.map(product => {
+                console.log(product.media_urls && { photo_url: product.media_urls[0] })
+                return {
+                    name: product.name,
+                    article: product.article,
+                    description: '',
+                    price: product.price as string || '',
+                    currency: product.currency_id || '',
+                    stock_available: product.stock_available,
+                    stock_quantity: product.stock_quantity,
+                    transit_quantity: product.transit_quantity,
+                    manufacturer: product.manufacturer,
+                    weight: product.weight,
+                    height: product.height,
+                    width: product.weight,
+                    depth: product.depth,
+                    ...(product.media_urls && { photo_url: product.media_urls[0] })
+                }
+            });
 
             // Отправляем товары на сервер
             await FeedService.addManyProducts(data);
