@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form"
 import { URL_SITE } from "shared/constants/constants"
 import FeedService from "shared/services/feed.service"
 import { TFeed } from "shared/services/types/feed.service"
+import { TextToggle } from "shared/ui/collapsible"
 import { Input } from "shared/ui/form/input"
 import { ReactSelect } from "shared/ui/form/react-select"
 import { ReactSelectWarehouse } from "shared/ui/form/react-select-warehouse"
@@ -145,12 +146,12 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
     return (
         <tr key={item.id}>
             <td>
-                <Input 
-                    control={control} 
-                    type="checkbox" 
-                    name="checkbox" 
-                    checked={checkbox} 
-                    onChange={() => onSelectDeleteProduct(item.id, false)} 
+                <Input
+                    control={control}
+                    type="checkbox"
+                    name="checkbox"
+                    checked={checkbox}
+                    onChange={() => onSelectDeleteProduct(item.id, false)}
                 />
             </td>
             <td>
@@ -160,7 +161,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                     ) : (
                         <PhotoIcon />
                     )}
-                    <span>{item.name}</span>
+                    <TextToggle text={item.name} lines={1} />
                 </div>
             </td>
             <td>
