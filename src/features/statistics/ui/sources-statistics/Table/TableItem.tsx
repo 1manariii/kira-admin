@@ -165,7 +165,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
             </td>
             <td>
                 <BasicSelect
-                    label="Кол-во"
+                    // label="Кол-во"
                     initialValue={getInitialSelectValue()}
                     onChange={handleStockAvailableChange}
                 />
@@ -175,7 +175,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
             </td>
             <td>
                 <FlagSelect
-                    label="Валюта"
+                    // label="Валюта"
                     value={selectedCurrency}
                     options={currenciesData}
                     onChange={handleCurrencyChange}

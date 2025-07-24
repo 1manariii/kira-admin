@@ -113,7 +113,9 @@
     transform: translateY(0);
   }
 }
-
+.MuiList-root span {
+  justify-content: flex-start !important;
+}
 #select-stock-available {
   .mui-none {
     display: none;
@@ -139,6 +141,9 @@ td .MuiFormControl-root {
   #select-stock-available {
     background-color: rgb(249, 249, 251);
     padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     border-radius: 5px;
     border: none;

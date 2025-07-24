@@ -74,15 +74,15 @@ const MainLanding = () => {
 						</h1>
 						<p className={styles.description}>
 							KIRA — это B2B-маркетплейс, объединяющий производителей и дистрибьюторов в одном месте. <br />
-							<span className={styles.mainText}>- Актуальная информация о складских остатках, ценах и транзитах</span> 
-							<span className={styles.subText}>Обновляется каждые 4 часа</span> 
-							<span className={styles.mainText}>- Возможность формировать КП прямо из поиска</span>
-							<span className={styles.subText}>Создавайте проекты и формируйте списки товаров</span>
-							<span className={styles.mainText}>- Открытый доступ ко всем контактам поставщиков</span>
-							<span className={styles.subText}>В карточку поставщика, вы получите полную информацию</span>
-							<span className={styles.mainText}>- Есть возможность интегрировать агентов для ВЭД и международной логистики</span>
-							<span className={styles.subText}>Подробности уточняйте у наших менеджеров</span>
-							<span className={styles.subText}>Обращаем ваше внимание что KIRA не принимает платежи через сервис и не оказывает логистические услуги.</span>
+							<span className={styles.mainText}>- Актуальная информация о складских остатках, ценах и транзитах</span> <br />
+							<span className={styles.subText}>* Обновляется каждые 4 часа</span> <br />
+							<span className={styles.mainText}>- Возможность формировать КП прямо из поиска</span><br />
+							<span className={styles.subText}>* Создавайте проекты и формируйте списки товаров</span><br />
+							<span className={styles.mainText}>- Открытый доступ ко всем контактам поставщиков</span><br />
+							<span className={styles.subText}>* В карточку поставщика, вы получите полную информацию</span><br />
+							<span className={styles.mainText}>- Есть возможность интегрировать агентов для ВЭД и международной логистики</span><br />
+							<span className={styles.subText}>* Подробности уточняйте у наших менеджеров</span><br />
+							<span className={styles.subText}>* Обращаем ваше внимание что KIRA не принимает платежи через сервис и не оказывает логистические услуги.</span>
 						</p>
 						<div className={styles.button}>
 							<Button onClick={onClick}>Попробовать бесплатно</Button>

@@ -1,17 +1,17 @@
 import { FC, useState, useEffect } from 'react';
 import {
-  Box,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  SelectChangeEvent,
-  Typography
+    Box,
+    FormControl,
+    InputLabel,
+    Select,
+    MenuItem,
+    SelectChangeEvent,
+    Typography
 } from '@mui/material';
 import { MyOptionType } from '../types';
 
 interface FlagSelectProps {
-    label: string;
+    label?: string;
     value?: MyOptionType | null;
     options: MyOptionType[];
     onChange: (option: MyOptionType | null) => void;
@@ -43,7 +43,7 @@ const FlagSelect: FC<FlagSelectProps> = ({
     const handleChange = (event: SelectChangeEvent<string>) => {
         const selectedValue = event.target.value;
         setLocalValue(selectedValue);
-        
+
         // Находим выбранную опцию и передаем родителю
         const selectedOption = options.find(option => option.value.toString() === selectedValue) || null;
         onChange(selectedOption);
@@ -53,10 +53,10 @@ const FlagSelect: FC<FlagSelectProps> = ({
     const FlagOption: FC<{ option: MyOptionType }> = ({ option }) => (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, py: 0.5 }}>
             {option.flag && (
-                <img 
-                    src={option.flag} 
-                    alt={option.label} 
-                    width="20" 
+                <img
+                    src={option.flag}
+                    alt={option.label}
+                    width="20"
                     height="14"
                     style={{ objectFit: 'cover' }}
                 />
@@ -67,13 +67,15 @@ const FlagSelect: FC<FlagSelectProps> = ({
 
     return (
         <Box sx={{ minWidth: 120 }} className={className}>
-            <FormControl 
-                fullWidth 
+            <FormControl
+                fullWidth
                 required={required}
                 disabled={disabled}
                 error={!!error}
             >
-                <InputLabel id="flag-select-label">{label}</InputLabel>
+                {label && (
+                    <InputLabel id="flag-select-label">{label}</InputLabel>
+                )}
                 <Select
                     labelId="flag-select-label"
                     value={localValue}
@@ -84,15 +86,15 @@ const FlagSelect: FC<FlagSelectProps> = ({
                         if (!selected) {
                             return <em>{placeholder}</em>;
                         }
-                        
+
                         const selectedOption = options.find(opt => opt.value.toString() === selected);
                         return selectedOption ? (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                 {selectedOption.flag && (
-                                    <img 
-                                        src={selectedOption.flag} 
-                                        alt={selectedOption.label} 
-                                        width="20" 
+                                    <img
+                                        src={selectedOption.flag}
+                                        alt={selectedOption.label}
+                                        width="20"
                                         height="14"
                                     />
                                 )}
@@ -102,12 +104,12 @@ const FlagSelect: FC<FlagSelectProps> = ({
                     }}
                 >
                     {options.map((option) => (
-                        <MenuItem 
-                            key={option.value} 
+                        <MenuItem
+                            key={option.value}
                             value={option.value.toString()}
-                            sx={{ 
-                                display: 'flex', 
-                                alignItems: 'center', 
+                            sx={{
+                                display: 'flex',
+                                alignItems: 'center',
                                 gap: 1,
                                 py: 1
                             }}
@@ -116,11 +118,11 @@ const FlagSelect: FC<FlagSelectProps> = ({
                         </MenuItem>
                     ))}
                 </Select>
-                
+
                 {error && (
-                    <Typography 
-                        color="error" 
-                        variant="caption" 
+                    <Typography
+                        color="error"
+                        variant="caption"
                         sx={{ mt: 0.5, display: 'block' }}
                     >
                         {error}
