@@ -142,7 +142,15 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
         const found = warehouseList.find(item => item.label.text === stock_available);
         return found ? String(found.value) : '0';
     };
+    const onClickSelect = (isOpen: boolean) => {
+        const tableContainer = document.querySelector('.tableContainer');
+        const appElement = document.querySelector('html') as HTMLElement;
 
+        if (tableContainer instanceof HTMLElement) {
+            tableContainer.style.overflow = isOpen ? 'hidden' : 'auto';
+            appElement.style.overflowY = isOpen ? 'hidden' : '';
+        }
+    };
     return (
         <tr key={item.id}>
             <td>
@@ -169,6 +177,7 @@ const TableItem: FC<IProps> = ({ item, onEditItem, currenciesData, selectDeleteP
                     // label="Кол-во"
                     initialValue={getInitialSelectValue()}
                     onChange={handleStockAvailableChange}
+                    onClickSelect={onClickSelect}
                 />
             </td>
             <td>

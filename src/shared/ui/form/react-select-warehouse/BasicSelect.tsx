@@ -9,16 +9,28 @@ import { warehouseList } from 'features/product/constants';
 interface IProps {
     label?: string;
     initialValue: string;
-    onChange: (value: string) => void; // Добавляем проп для обработки изменений
+    onChange: (value: string) => void;
+    onClickSelect: (isOpen: boolean) => void;
 }
 
-export default function BasicSelect({ label, initialValue, onChange }: IProps) {
+export default function BasicSelect({ label, initialValue, onChange, onClickSelect }: IProps) {
     const [value, setValue] = React.useState(initialValue || '');
 
     const onChangeValue = (event: SelectChangeEvent) => {
         const newValue = event.target.value;
         setValue(newValue);
-        onChange(newValue); // Передаем изменение родителю
+        onChange(newValue);
+    };
+
+    // Обработчики для отслеживания состояния dropdown
+    const handleOpen = () => {
+        console.log('Dropdown открыт');
+        onClickSelect(true); // Сообщаем родителю, что dropdown открыт
+    };
+
+    const handleClose = () => {
+        console.log('Dropdown закрыт');
+        onClickSelect(false); // Сообщаем родителю, что dropdown закрыт
     };
 
     return (
@@ -31,13 +43,15 @@ export default function BasicSelect({ label, initialValue, onChange }: IProps) {
                     value={value}
                     label={label}
                     onChange={onChangeValue}
+                    onOpen={handleOpen}    // Добавляем обработчик открытия
+                    onClose={handleClose}  // Добавляем обработчик закрытия
                 >
                     {warehouseList.map(v => (
                         <MenuItem key={v.value} value={String(v.value)} style={{
                             display: "grid",
                             gridTemplateColumns: "1fr 1fr",
                             gap: "20px",
-                            alignItems: "start", // выравнивание по верхнему краю
+                            alignItems: "start",
                             justifyItems: "stretch"
                         }}>
                             <span style={{
@@ -47,12 +61,11 @@ export default function BasicSelect({ label, initialValue, onChange }: IProps) {
                                 justifyContent: "center",
                                 width: "100%"
                             }}>{v.label.icon}</span>
-                            {/* <span className='mui-none'>—</span> */}
-                            < span className='mui-none' > {v.label.text}</span>
+                            <span className='mui-none'>{v.label.text}</span>
                         </MenuItem>
                     ))}
                 </Select>
-            </FormControl >
-        </Box >
+            </FormControl>
+        </Box>
     );
 }
