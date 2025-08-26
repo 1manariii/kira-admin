@@ -37,6 +37,10 @@
     line-height: 26px;
     letter-spacing: 0%;
     color: rgba(34, 34, 34, 1);
+
+    &--dropdown {
+      position: relative;
+    }
   }
 
   &__list {
@@ -66,6 +70,17 @@
     &-btn {
       border: none;
       background-color: transparent;
+      &:hover {
+        color: #006efd;
+      }
+      &.active {
+        color: #006efd;
+        border-bottom: none;
+
+        svg {
+          transform: rotate(45deg);
+        }
+      }
     }
   }
 
@@ -86,6 +101,7 @@
       max-width: 400px;
       transition: all 0.2s ease;
       animation: slideDown 0.2s ease-out;
+      position: absolute;
 
       @keyframes slideDown {
         from {
