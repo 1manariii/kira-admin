@@ -1,4 +1,4 @@
-import { useCompanyActions } from '../../../../company/api/useCompanyActions';
+import { useCompanyActions } from 'features/company/api/useCompanyActions';
 import { useReferralUrl, useUserActionById } from '../../../api';
 import { FC, useEffect } from 'react';
 import { FieldValues, useForm } from 'react-hook-form';

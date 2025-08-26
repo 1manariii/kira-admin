@@ -1,7 +1,7 @@
 import Cookies from 'js-cookie';
 import { lazy, useEffect } from 'react';
 import { Outlet } from 'react-router';
-import MainLanding from 'widgets/main-landing';
+import MainLanding from 'widgets/main-landing/MainLanding';
 
 const LazyLayout = lazy(() => import('shared/ui/layout/index3'))
 const LazyFooter = lazy(() => import('widgets/footer/index'))

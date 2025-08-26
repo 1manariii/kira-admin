@@ -11,6 +11,7 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export async function loader({ params }: Route.LoaderArgs) {
+	// @ts-ignore
 	return { id: params.id };
 }
 

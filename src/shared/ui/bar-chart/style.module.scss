@@ -1,0 +1,90 @@
+// BasicBarChart.module.scss
+
+.container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: Montserrat;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 30px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: rgba(229, 235, 242, 1);
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333333;
+  line-height: 22px;
+}
+
+.yearSelector {
+  background-color: #f5f5f5;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.chartContainer {
+  padding: 20px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px 20px 20px;
+}
+
+.legend {
+  display: flex;
+  gap: 15px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgba(34, 34, 34, 1);
+}
+
+.legendColorBox {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+
+.incomeLegend {
+  background-color: #635ee7;
+}
+
+.potentialIncomeLegend {
+  background-color: #c4c4ff;
+}
+
+.total {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}

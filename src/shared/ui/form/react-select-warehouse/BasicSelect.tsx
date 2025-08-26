@@ -10,27 +10,15 @@ interface IProps {
     label?: string;
     initialValue: string;
     onChange: (value: string) => void;
-    onClickSelect: (isOpen: boolean) => void;
 }
 
-export default function BasicSelect({ label, initialValue, onChange, onClickSelect }: IProps) {
+export default function BasicSelect({ label, initialValue, onChange }: IProps) {
     const [value, setValue] = React.useState(initialValue || '');
 
     const onChangeValue = (event: SelectChangeEvent) => {
         const newValue = event.target.value;
         setValue(newValue);
         onChange(newValue);
-    };
-
-    // Обработчики для отслеживания состояния dropdown
-    const handleOpen = () => {
-        console.log('Dropdown открыт');
-        onClickSelect(true); // Сообщаем родителю, что dropdown открыт
-    };
-
-    const handleClose = () => {
-        console.log('Dropdown закрыт');
-        onClickSelect(false); // Сообщаем родителю, что dropdown закрыт
     };
 
     return (
@@ -43,8 +31,6 @@ export default function BasicSelect({ label, initialValue, onChange, onClickSele
                     value={value}
                     label={label}
                     onChange={onChangeValue}
-                    onOpen={handleOpen}    // Добавляем обработчик открытия
-                    onClose={handleClose}  // Добавляем обработчик закрытия
                 >
                     {warehouseList.map(v => (
                         <MenuItem key={v.value} value={String(v.value)} style={{
