@@ -51,11 +51,7 @@ const ReferalNavBar: FC = () => {
                             className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
                             onClick={toggleLink}
                         >
-                            {isLinkOpen ? (
-                                <ClipIcon />
-                            ): (
-                                <LinkJSX />
-                            )}
+                            <LinkJSX className={`referal-icon ${isLinkOpen ? 'rotated' : ''}`} />
                             Реферальная ссылка
                         </button>
                         {/* Условный рендер блока */}
@@ -105,8 +101,9 @@ const ReferalNavBar: FC = () => {
                             href="/clients/"
                             className={`referal-nav-bar__link ${isActive('/clients/') ? 'active' : ''}`}
                         >
-                            Мои клиенты <span className="referal-nav-bar__count">10</span>
+                            Мои клиенты
                         </a>
+                        <span className="referal-nav-bar__count">10</span>
                     </li>
                 </ul>
                 <div className="referal-nav-bar__item">

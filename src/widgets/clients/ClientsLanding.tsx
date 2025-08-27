@@ -21,8 +21,8 @@ const ClientsLanding = () => {
     return (
         <div className="clients__wrapper">
             <div className='clients__body'>
-                <FilterClients toggleViewListLine={toggleViewListLine} viewToggle={viewToggle} />
                 <ReferalNavBar />
+                <FilterClients toggleViewListLine={toggleViewListLine} viewToggle={viewToggle} />
                 <ReferalStatistics />
                 {viewToggle === 'grid' ? (
                     <div className='clients__list-grid'>

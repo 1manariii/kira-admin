@@ -229,7 +229,7 @@
 
     &-item {
       display: grid;
-      grid-template-columns: 4% 31% 10fr 10fr 10fr 20% 16%; // Разделение на 5 колонок
+      grid-template-columns: 4% 30% 14fr 14fr 14fr 16% 8%; // Разделение на 5 колонок
       align-items: center; // Выравнивание по вертикали
       border-bottom: 1px solid #e0e0e0; // Граница между строками
       background: rgba(255, 255, 255, 1);
@@ -345,6 +345,64 @@
     align-items: center;
     justify-content: space-between;
 
+    .input-block {
+      margin: 0;
+      background-color: rgba(255, 255, 255, 1);
+      max-width: 340px;
+      max-height: 50px !important;
+      min-height: 50px !important;
+
+      input {
+        padding-left: 50px;
+        &:hover {
+          cursor: pointer;
+        }
+      }
+      .input-placeholder {
+        padding-left: 30px;
+        color: rgba(51, 51, 51, 1);
+      }
+      .start-icon {
+        color: rgba(34, 34, 34, 1);
+      }
+
+      &:hover {
+        cursor: pointer;
+      }
+    }
+
+    @media (max-width: 1440px) {
+      max-width: 1380px;
+    }
+  }
+
+  &__grid {
+    max-width: 1660px;
+    width: 100%;
+    padding: 14px 0;
+    display: grid;
+    grid-template-columns: 4% 30% 14fr 14fr 14fr 16% 8%;
+    align-items: center;
+    justify-content: space-between;
+    &-item {
+      display: flex;
+      align-items: center;
+
+      span {
+        font-family: "Montserrat";
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 18px;
+        line-height: 22px;
+        letter-spacing: 0%;
+        text-align: center;
+        color: #222222;
+      }
+
+      &:last-child {
+        justify-content: flex-end;
+      }
+    }
     .input-block {
       margin: 0;
       background-color: rgba(255, 255, 255, 1);
