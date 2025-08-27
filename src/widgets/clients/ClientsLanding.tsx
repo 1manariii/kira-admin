@@ -18,6 +18,10 @@ const ClientsLanding = () => {
     const toggleViewListLine = (isLine?: boolean) => {
         setViewToggle(isLine ? 'line' : 'grid');
     };
+
+    const onClickButton = () => {
+        navigate('/registration/')
+    }
     return (
         <div className="clients__wrapper">
             <div className='clients__body'>
@@ -38,7 +42,7 @@ const ClientsLanding = () => {
                                 email="rimsha.stanislav@mail.ru"
                             />
                         ))}
-                        <AddClientItem />
+                        <AddClientItem onClick={onClickButton} />
                     </div>
                 ) : (
                     <div className='clients__list-line'>
@@ -78,7 +82,7 @@ const ClientsLanding = () => {
                                     currentColor={true}
                                     text='Загрузить ещё'
                                 />
-                                <Button className='line-btn'>
+                                <Button className='line-btn' onClick={onClickButton}>
                                     {/* <AddSquareIcon /> */}
                                     Добавить клиента
                                 </Button>

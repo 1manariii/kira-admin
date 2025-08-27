@@ -3,15 +3,10 @@ import { FC } from "react";
 import { useNavigate } from "react-router";
 
 interface IProps {
-    // Define any props if needed
+    onClickButton: () => void
 }
 
-const AddClientItem:FC<IProps> = () => {
-    const navigate = useNavigate()
-
-    const onClickButton = () => {
-        navigate('/registration/')
-    }
+const AddClientItem:FC<IProps> = ({onClickButton}) => {
     return (
         <div className="clients__list-grid-item">
             <button className="clients__list-grid-item__addclient-button" onClick={onClickButton}>
