@@ -3,13 +3,13 @@ import { FC } from "react";
 import { useNavigate } from "react-router";
 
 interface IProps {
-    onClickButton: () => void
+    onClick: () => void
 }
 
-const AddClientItem:FC<IProps> = ({onClickButton}) => {
+const AddClientItem:FC<IProps> = ({onClick}) => {
     return (
         <div className="clients__list-grid-item">
-            <button className="clients__list-grid-item__addclient-button" onClick={onClickButton}>
+            <button className="clients__list-grid-item__addclient-button" onClick={onClick}>
                 <AddSquareIcon />
                 Добавить клиента
             </button>
