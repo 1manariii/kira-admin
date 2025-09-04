@@ -18,7 +18,7 @@ const MainLanding = () => {
 			<div className='main-landing__body'>
 				<ReferalNavBar />
 				<ReferalStatistics />
-				<div className='main-landing__charts'>
+				<div className='main-landing__charts container'>
 					<BasicLineChart />
 					<BasicBarChart />
 					<BasicPieChart />

@@ -100,6 +100,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      min-height: 426px;
       justify-content: center;
 
       .status-badge {
@@ -389,7 +390,8 @@
   &__grid {
     max-width: 1660px;
     width: 100%;
-    padding: 14px 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
     display: grid;
     grid-template-columns: 4% 30% 14fr 14fr 14fr 16% 8%;
     align-items: center;

@@ -26,7 +26,6 @@ body {
   }
 
   &__body {
-    max-width: 1660px;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -51,6 +50,7 @@ body {
       max-width: 100%;
       flex-direction: column-reverse;
       gap: 20px;
+      width: 100%;
     }
 
     &-list {
@@ -97,6 +97,7 @@ body {
       gap: 20px;
       @media (max-width: 1024px) {
         padding: 20px;
+        position: static;
       }
       // Общие стили для текста
       %manager-text {

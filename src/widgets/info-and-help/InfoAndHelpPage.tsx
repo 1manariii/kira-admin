@@ -33,7 +33,7 @@ const InfoAndHelpLanding = () => {
     return (
         <div className="info-and-help__wrapper">
             <ReferalNavBar />
-            <div className='info-and-help__body'>
+            <div className='info-and-help__body container'>
                 <div className='info-and-help__nav'>
                     <ul className='info-and-help__nav-list'>
                         <li className='info-and-help__nav-item'>
