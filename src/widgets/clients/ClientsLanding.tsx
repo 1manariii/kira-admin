@@ -29,7 +29,7 @@ const ClientsLanding = () => {
                 <FilterClients toggleViewListLine={toggleViewListLine} viewToggle={viewToggle} />
                 <ReferalStatistics />
                 {viewToggle === 'grid' ? (
-                    <div className='clients__list-grid'>
+                    <div className='clients__list-grid container'>
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(() => (
                             <ClientItemGrid
                                 companyName="BORCHE Machinery Co.,Ltd в СНГ"
@@ -45,7 +45,7 @@ const ClientsLanding = () => {
                         <AddClientItem onClick={onClickButton} />
                     </div>
                 ) : (
-                    <div className='clients__list-line'>
+                    <div className='clients__list-line container'>
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((id) => (
                             <ClientItemLine
                                 id={id}

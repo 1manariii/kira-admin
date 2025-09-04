@@ -38,7 +38,7 @@ const ReferalNavBar: FC = () => {
     };
 
     return (
-        <div className="referal-nav-bar__wrapper">
+        <div className="referal-nav-bar__wrapper container">
             <div className="referal-nav-bar__content">
                 <div className="referal-nav-bar__item">
                     <span>

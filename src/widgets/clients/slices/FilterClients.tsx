@@ -11,7 +11,7 @@ interface IProps {
 const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine }) => {
     const { control } = useForm()
     return (
-        <div className="filter-clients__wrapper">
+        <div className="filter-clients__wrapper container">
             <div className={viewToggle === 'line' ? 'filter-clients__grid' : 'filter-clients__body'}>
                 {viewToggle === 'line' ? (
                     <>

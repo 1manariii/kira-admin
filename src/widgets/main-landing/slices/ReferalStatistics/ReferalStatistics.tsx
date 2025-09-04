@@ -3,7 +3,7 @@ import './ReferalStatistics.scss';
 
 const ReferalStatistics: FC = () => {
     return (
-        <div className="referal-statistics__wrapper">
+        <div className="referal-statistics__wrapper container">
             <div className="referal-statistics__content">
                 <div className="referal-statistics__item">
                     <span>
@@ -29,7 +29,7 @@ const ReferalStatistics: FC = () => {
                     </span>
                     Баланс
                 </div>
-                <div className="referal-statistics__item">
+                <div className="referal-statistics__item referal-statistics__item--wide">
                     <span>
                         <strong>137 764</strong> RUB
                     </span>
