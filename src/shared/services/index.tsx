@@ -12,6 +12,7 @@ import SubscriptionService from './subscription.service';
 import SupplierService from './supplier.service';
 import UserService from './user.service';
 import UtilsService from './utils.service';
+import ReferralStatsService from './referral-stats.service'
 
 export {
 	ChatService,
@@ -27,5 +28,6 @@ export {
 	SubscriptionService,
 	SupplierService,
 	UserService,
-	UtilsService
+	UtilsService,
+	ReferralStatsService
 };

@@ -14,3 +14,4 @@ export type { TSubscription } from './subscription.types';
 export type { TSupplier } from './supplier.types';
 export type { TUser } from './user.types';
 export type { TUtils } from './utils.types';
+export type { TReferralStats } from './referral-stats.types';
