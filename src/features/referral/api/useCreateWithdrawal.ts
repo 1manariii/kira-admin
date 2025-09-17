@@ -1,8 +1,10 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { ReferralService } from "shared/services";
 import { CreateWithdrawalRequest, CreateWithdrawalResponse } from "shared/services/types/referral.types";
 
-export const useCreateWithdrawal = () => {
+export const useCreateWithdrawal = (
+  options?: UseMutationOptions<CreateWithdrawalResponse, Error, CreateWithdrawalRequest>
+) => {
   return useMutation<
     CreateWithdrawalResponse,
     Error,
@@ -10,5 +12,6 @@ export const useCreateWithdrawal = () => {
   >({
     mutationFn: (payload: CreateWithdrawalRequest) =>
       ReferralService.createWithdrawal(payload),
+    ...options, // 👈 Это позволяет передавать onSuccess, onError и другие опции
   });
 };
