@@ -8,26 +8,51 @@ import BasicPieChart from 'shared/ui/pie-chart';
 import RegistrationConversion from 'shared/ui/reg-conversion';
 import TariffAndDurationSelection from 'shared/ui/tariff-and-duration';
 import TransactionHistory from 'shared/ui/transaction-history';
+import { CloseIconJSX } from 'shared/assets/svg/common';
+import { SmartLink } from 'shared/ui/smart-link';
+import 'widgets/user-profile/navigation/ProfileNav.scss'
+import { useGetUser } from 'features/profile/api';
 
 const MainLanding = () => {
 	const navigate = useNavigate();
 	const token = Cookies.get('kira_access_token');
-
+	const {userData} = useGetUser()
 	return (
-		<div className="main-landing__wrapper">
-			<div className='main-landing__body'>
-				<ReferalNavBar />
-				<ReferalStatistics />
-				<div className='main-landing__charts container'>
-					<BasicLineChart />
-					<BasicBarChart />
-					<BasicPieChart />
-					<RegistrationConversion />
-					<TariffAndDurationSelection />
-					<TransactionHistory />
+		<>
+			<div className="main-landing__wrapper">
+				<div className='main-landing__body'>
+					<ReferalNavBar />
+					<ReferalStatistics />
+					<div className='main-landing__charts container'>
+						<BasicLineChart />
+						<BasicBarChart />
+						<BasicPieChart />
+						<RegistrationConversion />
+						<TariffAndDurationSelection />
+						<TransactionHistory />
+					</div>
 				</div>
 			</div>
-		</div>
+			{!userData && (
+					<div className='profile-overlay fixed'>
+						<div className='profile-overlay-wrapper'>
+							<div className='profile-overlay-content'>
+								<p>
+									Необходимо
+									<SmartLink to='/login'> авторизоваться</SmartLink>
+								</p>
+							</div>
+							<div className='profile-overlay-close'>
+								<p>
+									<button onClick={() => navigate(-1)}>
+										<CloseIconJSX />
+									</button>
+								</p>
+							</div>
+						</div>
+					</div>
+				)}
+		</>
 	);
 };
 

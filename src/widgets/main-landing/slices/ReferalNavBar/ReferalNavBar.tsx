@@ -14,9 +14,10 @@ import Popup from "reactjs-popup";
 
 const ReferalNavBar: FC = () => {
     const location = useLocation();
+    const [countClients, setCountClients] = useState(0)
     const { control, getValues, setValue } = useForm({
         defaultValues: {
-            referalLink: "", // начальное значение
+            referalLink: "", 
         },
     });
     const [isWithdrawalOpen, setIsWithdrawalOpen] = useState(false);
@@ -24,7 +25,7 @@ const ReferalNavBar: FC = () => {
     const { mutate: createWithdrawal, isPending: isWithdrawalPending } = useCreateWithdrawal({
         onSuccess: () => {
             addAlertMessage('Запрос на вывод успешно отправлен', 'success');
-            setIsWithdrawalOpen(false); // Закрываем модалку
+            setIsWithdrawalOpen(false);
         },
         onError: (error: Error) => {
             addAlertMessage('Ошибка при запросе вывода', 'error');
@@ -33,20 +34,17 @@ const ReferalNavBar: FC = () => {
     });
     const [isLinkOpen, setIsLinkOpen] = useState(false);
 
-    // 🟩 Получаем данные из кастомного хука
-    const { referralUrl, isPending, isError } = useReferralUrl(); // 👈 Используем правильные имена полей!
+    const { referralUrl, isPending, isError } = useReferralUrl();
 
-    // 🔁 Подставляем ссылку в форму при её загрузке (только если есть и ещё не установлена)
     if (referralUrl && !getValues('referalLink')) {
-        setValue('referalLink', referralUrl); // 👈 setValue — из useForm, не импортится!
+        setValue('referalLink', referralUrl); 
     }
 
     const toggleLink = () => {
         setIsLinkOpen(prev => {
             const newValue = !prev;
-            if (!newValue) return newValue; // Не копируем, если закрываем
+            if (!newValue) return newValue; 
 
-            // ✅ Копируем ссылку из формы (уже заполненной)
             const referalLink = getValues('referalLink');
             if (referalLink) {
                 navigator.clipboard.writeText(referalLink);
@@ -75,13 +73,12 @@ const ReferalNavBar: FC = () => {
                         <button
                             className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
                             onClick={toggleLink}
-                            disabled={isPending} // 👈 Используем isPending вместо isLoading
+                            disabled={isPending} 
                         >
                             <LinkJSX className={`referal-icon ${isLinkOpen ? 'rotated' : ''}`} />
                             Реферальная ссылка
                         </button>
 
-                        {/* Условный рендер блока */}
                         {isLinkOpen && (
                             <div className="referal-nav-bar-link__wrapper">
                                 <div className="referal-nav-bar-link__body">
@@ -126,7 +123,7 @@ const ReferalNavBar: FC = () => {
                         >
                             Мои клиенты
                         </a>
-                        <span className="referal-nav-bar__count">10</span>
+                        <span className="referal-nav-bar__count">{countClients}</span>
                     </li>
                 </ul>
                 <div className="referal-nav-bar__item">

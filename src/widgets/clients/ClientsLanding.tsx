@@ -11,11 +11,14 @@ import { Button } from 'shared/ui/form/button';
 import { Client } from 'shared/services/types/referral.types';
 import { ShowMore } from 'shared/ui/form/show-more';
 import { useReferralClientList } from 'features/referral/api';
+import 'widgets/user-profile/navigation/ProfileNav.scss'
+import { CloseIconJSX } from 'shared/assets/svg/common';
+import { SmartLink } from 'shared/ui/smart-link';
+import { useGetUser } from 'features/profile/api';
 
 const ClientsLanding = () => {
     const navigate = useNavigate();
-    const token = Cookies.get('kira_access_token');
-
+    const { userData } = useGetUser()
     const [viewToggle, setViewToggle] = useState<'line' | 'grid'>('grid');
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
@@ -26,7 +29,6 @@ const ClientsLanding = () => {
         search.trim() ? search : undefined
     );
 
-    console.log('clientsData', clientsData, isLoading, isError, error)
     const toggleViewListLine = (isLine?: boolean) => {
         setViewToggle(isLine ? 'line' : 'grid');
     };
@@ -44,65 +46,86 @@ const ClientsLanding = () => {
     const clients: Client[] = clientsData?.results || [];
 
     return (
-        <div className="clients__wrapper">
-            <div className='clients__body'>
-                <ReferalNavBar />
-                <FilterClients
-                    toggleViewListLine={toggleViewListLine}
-                    viewToggle={viewToggle}
-                    search={search}
-                    onSearchChange={setSearch}
-                />
+        <>
+            <div className="clients__wrapper">
+                <div className='clients__body'>
+                    <ReferalNavBar />
+                    <FilterClients
+                        toggleViewListLine={toggleViewListLine}
+                        viewToggle={viewToggle}
+                        search={search}
+                        onSearchChange={setSearch}
+                    />
 
-                <ReferalStatistics />
+                    <ReferalStatistics />
 
-                {/* Список клиентов */}
-                {isLoading ? (
-                    <div className="clients__loading">Загрузка...</div>
-                ) : isError ? (
-                    <div className="clients__error">Ошибка загрузки клиентов</div>
-                ) : clients.length === 0 ? (
-                    <div className="clients__empty">Клиенты не найдены</div>
-                ) : viewToggle === 'grid' ? (
-                    <div className='clients__list-grid container'>
-                        {clients.map(client => (
-                            <ClientItemGrid key={client.user_id} client={client} />
-                        ))}
-                        <AddClientItem onClick={onClickButton} />
-                    </div>
-                ) : (
-                    <div className='clients__list-line container'>
-                        {clients.map(client => (
-                            <ClientItemLine key={client.user_id} client={client} />
-                        ))}
-                    </div>
-                )}
+                    {/* Список клиентов */}
+                    {isLoading ? (
+                        <div className="clients__loading">Загрузка...</div>
+                    ) : isError ? (
+                        <div className="clients__error">Ошибка загрузки клиентов</div>
+                    ) : clients.length === 0 ? (
+                        <div className="clients__empty">Клиенты не найдены</div>
+                    ) : viewToggle === 'grid' ? (
+                        <div className='clients__list-grid container'>
+                            {clients.map(client => (
+                                <ClientItemGrid key={client.user_id} client={client} />
+                            ))}
+                            <AddClientItem onClick={onClickButton} />
+                        </div>
+                    ) : (
+                        <div className='clients__list-line container'>
+                            {clients.map(client => (
+                                <ClientItemLine key={client.user_id} client={client} />
+                            ))}
+                        </div>
+                    )}
 
-                {/* Пагинация */}
-                <div className='onshow-more__wrapper'>
-                    <div className='onshow-more__body'>
-                        {viewToggle === 'grid' ? (
-                            <ShowMore
-                                onClick={handleLoadMore}
-                                currentColor={!!(clientsData && page < clientsData.num_pages)}
-                                text='Загрузить ещё'
-                            />
-                        ) : (
-                            <>
+                    {/* Пагинация */}
+                    <div className='onshow-more__wrapper'>
+                        <div className='onshow-more__body'>
+                            {viewToggle === 'grid' ? (
                                 <ShowMore
                                     onClick={handleLoadMore}
                                     currentColor={!!(clientsData && page < clientsData.num_pages)}
                                     text='Загрузить ещё'
                                 />
-                                <Button className='line-btn' onClick={onClickButton}>
-                                    Добавить клиента
-                                </Button>
-                            </>
-                        )}
+                            ) : (
+                                <>
+                                    <ShowMore
+                                        onClick={handleLoadMore}
+                                        currentColor={!!(clientsData && page < clientsData.num_pages)}
+                                        text='Загрузить ещё'
+                                    />
+                                    <Button className='line-btn' onClick={onClickButton}>
+                                        Добавить клиента
+                                    </Button>
+                                </>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+            {!userData && (
+                <div className='profile-overlay fixed'>
+                    <div className='profile-overlay-wrapper'>
+                        <div className='profile-overlay-content'>
+                            <p>
+                                Необходимо
+                                <SmartLink to='/login'> авторизоваться</SmartLink>
+                            </p>
+                        </div>
+                        <div className='profile-overlay-close'>
+                            <p>
+                                <button onClick={() => navigate(-1)}>
+                                    <CloseIconJSX />
+                                </button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </>
     );
 };
 
