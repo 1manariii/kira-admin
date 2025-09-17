@@ -7,6 +7,10 @@ import { Input } from "shared/ui/form/input";
 import { useForm } from "react-hook-form"; // 👈 setValue — внутри useForm, не импортится отдельно
 import ClipIcon from "assets/ClipIcon";
 import { useReferralUrl } from "features/profile/api"; // 👈 Ваш кастомный хук
+import { useAlertMessage } from "shared/hooks";
+import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
+import { CreateWithdrawalRequest } from "shared/services/types/referral.types";
+import Popup from "reactjs-popup";
 
 const ReferalNavBar: FC = () => {
     const location = useLocation();
@@ -15,7 +19,18 @@ const ReferalNavBar: FC = () => {
             referalLink: "", // начальное значение
         },
     });
-
+    const [isWithdrawalOpen, setIsWithdrawalOpen] = useState(false);
+    const { addAlertMessage } = useAlertMessage();
+    const { mutate: createWithdrawal, isPending: isWithdrawalPending } = useCreateWithdrawal({
+        onSuccess: () => {
+            addAlertMessage('Запрос на вывод успешно отправлен', 'success');
+            setIsWithdrawalOpen(false); // Закрываем модалку
+        },
+        onError: (error: Error) => {
+            addAlertMessage('Ошибка при запросе вывода', 'error');
+            console.error("Ошибка вывода:", error);
+        },
+    });
     const [isLinkOpen, setIsLinkOpen] = useState(false);
 
     // 🟩 Получаем данные из кастомного хука
@@ -115,7 +130,140 @@ const ReferalNavBar: FC = () => {
                     </li>
                 </ul>
                 <div className="referal-nav-bar__item">
-                    <Button>Вывести средства</Button>
+                    <Popup
+                        open={isWithdrawalOpen}
+                        onClose={() => setIsWithdrawalOpen(false)}
+                        modal
+                        closeOnDocumentClick
+                        overlayStyle={{ background: 'rgba(0,0,0,0.5)' }}
+                        contentStyle={{
+                            padding: '24px',
+                            borderRadius: '12px',
+                            width: '400px',
+                            maxWidth: '90vw',
+                            background: '#fff',
+                        }}
+                    >
+                        <div>
+                            <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 600 }}>Запрос на вывод средств</h3>
+                            <p style={{ color: '#666', marginTop: '8px', marginBottom: '24px' }}>
+                                Укажите контакт и сумму для вывода.
+                            </p>
+
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    const formData = new FormData(e.currentTarget);
+                                    const contact = formData.get('contact') as string;
+                                    const amount = Number(formData.get('amount'));
+                                    const comment = formData.get('comment') as string;
+
+                                    if (!contact || !amount || amount <= 0) {
+                                        addAlertMessage('Заполните все поля корректно', 'error');
+                                        return;
+                                    }
+
+                                    const payload: CreateWithdrawalRequest = {
+                                        contact,
+                                        amount,
+                                        comment: comment || undefined,
+                                    };
+
+                                    createWithdrawal(payload);
+                                }}
+                            >
+                                <div style={{ marginBottom: '16px' }}>
+                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+                                        Контакт (email или телефон)*
+                                    </label>
+                                    <input
+                                        name="contact"
+                                        required
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 12px',
+                                            border: '1px solid #ccc',
+                                            borderRadius: '6px',
+                                            fontSize: '14px',
+                                        }}
+                                    />
+                                </div>
+
+                                <div style={{ marginBottom: '16px' }}>
+                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+                                        Сумма (RUB)*
+                                    </label>
+                                    <input
+                                        name="amount"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        required
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 12px',
+                                            border: '1px solid #ccc',
+                                            borderRadius: '6px',
+                                            fontSize: '14px',
+                                        }}
+                                    />
+                                </div>
+
+                                <div style={{ marginBottom: '24px' }}>
+                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+                                        Комментарий (необязательно)
+                                    </label>
+                                    <textarea
+                                        name="comment"
+                                        rows={3}
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 12px',
+                                            border: '1px solid #ccc',
+                                            borderRadius: '6px',
+                                            fontSize: '14px',
+                                            resize: 'vertical',
+                                        }}
+                                    />
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsWithdrawalOpen(false)}
+                                        style={{
+                                            padding: '8px 16px',
+                                            background: '#f1f1f1',
+                                            border: 'none',
+                                            borderRadius: '6px',
+                                            cursor: 'pointer',
+                                        }}
+                                    >
+                                        Отмена
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        disabled={isWithdrawalPending}
+                                        style={{
+                                            padding: '8px 16px',
+                                            background: '#8a7de7',
+                                            color: '#fff',
+                                            border: 'none',
+                                            borderRadius: '6px',
+                                            cursor: 'pointer',
+                                            opacity: isWithdrawalPending ? 0.7 : 1,
+                                        }}
+                                    >
+                                        {isWithdrawalPending ? 'Отправка...' : 'Отправить запрос'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </Popup>
+
+                    <Button onClick={() => setIsWithdrawalOpen(true)}>
+                        Вывести средства
+                    </Button>
                 </div>
             </div>
         </div>

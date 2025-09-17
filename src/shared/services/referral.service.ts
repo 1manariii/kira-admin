@@ -4,6 +4,8 @@ import {
   ClientListResponse,
   CreateClientRequest,
   CreateClientResponse,
+  CreateWithdrawalRequest,
+  CreateWithdrawalResponse,
 } from "./types/referral.types";
 
 const ReferralService = {
@@ -45,6 +47,15 @@ const ReferralService = {
     const response = await axiosInstance.get<ClientListResponse>(
       getReferralUrl("/client/list"),
       { params }
+    );
+
+    return response.data;
+  },
+
+    async createWithdrawal(request: CreateWithdrawalRequest): Promise<CreateWithdrawalResponse> {
+    const response = await axiosInstance.post<CreateWithdrawalResponse>(
+      getReferralUrl("/withdrawal"),
+      request
     );
 
     return response.data;

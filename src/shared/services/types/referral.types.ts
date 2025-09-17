@@ -42,3 +42,15 @@ export interface ClientListResponse {
   results: Client[]; // массив клиентов
   num_pages: number; // ⚠️ ВАЖНО: вместо next_page — общее число страниц
 }
+
+
+export interface CreateWithdrawalRequest {
+  contact: string;
+  amount: number;
+  comment?: string;
+}
+
+export interface CreateWithdrawalResponse {
+  amount: string;
+  created_at: string;
+}
