@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import styles from './style.module.scss';
+import { useReferralAccrualHistory } from 'features/referral-stats/api';
 
 interface Transaction {
     date: string;
@@ -116,16 +117,45 @@ const EnhancedTableHead = (props: EnhancedTableProps) => {
 };
 
 const TransactionHistory = () => {
-    // Данные транзакций
-    const transactions: Transaction[] = [
-        { date: '12.08.24', company: 'ИП Римша С.А.', amount: 27800, bonus: 5580 },
-        { date: '31.03.24', company: 'ИП Ковач Т.В.', amount: 27800, bonus: 5580 },
-        { date: '18.10.23', company: 'ИП Римша С.А.', amount: 27800, bonus: 5580 },
-        { date: '09.08.23', company: 'ИП Ковач Т.В.', amount: -27800, bonus: -5580 },
-    ];
+    // 🟩 Запрашиваем историю начислений для сервиса KIRA
+    const {  data: accrualHistoryData, isLoading } = useReferralAccrualHistory('KIRA', 1, 10);
+
+    // Функция для преобразования ISO-даты в формат DD.MM.YY
+    const formatIsoDate = (isoDate: string): string => {
+        const date = new Date(isoDate);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = String(date.getFullYear()).slice(-2);
+        return `${day}.${month}.${year}`;
+    };
+
+    // Преобразуем данные из API в формат таблицы
+    const transactions: Transaction[] = React.useMemo(() => {
+        if (!accrualHistoryData || !accrualHistoryData.results || accrualHistoryData.results.length === 0) {
+            return [];
+        }
+
+        return accrualHistoryData.results.map(item => {
+            // Приводим строковые значения к числам
+            const amount = parseFloat(item.order_amount);
+            const bonus = parseFloat(item.referral_fee);
+
+            // Формируем имя компании: "ИП Фамилия И.О."
+            const companyName = item.company_name
+                ? `ИП ${item.company_name}`
+                : `ИП ${item.first_name} ${item.last_name?.charAt(0)}.`;
+
+            return {
+                date: formatIsoDate(item.created_at),
+                company: companyName,
+                amount: amount,
+                bonus: bonus,
+            };
+        });
+    }, [accrualHistoryData]);
 
     // Состояние для сортировки
-    const [order, setOrder] = React.useState<'asc' | 'desc'>('asc');
+    const [order, setOrder] = React.useState<'asc' | 'desc'>('desc'); // По умолчанию — по дате (новые сверху)
     const [orderBy, setOrderBy] = React.useState<keyof Transaction>('date');
 
     // Функция для сортировки
@@ -158,6 +188,86 @@ const TransactionHistory = () => {
         return stabilizedThis.map((el) => el[0]);
     }, [transactions, order, orderBy]);
 
+    if (isLoading) {
+        return (
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <Typography className={styles.title} variant="h6">
+                        История поступлений
+                    </Typography>
+                    <Tooltip title="Информация">
+                        <IconButton size="small">
+                            <svg
+                                className={styles.infoIcon}
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                            </svg>
+                        </IconButton>
+                    </Tooltip>
+                </div>
+                <TableContainer className={styles.tableContainer}>
+                    <Table className={styles.table} aria-labelledby="tableTitle">
+                        <EnhancedTableHead
+                            order={order}
+                            orderBy={orderBy}
+                            onRequestSort={handleRequestSort}
+                        />
+                        <TableBody>
+                            <TableRow className={styles.trgap}></TableRow>
+                            <TableRow>
+                                <TableCell colSpan={4} style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
+                                    Загрузка данных...
+                                </TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </div>
+        );
+    }
+
+    if (transactions.length === 0) {
+        return (
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <Typography className={styles.title} variant="h6">
+                        История поступлений
+                    </Typography>
+                    <Tooltip title="Информация">
+                        <IconButton size="small">
+                            <svg
+                                className={styles.infoIcon}
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                            </svg>
+                        </IconButton>
+                    </Tooltip>
+                </div>
+                <TableContainer className={styles.tableContainer}>
+                    <Table className={styles.table} aria-labelledby="tableTitle">
+                        <EnhancedTableHead
+                            order={order}
+                            orderBy={orderBy}
+                            onRequestSort={handleRequestSort}
+                        />
+                        <TableBody>
+                            <TableRow className={styles.trgap}></TableRow>
+                            <TableRow>
+                                <TableCell colSpan={4} style={{ textAlign: 'center', padding: '40px', color: '#888' }}>
+                                    Поступлений пока нет
+                                </TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </div>
+        );
+    }
+
     return (
         <div className={styles.container}>
             {/* Заголовок */}
@@ -187,14 +297,10 @@ const TransactionHistory = () => {
                         onRequestSort={handleRequestSort}
                     />
                     <TableBody>
-                        <TableRow
-                            className={styles.trgap}
-                        ></TableRow>
+                        <TableRow className={styles.trgap}></TableRow>
                         {sortedTransactions.map((transaction, index) => (
                             <React.Fragment key={index}>
-                                <TableRow
-                                    className={styles.trgap}
-                                ></TableRow>
+                                <TableRow className={styles.trgap}></TableRow>
                                 <TableRow
                                     key={index}
                                     className={styles.tr}

@@ -1,40 +1,50 @@
-// ReferalNavBar.tsx
 import { FC, useState } from "react";
-import { useLocation } from "react-router"; // Импорт useLocation
+import { useLocation } from "react-router";
 import { Button } from "shared/ui/form/button";
 import { LinkJSX } from "shared/assets/svg/main/icons";
 import './ReferalNavBar.scss';
 import { Input } from "shared/ui/form/input";
-import { useForm } from "react-hook-form";
+import { useForm } from "react-hook-form"; // 👈 setValue — внутри useForm, не импортится отдельно
 import ClipIcon from "assets/ClipIcon";
+import { useReferralUrl } from "features/profile/api"; // 👈 Ваш кастомный хук
 
 const ReferalNavBar: FC = () => {
-    const location = useLocation(); // Получаем объект location
-    const { control, getValues } = useForm()
+    const location = useLocation();
+    const { control, getValues, setValue } = useForm({
+        defaultValues: {
+            referalLink: "", // начальное значение
+        },
+    });
 
     const [isLinkOpen, setIsLinkOpen] = useState(false);
-    // Функция для проверки, является ли путь активным
-    const isActive = (path: string) => {
-        // Для корневого пути используем точное совпадение
-        if (path === '/') {
-            return location.pathname === '/';
-        }
-        // Для остальных путей проверяем, начинается ли текущий путь с заданного
-        return location.pathname.startsWith(path);
-    };
+
+    // 🟩 Получаем данные из кастомного хука
+    const { referralUrl, isPending, isError } = useReferralUrl(); // 👈 Используем правильные имена полей!
+
+    // 🔁 Подставляем ссылку в форму при её загрузке (только если есть и ещё не установлена)
+    if (referralUrl && !getValues('referalLink')) {
+        setValue('referalLink', referralUrl); // 👈 setValue — из useForm, не импортится!
+    }
 
     const toggleLink = () => {
         setIsLinkOpen(prev => {
             const newValue = !prev;
             if (!newValue) return newValue; // Не копируем, если закрываем
 
-            // Копируем ссылку при открытии
-            const referalLink = getValues('referalLink'); // Предположим, что getValues доступен
+            // ✅ Копируем ссылку из формы (уже заполненной)
+            const referalLink = getValues('referalLink');
             if (referalLink) {
                 navigator.clipboard.writeText(referalLink);
             }
             return newValue;
         });
+    };
+
+    const isActive = (path: string) => {
+        if (path === '/') {
+            return location.pathname === '/';
+        }
+        return location.pathname.startsWith(path);
     };
 
     return (
@@ -50,10 +60,12 @@ const ReferalNavBar: FC = () => {
                         <button
                             className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
                             onClick={toggleLink}
+                            disabled={isPending} // 👈 Используем isPending вместо isLoading
                         >
                             <LinkJSX className={`referal-icon ${isLinkOpen ? 'rotated' : ''}`} />
                             Реферальная ссылка
                         </button>
+
                         {/* Условный рендер блока */}
                         {isLinkOpen && (
                             <div className="referal-nav-bar-link__wrapper">
@@ -66,12 +78,8 @@ const ReferalNavBar: FC = () => {
                                         name="referalLink"
                                         startIcon={<ClipIcon />}
                                         readOnly
-                                        onClick={(e) => {
-                                            const input = e.target as HTMLInputElement;
-                                            navigator.clipboard.writeText(input.value);
-                                            // Можно добавить toast вместо alert
-                                            alert('Ссылка скопирована!');
-                                        }}
+                                        placeholder={isPending ? "Загрузка ссылки..." : ""}
+                                        aria-label="Реферальная ссылка"
                                     />
                                     <span className="referal-nav-bar-link__description">
                                         Зарегистрируйте клиента через эту ссылку и получайте 20% с каждого платежа.
@@ -111,7 +119,7 @@ const ReferalNavBar: FC = () => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default ReferalNavBar;

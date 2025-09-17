@@ -1,18 +1,89 @@
 import * as React from 'react';
 import { PieChart } from '@mui/x-charts/PieChart';
 import styles from './style.module.scss';
+import { useReferralInvolvement } from 'features/referral-stats/api';
 
 const BasicPieChart = () => {
-    // Данные для диаграммы
-    const activeClientsData = [
-        { id: 0, value: 45, label: 'оплаченная подписка', color: 'rgba(31, 189, 84, 1)' },
-        { id: 1, value: 78, label: 'тестовый период', color: 'rgba(138, 125, 231, 1)' },
-        { id: 2, value: 12, label: 'истекающая подписка', color: 'rgba(210, 206, 238, 1)' },
-    ];
+    const {  data: involvement, isLoading } = useReferralInvolvement();
 
-    const totalClientsData = [
-        { id: 0, value: 100, label: 'повторно продлили подписку', color: 'rgba(31, 189, 84, 1)' },
-    ];
+    // Формируем данные для диаграммы на основе реальных данных из API
+    const pieData = React.useMemo(() => {
+        if (!involvement) return [];
+
+        return [
+            {
+                id: 0,
+                value: involvement.day_count || 0,
+                label: 'новых за день',
+                color: 'rgba(31, 189, 84, 1)', // зеленый
+            },
+            {
+                id: 1,
+                value: involvement.week_in_week_count || 0,
+                label: 'новых за неделю',
+                color: 'rgba(138, 125, 231, 1)', // фиолетовый
+            },
+            {
+                id: 2,
+                value: involvement.month_count || 0,
+                label: 'новых за месяц',
+                color: 'rgba(210, 206, 238, 1)', // светло-фиолетовый
+            },
+        ];
+    }, [involvement]);
+
+    const totalUsers = involvement?.total_count || 0;
+
+    if (isLoading) {
+        return (
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <h3 className={styles.title}>Вовлеченность клиентов</h3>
+                </div>
+                <div className={styles.chartContainer}>
+                    <div className={styles.chart}>
+                        <p style={{ textAlign: 'center', padding: '60px', color: '#666' }}>
+                            Загрузка данных...
+                        </p>
+                    </div>
+                </div>
+                <div className={styles.legendList}>
+                    <div className={styles.legend}>
+                        <div className={styles.legendItem}>
+                            <div className={styles.legendColorBox} style={{ backgroundColor: '#ccc' }}></div>
+                            <span>Загрузка...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    // Если нет данных — показываем заглушку
+    if (pieData.every(item => item.value === 0)) {
+        return (
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <h3 className={styles.title}>Вовлеченность клиентов</h3>
+                </div>
+                <div className={styles.chartContainer}>
+                    <div className={styles.chart}>
+                        <p style={{ textAlign: 'center', padding: '60px', color: '#888' }}>
+                            Нет данных о новых пользователях
+                        </p>
+                    </div>
+                </div>
+                <div className={styles.legendList}>
+                    <div className={styles.legend}>
+                        <div className={styles.legendItem}>
+                            <div className={styles.legendColorBox} style={{ backgroundColor: '#ccc' }}></div>
+                            <span>Нет данных</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className={styles.container}>
@@ -21,14 +92,13 @@ const BasicPieChart = () => {
                 <h3 className={styles.title}>Вовлеченность клиентов</h3>
             </div>
 
-            {/* Диаграммы */}
+            {/* Диаграмма */}
             <div className={styles.chartContainer}>
-                {/* Первый график: Активные клиенты */}
                 <div className={styles.chart}>
                     <PieChart
                         series={[
                             {
-                                data: activeClientsData,
+                                data: pieData,
                                 innerRadius: 92,
                                 outerRadius: 110,
                                 paddingAngle: 4,
@@ -50,7 +120,7 @@ const BasicPieChart = () => {
                             dominantBaseline="middle"
                             className={styles.centerTextLarge}
                         >
-                            135
+                            {totalUsers}
                         </text>
                         <text
                             x="50%"
@@ -59,57 +129,7 @@ const BasicPieChart = () => {
                             dominantBaseline="middle"
                             className={styles.centerTextSmall}
                         >
-                            активных
-                        </text>
-                        <text
-                            x="50%"
-                            y="73%"
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            className={styles.centerTextSmall}
-                        >
-                            клиентов
-                        </text>
-                    </PieChart>
-                </div>
-
-                {/* Второй график: Клиенты */}
-                <div className={styles.chart}>
-                    <PieChart
-                        height={300}
-                        series={[
-                            {
-                                data: totalClientsData,
-                                innerRadius: 92,
-                                outerRadius: 110,
-                                paddingAngle: 4,
-                                cornerRadius: 0,
-                                startAngle: 0,
-                                endAngle: 360,
-                                cx: '50%',
-                                cy: '50%',
-                            },
-                        ]}
-                        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                        hideLegend={true}
-                    >
-                        <text
-                            x="50%"
-                            y="50%"
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            className={styles.centerTextLarge}
-                        >
-                            100%
-                        </text>
-                        <text
-                            x="50%"
-                            y="65%"
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            className={styles.centerTextSmall}
-                        >
-                            клиенты
+                            всего клиентов
                         </text>
                     </PieChart>
                 </div>
@@ -118,24 +138,13 @@ const BasicPieChart = () => {
             {/* Легенда */}
             <div className={styles.legendList}>
                 <div className={styles.legend}>
-                    {activeClientsData.map((item) => (
+                    {pieData.map((item) => (
                         <div key={item.id} className={styles.legendItem}>
                             <div
                                 className={styles.legendColorBox}
                                 style={{ backgroundColor: item.color }}
                             ></div>
                             <span>{item.value} {item.label}</span>
-                        </div>
-                    ))}
-                </div>
-                <div className={styles.legend}>
-                    {totalClientsData.map((item) => (
-                        <div key={item.id} className={styles.legendItem}>
-                            <div
-                                className={styles.legendColorBox}
-                                style={{ backgroundColor: item.color }}
-                            ></div>
-                            <span>{item.label}</span>
                         </div>
                     ))}
                 </div>

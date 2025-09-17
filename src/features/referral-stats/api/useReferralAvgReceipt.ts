@@ -10,6 +10,7 @@ export const useReferralAvgReceipt = (
 	count?: number
 ) => {
 	return useQuery<TReferralStats.AvgReceipt>({
+		// @ts-ignore
 		queryFn: () =>
 			ReferralStatsService.getStatsAvgReceipt({
 				service,

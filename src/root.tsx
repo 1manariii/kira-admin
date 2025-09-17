@@ -40,7 +40,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Favicon */}
         <link rel="icon" href="/kira-logo.ico" />
-        <link rel="manifest" href="/manifest.json" />
 
         {/* Yandex Metrika */}
         <script

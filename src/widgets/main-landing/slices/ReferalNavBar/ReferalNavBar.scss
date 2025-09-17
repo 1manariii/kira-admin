@@ -14,6 +14,10 @@
     @media (max-width: 1024px) {
       display: none;
     }
+
+    .input-block input {
+      padding-left: 46px;
+    }
   }
 
   &__content {

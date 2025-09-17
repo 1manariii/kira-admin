@@ -1,41 +1,60 @@
-import { FC } from "react";
+import React from 'react';
+import { Client } from 'shared/services/types/referral.types';
 
+// 👇 Теперь принимаем один пропс — объект Client
+const ClientItemLine: React.FC<{ client: Client }> = ({ client }) => {
+  // Форматируем дату из ISO в DD.MM.YY
+  const formatDate = (isoDate: string): string => {
+    const date = new Date(isoDate);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = String(date.getFullYear()).slice(-2);
+    return `${day}.${month}.${year}`;
+  };
 
-interface ClientItemLineProps {
-    id: number;
-    name: string;
-    dateReg: string;
-    dateBuy: string;
-    status: string;
-    tariff: string;
-}
+  // Определяем статус: демо или оплаченный
+  const statusText = client.subscription.is_demo ? 'Демо' : 'Оплачен';
 
-const ClientItemLine: FC<ClientItemLineProps> = ({ id, name, dateReg, dateBuy, status, tariff }) => {
-    return (
-        <div className="clients__list-line-item">
-            <div className="clients__list-line-item__id">
-                {id}
-            </div>
-            <div className="clients__list-line-item__name">
-                {name}
-            </div>
-            <div className="clients__list-line-item__datereg">
-                {dateReg}
-            </div>
-            <div className="clients__list-line-item__datebuy">
-                {dateBuy}
-            </div>
-            <div className="clients__list-line-item__status">
-                {status}
-            </div>
-            <div className="clients__list-line-item__status">
-                {tariff}
-            </div>
-            <div className="clients__list-line-item__actions">
-                
-            </div>
-        </div>
-    )
-}
+  return (
+    <div className="clients__list-line-item">
+      {/* ID клиента */}
+      <div className="clients__list-line-item__id">
+        {client.user_id}
+      </div>
+
+      {/* Название компании / имя */}
+      <div className="clients__list-line-item__name">
+        {client.company_name || `${client.first_name} ${client.last_name}`}
+      </div>
+
+      {/* Дата регистрации (можно использовать created_at, если будет в API) */}
+      {/* Пока используем дату начала подписки как fallback */}
+      <div className="clients__list-line-item__datereg">
+        {formatDate(client.subscription.expired_at)}
+      </div>
+
+      {/* Дата окончания подписки */}
+      <div className="clients__list-line-item__datebuy">
+        {formatDate(client.subscription.expired_at)}
+      </div>
+
+      {/* Статус (Демо / Оплачен) */}
+      <div className="clients__list-line-item__status">
+        {statusText}
+      </div>
+
+      {/* Тариф */}
+      <div className="clients__list-line-item__tariff">
+        {client.subscription.tariff}
+      </div>
+
+      {/* Действия (например, кнопка "Подробнее" или "Редактировать") */}
+      <div className="clients__list-line-item__actions">
+        {/* Здесь можно добавить иконку или кнопку, например: */}
+        <button className="action-btn">Подробнее</button>
+      </div>
+    </div>
+  );
+};
 
 export default ClientItemLine;

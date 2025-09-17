@@ -9,15 +9,16 @@ export const useReferralTurnover = (
 	interval?: string,
 	count?: number
 ) => {
-	return useQuery<TReferralStats.Turnover>({
-		queryFn: () =>
-			ReferralStatsService.getStatsTurnover({
+	return useQuery<TReferralStats.Turnover, Error, TReferralStats.Turnover>({
+		queryFn: async (): Promise<TReferralStats.Turnover> => { // 👈 Явно указываем тип возврата
+			return ReferralStatsService.getStatsTurnover({
 				service,
 				start_date,
 				end_date,
 				interval,
 				count,
-			}),
+			});
+		},
 		queryKey: [
 			'referral',
 			'turnover',
@@ -27,7 +28,7 @@ export const useReferralTurnover = (
 			interval,
 			count,
 		],
-		select: (turnover) => turnover,
+		select: (turnover) => turnover, // Можно оставить — это просто возврат без изменений
 		retry: 0,
 		enabled: !!service, // Не запускать, если service не передан
 	});
