@@ -63,7 +63,21 @@ const ClientsLanding = () => {
                     {isLoading ? (
                         <div className="clients__loading">Загрузка...</div>
                     ) : isError ? (
-                        <div className="clients__error">Ошибка загрузки клиентов</div>
+                        <div className="emptyproducts-container">
+                            <div className='emptyproducts-header'>
+                                <div className="emptyproducts-icon">!</div>
+                                <p className="emptyproducts-title">Окак</p>
+                            </div>
+                            <div className="emptyproducts-content">
+                                <p className="emptyproducts-text">
+                                    К сожалению, мы не нашли у вас клиентов
+                                </p>
+                                {/* <ol className="emptyproducts-list">
+                                    <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
+                                    <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
+                                </ol> */}
+                            </div>
+                        </div>
                     ) : clients.length === 0 ? (
                         <div className="clients__empty">Клиенты не найдены</div>
                     ) : viewToggle === 'grid' ? (
