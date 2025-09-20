@@ -79,7 +79,21 @@ const ClientsLanding = () => {
                             </div>
                         </div>
                     ) : clients.length === 0 ? (
-                        <div className="clients__empty">Клиенты не найдены</div>
+                        <div className="emptyproducts-container">
+                            <div className='emptyproducts-header'>
+                                <div className="emptyproducts-icon">!</div>
+                                <p className="emptyproducts-title">Окак</p>
+                            </div>
+                            <div className="emptyproducts-content">
+                                <p className="emptyproducts-text">
+                                    К сожалению, мы не нашли у вас клиентов
+                                </p>
+                                {/* <ol className="emptyproducts-list">
+                                    <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
+                                    <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
+                                </ol> */}
+                            </div>
+                        </div>
                     ) : viewToggle === 'grid' ? (
                         <div className='clients__list-grid container'>
                             {clients.map(client => (
@@ -96,28 +110,32 @@ const ClientsLanding = () => {
                     )}
 
                     {/* Пагинация */}
-                    <div className='onshow-more__wrapper'>
-                        <div className='onshow-more__body'>
-                            {viewToggle === 'grid' ? (
-                                <ShowMore
-                                    onClick={handleLoadMore}
-                                    currentColor={!!(clientsData && page < clientsData.num_pages)}
-                                    text='Загрузить ещё'
-                                />
-                            ) : (
-                                <>
-                                    <ShowMore
-                                        onClick={handleLoadMore}
-                                        currentColor={!!(clientsData && page < clientsData.num_pages)}
-                                        text='Загрузить ещё'
-                                    />
-                                    <Button className='line-btn' onClick={onClickButton}>
-                                        Добавить клиента
-                                    </Button>
-                                </>
-                            )}
-                        </div>
-                    </div>
+                    {!isError || clients.length > 0 && (
+                        <>
+                            <div className='onshow-more__wrapper'>
+                                <div className='onshow-more__body'>
+                                    {viewToggle === 'grid' ? (
+                                        <ShowMore
+                                            onClick={handleLoadMore}
+                                            currentColor={!!(clientsData && page < clientsData.num_pages)}
+                                            text='Загрузить ещё'
+                                        />
+                                    ) : (
+                                        <>
+                                            <ShowMore
+                                                onClick={handleLoadMore}
+                                                currentColor={!!(clientsData && page < clientsData.num_pages)}
+                                                text='Загрузить ещё'
+                                            />
+                                            <Button className='line-btn' onClick={onClickButton}>
+                                                Добавить клиента
+                                            </Button>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
             </div>
             {!userData && (
