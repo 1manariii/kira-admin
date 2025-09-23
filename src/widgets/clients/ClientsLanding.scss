@@ -400,6 +400,83 @@
       display: flex;
       align-items: center;
 
+      &.search {
+        position: relative;
+
+        .input-with-icons {
+          position: static;
+        }
+        .input-block {
+          min-height: 50px;
+        }
+        .input-block input {
+          padding-left: 0;
+          min-height: auto;
+          padding-right: 0;
+        }
+
+        .search-container {
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          width: 50%;
+          height: 50px;
+        }
+
+        .search-placeholder,
+        .search-input-wrapper {
+          position: absolute;
+          height: 50px;
+          width: fit-content;
+          top: 0;
+          left: 0;
+          right: 0;
+          transition: opacity 0.3s ease, transform 0.3s ease;
+          display: flex;
+          align-items: center;
+        }
+
+        .search-placeholder {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: none;
+        }
+
+        .search-input-wrapper {
+          opacity: 0;
+          transform: translateY(-10px);
+          pointer-events: none;
+        }
+
+        .search-container.active {
+          width: 50%;
+          .search-placeholder {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+
+          .search-input-wrapper {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+          }
+        }
+
+        button {
+          background: transparent;
+          box-shadow: none;
+          height: auto;
+          min-width: auto;
+          width: fit-content;
+          padding: 0 12px;
+
+          &:hover {
+            background-color: transparent;
+          }
+        }
+      }
+
       span {
         font-family: "Montserrat";
         font-weight: 500;

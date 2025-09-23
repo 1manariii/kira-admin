@@ -1,7 +1,82 @@
-import { SearchIcon } from "assets/search-bar-icons/SearchIcon";
-import { Dispatch, FC, SetStateAction, useEffect } from "react";
+import SettingTableIcon from "assets/SettingTableIcon";
+import { Dispatch, FC, SetStateAction, useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
+
+import {
+    Menu,
+    MenuItem,
+    Checkbox,
+    FormControlLabel,
+    ClickAwayListener,
+    Switch,
+    IconButton,
+    styled,
+    SwitchProps,
+} from '@mui/material';
+import SearchIcon from "assets/SearchIcon";
+import { CloseIconJSX } from "shared/assets/svg/common";
+
+const IOSSwitch = styled((props: SwitchProps) => (
+    <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
+))(({ theme }) => ({
+    width: 42,
+    height: 26,
+    padding: 0,
+    '& .MuiSwitch-switchBase': {
+        padding: 0,
+        margin: 2,
+        transitionDuration: '300ms',
+        '&.Mui-checked': {
+            transform: 'translateX(16px)',
+            color: '#fff',
+            '& + .MuiSwitch-track': {
+                backgroundColor: '#65C466',
+                opacity: 1,
+                border: 0,
+                ...theme.applyStyles('dark', {
+                    backgroundColor: '#2ECA45',
+                }),
+            },
+            '&.Mui-disabled + .MuiSwitch-track': {
+                opacity: 0.5,
+            },
+        },
+        '&.Mui-focusVisible .MuiSwitch-thumb': {
+            color: '#33cf4d',
+            border: '6px solid #fff',
+        },
+        '&.Mui-disabled .MuiSwitch-thumb': {
+            color: theme.palette.grey[100],
+            ...theme.applyStyles('dark', {
+                color: theme.palette.grey[600],
+            }),
+        },
+        '&.Mui-disabled + .MuiSwitch-track': {
+            opacity: 0.7,
+            ...theme.applyStyles('dark', {
+                opacity: 0.3,
+            }),
+        },
+    },
+    '& .MuiSwitch-thumb': {
+        boxSizing: 'border-box',
+        width: 22,
+        height: 22,
+    },
+    '& .MuiSwitch-track': {
+        borderRadius: 26 / 2,
+        backgroundColor: '#E9E9EA',
+        opacity: 1,
+        transition: theme.transitions.create(['background-color'], {
+            duration: 500,
+        }),
+        ...theme.applyStyles('dark', {
+            backgroundColor: '#39393D',
+        }),
+    },
+}));
 
 interface IProps {
     toggleViewListLine: (isLine?: boolean) => void;
@@ -21,11 +96,73 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
         },
     });
 
+    const [isSearchMode, setIsSearchMode] = useState(false);
+    const [searchValue, setSearchValue] = useState('');
+
+    const handleSearchIconClick = () => {
+        setIsSearchMode(prevState => !prevState);
+    };
+
+    const handleBlur = () => {
+        if (!searchValue.trim()) {
+            setIsSearchMode(false);
+        }
+    };
+
+    const handleKeyDown = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            // Можно отправить поиск или просто закрыть
+            setIsSearchMode(false);
+        } else if (e.key === 'Escape') {
+            setSearchValue('');
+            setIsSearchMode(false);
+        }
+    };
+
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const open = Boolean(anchorEl);
+
+    const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+        setAnchorEl(null);
+    };
+
+    // Состояние для выбранных фильтров
+    const [filters, setFilters] = useState({
+        paid: true,
+        paid_expiring: true,
+        paid_ended: true,
+        trial: true,
+        trial_expiring: true,
+        trial_ended: true,
+    });
+
+    const handleToggle = (key: keyof typeof filters) => {
+        setFilters(prev => ({
+            ...prev,
+            [key]: !prev[key],
+        }));
+    };
     // Следим за значением поля в форме
     const formSearchValue = useWatch({
         control,
         name: 'search',
     });
+
+    const getStatusLabel = (key: string) => {
+        const labels: Record<string, string> = {
+            paid: 'Оплаченный период',
+            paid_expiring: 'Оплаченный период завершается',
+            paid_ended: 'Оплаченный период завершён',
+            trial: 'Пробный период',
+            trial_expiring: 'Пробный период завершается',
+            trial_ended: 'Пробный период завершён',
+        };
+        return labels[key] || key;
+    };
 
     // Синхронизируем внешний search → в форму (например, при сбросе фильтров)
     useEffect(() => {
@@ -45,8 +182,77 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
                         <div className="filter-clients__grid-item">
                             <span>№</span>
                         </div>
-                        <div className="filter-clients__grid-item">
-                            <span>Компания</span>
+                        <div className="filter-clients__grid-item search">
+                            <div className={`search-container ${isSearchMode ? 'active' : ''}`}>
+                                {/* Placeholder: "Компания" */}
+                                <div className="search-placeholder">
+                                    <span>Компания</span>
+                                </div>
+
+                                {/* Input field */}
+                                <div className="search-input-wrapper">
+                                    <Input
+                                        control={control}
+                                        name="search"
+                                        placeholder="Поиск по компании..."
+                                        autoFocus
+                                        startIcon={
+                                            <SearchIcon />
+                                        }
+                                        onBlur={handleBlur}
+                                        onKeyDown={handleKeyDown}
+                                    />
+                                </div>
+                            </div>
+
+                            <Button onClick={handleOpen}><SettingTableIcon /></Button>
+                            <Button onClick={handleSearchIconClick}>
+                                {isSearchMode ? (
+                                    <CloseIconJSX />
+                                ) : (
+                                    <SearchIcon />
+                                )}</Button>
+
+                            {/* Menu остается на месте */}
+                            <Menu
+                                anchorEl={anchorEl}
+                                open={open}
+                                onClose={handleClose}
+                                PaperProps={{
+                                    elevation: 3,
+                                    sx: {
+                                        mt: 1,
+                                        minWidth: 250,
+                                        p: 1,
+                                        borderRadius: '8px'
+                                    },
+                                }}
+                                transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                                anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                            >
+                                <ClickAwayListener onClickAway={handleClose}>
+                                    <div>
+                                        {Object.entries(filters).map(([key, value]) => (
+                                            <MenuItem key={key} sx={{ pl: 1 }}>
+                                                <FormControlLabel
+                                                    control={
+                                                        <IOSSwitch
+                                                            checked={value}
+                                                            onChange={() => handleToggle(key as keyof typeof filters)}
+                                                            size="small"
+                                                            sx={{
+                                                                mr: '10px',
+                                                            }}
+                                                        />
+                                                    }
+                                                    label={getStatusLabel(key)}
+                                                    sx={{ width: '100%', margin: 0 }}
+                                                />
+                                            </MenuItem>
+                                        ))}
+                                    </div>
+                                </ClickAwayListener>
+                            </Menu>
                         </div>
                         <div className="filter-clients__grid-item">
                             <span>
