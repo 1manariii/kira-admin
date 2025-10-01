@@ -11,15 +11,17 @@ import { useAlertMessage } from "shared/hooks";
 import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
 import { CreateWithdrawalRequest } from "shared/services/types/referral.types";
 import Popup from "reactjs-popup";
+import { useReferralSummary } from "features/referral-stats/api";
 
 const ReferalNavBar: FC = () => {
     const location = useLocation();
     const [countClients, setCountClients] = useState(0)
     const { control, getValues, setValue } = useForm({
         defaultValues: {
-            referalLink: "", 
+            referalLink: "",
         },
     });
+    const { data: summary, isLoading } = useReferralSummary();
     const [isWithdrawalOpen, setIsWithdrawalOpen] = useState(false);
     const { addAlertMessage } = useAlertMessage();
     const { mutate: createWithdrawal, isPending: isWithdrawalPending } = useCreateWithdrawal({
@@ -37,13 +39,13 @@ const ReferalNavBar: FC = () => {
     const { referralUrl, isPending, isError } = useReferralUrl();
 
     if (referralUrl && !getValues('referalLink')) {
-        setValue('referalLink', referralUrl); 
+        setValue('referalLink', referralUrl);
     }
 
     const toggleLink = () => {
         setIsLinkOpen(prev => {
             const newValue = !prev;
-            if (!newValue) return newValue; 
+            if (!newValue) return newValue;
 
             const referalLink = getValues('referalLink');
             if (referalLink) {
@@ -65,7 +67,7 @@ const ReferalNavBar: FC = () => {
             <div className="referal-nav-bar__content container">
                 <div className="referal-nav-bar__item">
                     <span>
-                        Баланс: <strong>18 575</strong> RUB
+                        Баланс: <strong>{summary?.balance}</strong> RUB
                     </span>
                 </div>
                 <ul className="referal-nav-bar__list">
@@ -73,7 +75,7 @@ const ReferalNavBar: FC = () => {
                         <button
                             className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
                             onClick={toggleLink}
-                            disabled={isPending} 
+                            disabled={isPending}
                         >
                             <LinkJSX className={`referal-icon ${isLinkOpen ? 'rotated' : ''}`} />
                             Реферальная ссылка

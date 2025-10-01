@@ -29,6 +29,8 @@ const ClientsLanding = () => {
         search.trim() ? search : undefined
     );
 
+    console.log('clientsData', clientsData)
+
     const toggleViewListLine = (isLine?: boolean) => {
         setViewToggle(isLine ? 'line' : 'grid');
     };

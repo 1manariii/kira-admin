@@ -118,8 +118,7 @@ const EnhancedTableHead = (props: EnhancedTableProps) => {
 
 const TransactionHistory = () => {
     // 🟩 Запрашиваем историю начислений для сервиса KIRA
-    const {  data: accrualHistoryData, isLoading } = useReferralAccrualHistory('KIRA', 1, 10);
-
+    const { data: accrualHistoryData, isLoading } = useReferralAccrualHistory('KIRA', 1, 10);
     // Функция для преобразования ISO-даты в формат DD.MM.YY
     const formatIsoDate = (isoDate: string): string => {
         const date = new Date(isoDate);
@@ -137,13 +136,12 @@ const TransactionHistory = () => {
 
         return accrualHistoryData.results.map(item => {
             // Приводим строковые значения к числам
-            const amount = parseFloat(item.order_amount);
-            const bonus = parseFloat(item.referral_fee);
-
-            // Формируем имя компании: "ИП Фамилия И.О."
-            const companyName = item.company_name
-                ? `ИП ${item.company_name}`
-                : `ИП ${item.first_name} ${item.last_name?.charAt(0)}.`;
+            const amount = parseFloat(item.order_amount) || 0;
+            const bonus = parseFloat(item.referrer_fee) || 0;
+            const isCorporate = !!item.company_name;
+            const companyName = isCorporate
+                ? item.company_name
+                : `${item.last_name || ''} ${item.first_name ? item.first_name[0] + '.' : ''}`;
 
             return {
                 date: formatIsoDate(item.created_at),

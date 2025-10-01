@@ -31,10 +31,10 @@ export namespace TReferralStats {
 
   // 📌 Статистика вовлечённости — не по датам, а агрегированная
   export interface Involvement {
-    total_count: number; // Всего пользователей
-    week_in_week_count: number; // Новых за неделю
-    day_count: number; // Новых за день
-    month_count: number; // Новых за месяц
+    total_count: number;
+    demo_count: number; // демо-доступ
+    ends_in_week_count: number; // заканчиваются через неделю
+    paid_count: number; // оплаченные
   }
   interface ConversionRateByDate {
     date: string;
@@ -63,7 +63,7 @@ export namespace TReferralStats {
     last_name: string;
     company_name: string;
     order_amount: string; // Сумма заказа
-    referral_fee: string; // Реферальный доход
+    referrer_fee: string; // Реферальный доход
     created_at: string; // Дата создания в ISO
   }
 

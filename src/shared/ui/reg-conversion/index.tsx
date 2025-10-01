@@ -4,55 +4,57 @@ import styles from './style.module.scss';
 import { useReferralConversionRate } from 'features/referral-stats/api';
 
 const RegistrationConversion = () => {
-    // Список месяцев, которые мы отображаем (как в вашем макете)
-    const months = ['январь', 'март', 'май', 'июль', 'сентябрь', 'ноябрь'];
+    const last6Months = React.useMemo(() => {
+        const now = new Date();
+        const months = [];
+        for (let i = 5; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            months.push(d);
+        }
+        return months;
+    }, []);
 
-    // Доступные года для выбора
-    const years = [2022, 2023, 2024];
-    const [selectedYear, setSelectedYear] = React.useState(2024);
-
-    // 🟩 Запрашиваем данные конверсии за выбранный год
-    const startDate = `${selectedYear}-01-01`;
-    const endDate = `${selectedYear}-12-31`;
-
-    const { data: conversionRateData, isLoading } = useReferralConversionRate(
-        startDate,
-        endDate,
-        '1 month',
-        6 // Ожидаем 6 точек — по одному на каждый месяц
-    );
-
-    // Функция для получения названия месяца по дате
-    const getMonthName = (isoDate: string): string => {
-        const date = new Date(isoDate);
-        const monthsRu = [
+    // Форматируем для отображения: "сентябрь", "октябрь" и т.д.
+    const monthLabels = React.useMemo(() => {
+        const ruMonths = [
             'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
             'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
         ];
-        return monthsRu[date.getMonth()];
-    };
+        return last6Months.map(d => ruMonths[d.getMonth()]);
+    }, [last6Months]);
 
-    // 💡 Преобразуем сырые данные API в массив значений для наших 6 месяцев
+    // Диапазон дат для API: с первого дня 6 месяцев назад по сегодня
+    const startDate = last6Months[0]; // самый ранний месяц
+    const endDate = new Date();       // сегодня
+
+    const { data: conversionRateData, isLoading } = useReferralConversionRate(
+        startDate.toISOString().split('T')[0], // YYYY-MM-DD
+        endDate.toISOString().split('T')[0],
+        '1 month',
+        6 // ожидаем 6 записей
+    );
+
+    // Преобразуем данные в массив для графика (по порядку last6Months)
     const registrationData = React.useMemo(() => {
         if (!conversionRateData || conversionRateData.length === 0) {
-            return Array(6).fill(0); // Заполняем нулями, если данных нет
+            return Array(6).fill(0);
         }
 
-        // Создаём карту: месяц → количество
-        const monthMap = new Map<string, number>();
+        // Создаём мапу: "YYYY-MM" → count
+        const dataMap = new Map<string, number>();
         conversionRateData.forEach(item => {
-            const month = getMonthName(item.date);
-            if (months.includes(month)) {
-                monthMap.set(month, (monthMap.get(month) || 0) + item.count);
-            }
+            const key = item.date.substring(0, 7); // "2024-09"
+            dataMap.set(key, item.count);
         });
 
-        // Возвращаем массив в строгом порядке месяцев
-        return months.map(month => monthMap.get(month) || 0);
-    }, [conversionRateData]);
+        // Генерируем значения в порядке last6Months
+        return last6Months.map(date => {
+            const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+            return dataMap.get(key) || 0;
+        });
+    }, [conversionRateData, last6Months]);
 
-    // Общее количество регистраций
-    const totalRegistrations = registrationData.reduce((sum, value) => sum + value, 0);
+    const totalRegistrations = registrationData.reduce((sum, val) => sum + val, 0);
 
     if (isLoading) {
         return (
@@ -64,16 +66,13 @@ const RegistrationConversion = () => {
                             <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-2-7l-5 5-5-5" />
                         </svg>
                         <select
-                            value={selectedYear}
-                            onChange={(e) => setSelectedYear(Number(e.target.value))}
+                            value={2025}
                             className={styles.select}
                             disabled
                         >
-                            {years.map(year => (
-                                <option key={year} value={year}>
-                                    {year}
-                                </option>
-                            ))}
+                            <option key={2025} value={2025}>
+                                2025
+                            </option>
                         </select>
                     </div>
                 </div>
@@ -96,15 +95,13 @@ const RegistrationConversion = () => {
                         <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-2-7l-5 5-5-5" />
                     </svg>
                     <select
-                        value={selectedYear}
-                        onChange={(e) => setSelectedYear(Number(e.target.value))}
+                        value={2025}
                         className={styles.select}
+                        disabled
                     >
-                        {years.map(year => (
-                            <option key={year} value={year}>
-                                {year}
-                            </option>
-                        ))}
+                        <option key={2025} value={2025}>
+                            2025
+                        </option>
                     </select>
                 </div>
             </div>
@@ -115,7 +112,7 @@ const RegistrationConversion = () => {
                     hideLegend={true}
                     height={400}
                     xAxis={[{
-                        data: months,
+                        data: monthLabels,
                         scaleType: 'band',
                         tickLabelStyle: {
                             fontSize: 12,

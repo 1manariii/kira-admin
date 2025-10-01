@@ -46,7 +46,7 @@ const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
           </div>
           <div className="info-col">
             <p className="label">Общая прибыль с клиента:</p>
-            <p className="value">{client.profit} ₽</p>
+            <p className="value">{client.profit || 0} ₽</p>
           </div>
         </div>
       </div>

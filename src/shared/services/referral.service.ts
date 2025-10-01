@@ -45,7 +45,7 @@ const ReferralService = {
     };
 
     const response = await axiosInstance.get<ClientListResponse>(
-      getReferralUrl("/client/list"),
+      getReferralUrl("/client"),
       { params }
     );
 

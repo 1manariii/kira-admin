@@ -4,29 +4,28 @@ import styles from './style.module.scss';
 import { useReferralInvolvement } from 'features/referral-stats/api';
 
 const BasicPieChart = () => {
-    const {  data: involvement, isLoading } = useReferralInvolvement();
+    const { data: involvement, isLoading } = useReferralInvolvement();
 
-    // Формируем данные для диаграммы на основе реальных данных из API
     const pieData = React.useMemo(() => {
         if (!involvement) return [];
 
         return [
             {
                 id: 0,
-                value: involvement.day_count || 0,
-                label: 'новых за день',
+                value: involvement.demo_count || 0,
+                label: 'демо',
                 color: 'rgba(31, 189, 84, 1)', // зеленый
             },
             {
                 id: 1,
-                value: involvement.week_in_week_count || 0,
-                label: 'новых за неделю',
+                value: involvement.ends_in_week_count || 0,
+                label: 'заканчивают через неделю',
                 color: 'rgba(138, 125, 231, 1)', // фиолетовый
             },
             {
                 id: 2,
-                value: involvement.month_count || 0,
-                label: 'новых за месяц',
+                value: involvement.paid_count || 0,
+                label: 'оплачено',
                 color: 'rgba(210, 206, 238, 1)', // светло-фиолетовый
             },
         ];
@@ -68,7 +67,7 @@ const BasicPieChart = () => {
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#888' }}>
+                        <p style={{ textAlign: 'center', padding: '120px 60px', color: '#888' }}>
                             Нет данных о новых пользователях
                         </p>
                     </div>

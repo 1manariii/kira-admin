@@ -56,7 +56,7 @@ const TariffAndDurationSelection = () => {
         { label: 'Индивидуальный', value: tariffData.individual_count, color: '#D6D6D6' },
         { label: 'Корпоративный', value: tariffData.corporate_count, color: '#635EE7' },
         { label: 'Корпоративный поставщик', value: tariffData.supplier_count, color: '#FFC107' },
-        { label: 'Поставщик', value: tariffData.mother_tariff_count, color: '#28A745' }, // Можно заменить на другое значение, если нужно
+        { label: 'Поставщик', value: tariffData.supplier_count, color: '#28A745' },// Можно заменить на другое значение, если нужно
         { label: 'Остальные', value: 0, color: '#FFC107' }, // Остальные — пока 0, можно рассчитать как остаток
     ];
 
