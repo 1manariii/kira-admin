@@ -1,19 +1,21 @@
 html {
   scroll-behavior: smooth;
 
-  // Дополнительно: настройка поведения скролла
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
 }
 
-// Для лучшей поддержки в Safari
 body {
   scroll-behavior: smooth;
 }
 
 [id] {
-  scroll-margin-top: 100px; // Отступ сверху при скролле
+  scroll-margin-top: 80px;
+
+  @media (max-width: 768px) {
+    scroll-margin-top: 60px;
+  }
 }
 
 .info-and-help {
@@ -30,11 +32,26 @@ body {
     display: flex;
     flex-direction: row;
     gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
 
+    // Планшеты
     @media (max-width: 1024px) {
       flex-direction: column;
       align-items: center;
       padding: 0 20px;
+      gap: 20px;
+    }
+
+    // Мобильные устройства
+    @media (max-width: 768px) {
+      padding: 0 16px;
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 0 12px;
+      gap: 12px;
     }
   }
 
@@ -44,13 +61,26 @@ body {
     flex-direction: column;
     gap: 25px;
     margin-top: 50px;
+    flex-shrink: 0;
 
+    // Планшеты
     @media (max-width: 1024px) {
       margin-top: 30px;
       max-width: 100%;
       flex-direction: column-reverse;
       gap: 20px;
       width: 100%;
+    }
+
+    // Мобильные устройства
+    @media (max-width: 768px) {
+      margin-top: 20px;
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      margin-top: 15px;
+      gap: 12px;
     }
 
     &-list {
@@ -62,6 +92,20 @@ body {
       list-style: none;
       position: sticky;
       top: 10%;
+
+      // Мобильные устройства
+      @media (max-width: 1024px) {
+        position: static;
+        width: 100%;
+      }
+
+      @media (max-width: 768px) {
+        gap: 6px;
+      }
+
+      @media (max-width: 480px) {
+        gap: 5px;
+      }
     }
 
     &-item {
@@ -72,6 +116,28 @@ body {
       width: 100%;
       height: auto;
       padding: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 4px 15px 0px rgba(12, 11, 11, 0.08);
+      }
+
+      // Планшеты
+      @media (max-width: 1024px) {
+        padding: 12px;
+      }
+
+      // Мобильные устройства
+      @media (max-width: 768px) {
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 8px;
+        border-radius: 6px;
+      }
 
       a {
         font-family: "Montserrat";
@@ -81,6 +147,29 @@ body {
         line-height: 20px;
         letter-spacing: 0%;
         color: rgba(34, 34, 34, 1);
+        display: block;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: rgba(138, 125, 231, 1);
+        }
+
+        // Планшеты
+        @media (max-width: 1024px) {
+          font-size: 13px;
+          line-height: 18px;
+        }
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 12px;
+          line-height: 16px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 11px;
+          line-height: 14px;
+        }
       }
     }
 
@@ -95,10 +184,27 @@ body {
       display: flex;
       flex-direction: column;
       gap: 20px;
+
+      // Планшеты
       @media (max-width: 1024px) {
         padding: 20px;
         position: static;
+        width: 100%;
       }
+
+      // Мобильные устройства
+      @media (max-width: 768px) {
+        padding: 16px;
+        gap: 16px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 12px;
+        gap: 12px;
+        border-radius: 6px;
+      }
+
       // Общие стили для текста
       %manager-text {
         font-family: "Montserrat";
@@ -113,11 +219,29 @@ body {
           align-items: center;
           justify-content: flex-start;
 
+          // Мобильные устройства
+          @media (max-width: 480px) {
+            gap: 8px;
+          }
+
           img {
             min-width: 56px;
             width: 56px;
             height: 56px;
             border-radius: 50%;
+
+            // Мобильные устройства
+            @media (max-width: 768px) {
+              min-width: 48px;
+              width: 48px;
+              height: 48px;
+            }
+
+            @media (max-width: 480px) {
+              min-width: 40px;
+              width: 40px;
+              height: 40px;
+            }
           }
         }
 
@@ -132,6 +256,17 @@ body {
         font-weight: 600;
         font-size: 16px;
         line-height: 20px;
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 14px;
+          line-height: 18px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 13px;
+          line-height: 16px;
+        }
       }
 
       &-description {
@@ -140,6 +275,17 @@ body {
         font-size: 12px;
         line-height: 16px;
         color: rgba(34, 34, 34, 1);
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 11px;
+          line-height: 14px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 10px;
+          line-height: 12px;
+        }
       }
 
       &-contacts {
@@ -147,10 +293,19 @@ body {
         gap: 12px;
         flex-direction: column;
 
+        // Мобильные устройства
+        @media (max-width: 480px) {
+          gap: 10px;
+        }
+
         &__item {
           display: flex;
           flex-direction: column;
           gap: 4px;
+
+          @media (max-width: 480px) {
+            gap: 3px;
+          }
         }
       }
 
@@ -161,6 +316,23 @@ body {
         font-size: 20px;
         line-height: 24px;
         vertical-align: middle;
+
+        // Планшеты
+        @media (max-width: 1024px) {
+          font-size: 18px;
+          line-height: 22px;
+        }
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 16px;
+          line-height: 20px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 14px;
+          line-height: 18px;
+        }
       }
 
       &-subphone,
@@ -171,6 +343,17 @@ body {
         line-height: 15px;
         letter-spacing: 0%;
         color: rgba(151, 151, 151, 1);
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 10px;
+          line-height: 13px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 9px;
+          line-height: 12px;
+        }
       }
     }
   }
@@ -185,12 +368,46 @@ body {
     display: flex;
     flex-direction: column;
     color: rgba(34, 34, 34, 1);
+    flex: 1;
+
+    // Планшеты
     @media (max-width: 1024px) {
       width: 100%;
       background-color: transparent;
       border: none;
       box-shadow: none;
-      padding: 0;
+      padding: 30px 40px;
+    }
+
+    // Мобильные устройства
+    @media (max-width: 768px) {
+      padding: 20px 24px;
+      margin-top: 0;
+    }
+
+    @media (max-width: 480px) {
+      padding: 16px 20px;
+    }
+
+    @media (max-width: 360px) {
+      padding: 12px 16px;
+    }
+
+    &-block {
+      margin-bottom: 60px;
+
+      // Мобильные устройства
+      @media (max-width: 768px) {
+        margin-bottom: 40px;
+      }
+
+      @media (max-width: 480px) {
+        margin-bottom: 30px;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
 
     &-title {
@@ -203,22 +420,46 @@ body {
       text-transform: uppercase;
       margin-bottom: 40px;
 
+      // Планшеты
       @media (max-width: 1024px) {
-        font-size: 14px;
-        line-height: 20px;
-        letter-spacing: 0%;
+        font-size: 22px;
+        line-height: 28px;
+        margin-bottom: 30px;
+      }
+
+      // Мобильные устройства
+      @media (max-width: 768px) {
+        font-size: 18px;
+        line-height: 24px;
         margin-bottom: 20px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 16px;
+        line-height: 20px;
+        margin-bottom: 16px;
       }
     }
 
     &-description {
       position: relative;
       bottom: 30px;
+      font-family: "Montserrat";
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
 
-      @media (max-width: 1024px) {
-        font-size: 10px;
-        line-height: 16px;
+      // Мобильные устройства
+      @media (max-width: 768px) {
+        font-size: 14px;
+        line-height: 20px;
         bottom: 20px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 12px;
+        line-height: 18px;
+        bottom: 15px;
       }
     }
 
@@ -227,6 +468,15 @@ body {
         display: flex;
         flex-direction: column;
         gap: 30px;
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+          gap: 16px;
+        }
       }
 
       &-title {
@@ -241,12 +491,35 @@ body {
         gap: 10px;
         margin-bottom: 15px;
 
+        // Планшеты
         @media (max-width: 1024px) {
-          font-size: 12px;
-          line-height: 18px;
-          margin-bottom: 10px;
+          font-size: 18px;
+          line-height: 24px;
+        }
 
-          svg {
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 16px;
+          line-height: 22px;
+          margin-bottom: 12px;
+          gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 14px;
+          line-height: 20px;
+          margin-bottom: 10px;
+          gap: 6px;
+        }
+
+        svg {
+          // Мобильные устройства
+          @media (max-width: 768px) {
+            width: 24px;
+            height: 24px;
+          }
+
+          @media (max-width: 480px) {
             width: 20px;
             height: 20px;
           }
@@ -262,58 +535,160 @@ body {
         vertical-align: middle;
         margin-bottom: 15px;
 
+        // Планшеты
+        @media (max-width: 1024px) {
+          font-size: 14px;
+          line-height: 22px;
+        }
+
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          font-size: 13px;
+          line-height: 20px;
+          margin-bottom: 12px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 12px;
+          line-height: 18px;
+          margin-bottom: 10px;
+        }
+
         span {
           color: rgba(138, 125, 231, 1);
           font-weight: 600;
-        }
-
-        @media (max-width: 1024px) {
-          font-size: 10px;
-          line-height: 16px;
-          margin-bottom: 10px;
         }
       }
 
       ul {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 8px;
         margin-bottom: 15px;
         margin-left: 18px;
 
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          gap: 6px;
+          margin-bottom: 12px;
+          margin-left: 16px;
+        }
+
+        @media (max-width: 480px) {
+          gap: 4px;
+          margin-bottom: 10px;
+          margin-left: 14px;
+        }
+
         li {
-          gap: 8px;
           position: relative;
+          font-family: "Montserrat";
           font-size: 16px;
+          line-height: 24px;
+
+          // Мобильные устройства
+          @media (max-width: 768px) {
+            font-size: 13px;
+            line-height: 20px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 12px;
+            line-height: 18px;
+          }
+
           span {
             color: rgba(138, 125, 231, 1);
             font-weight: 600;
           }
+
           &::marker {
             font-size: 20px;
             color: rgba(138, 125, 231, 1);
-          }
-        }
 
-        @media (max-width: 1024px) {
-          gap: 3px;
-          margin-bottom: 8px;
+            // Мобильные устройства
+            @media (max-width: 768px) {
+              font-size: 16px;
+            }
 
-          li {
-            font-size: 10px;
-            line-height: 16px;
+            @media (max-width: 480px) {
+              font-size: 14px;
+            }
           }
         }
       }
 
       img {
         margin-bottom: 30px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
-        @media (max-width: 1024px) {
-          width: 100%;
-          margin-bottom: 15px;
+        // Мобильные устройства
+        @media (max-width: 768px) {
+          margin-bottom: 20px;
+          border-radius: 6px;
+        }
+
+        @media (max-width: 480px) {
+          margin-bottom: 16px;
+          border-radius: 4px;
         }
       }
     }
+  }
+}
+
+// Дополнительные адаптивные улучшения
+@media (max-width: 1024px) {
+  .info-and-help__nav-list {
+    order: 2;
+  }
+
+  .info-and-help__nav-manager {
+    order: 1;
+  }
+}
+
+// Очень маленькие экраны
+@media (max-width: 320px) {
+  .info-and-help__body {
+    padding: 0 8px;
+  }
+
+  .info-and-help__content {
+    padding: 10px 12px;
+  }
+
+  .info-and-help__content-title {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .info-and-help__content-step-title {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .info-and-help__content-step p {
+    font-size: 11px;
+    line-height: 16px;
+  }
+}
+
+// Ландшафтная ориентация для мобильных
+@media (max-width: 768px) and (orientation: landscape) {
+  .info-and-help__nav {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .info-and-help__nav-list {
+    flex: 1;
+  }
+
+  .info-and-help__nav-manager {
+    flex: 0 0 200px;
   }
 }

@@ -6,6 +6,19 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   font-family: Montserrat;
   width: 100%;
+  
+  // Адаптив для контейнера
+  @media (max-width: 768px) {
+    border-radius: 8px;
+  }
+  
+  @media (max-width: 480px) {
+    border-radius: 6px;
+  }
+  
+  @media (max-width: 360px) {
+    border-radius: 4px;
+  }
 }
 
 .header {
@@ -17,6 +30,29 @@
   border-top-right-radius: 10px;
   border-bottom: 1px solid #e0e0e0;
   background-color: rgba(229, 235, 242, 1);
+  
+  // Адаптив для хедера
+  @media (max-width: 1024px) {
+    padding: 20px 25px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 18px 20px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 16px 18px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 14px 16px;
+  }
+  
+  @media (max-width: 360px) {
+    padding: 12px 14px;
+  }
 }
 
 .title {
@@ -25,8 +61,139 @@
   font-weight: 500;
   color: #333333;
   line-height: 22px;
+  
+  // Адаптив для заголовка
+  @media (max-width: 1024px) {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 13px;
+    line-height: 16px;
+  }
+  
+  @media (max-width: 360px) {
+    font-size: 12px;
+    line-height: 14px;
+  }
 }
 
 .chartContainer {
   padding: 20px;
+  
+  // Адаптив для контейнера графика
+  @media (max-width: 1024px) {
+    padding: 18px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 14px;
+  }
+  
+  @media (max-width: 520px) {
+    padding: 12px 8px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 10px 6px;
+  }
+  
+  @media (max-width: 360px) {
+    padding: 8px 4px;
+  }
+}
+
+.lineChart {
+  // Основные стили для графика
+  width: 100% !important;
+  
+  // Адаптивная высота графика
+  height: 400px !important;
+  
+  @media (max-width: 1024px) {
+    height: 350px !important;
+  }
+  
+  @media (max-width: 768px) {
+    height: 320px !important;
+  }
+  
+  @media (max-width: 600px) {
+    height: 280px !important;
+  }
+  
+  @media (max-width: 480px) {
+    height: 240px !important;
+  }
+  
+  @media (max-width: 360px) {
+    height: 200px !important;
+  }
+  
+  // Ландшафтная ориентация
+  @media (max-width: 768px) and (orientation: landscape) {
+    height: 260px !important;
+  }
+}
+
+// Стили для состояний загрузки и пустых данных
+.loadingState, .emptyState {
+  text-align: center;
+  color: #666;
+  padding: 40px;
+  font-size: 14px;
+  
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+    font-size: 13px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 25px 16px;
+    font-size: 12px;
+  }
+  
+  @media (max-width: 360px) {
+    padding: 20px 12px;
+    font-size: 11px;
+  }
+}
+
+.emptyState {
+  color: #888;
+  font-style: italic;
+}
+
+// Специфичные стили для очень маленьких экранов
+@media (max-width: 320px) {
+  .container {
+    border-radius: 3px;
+  }
+  
+  .header {
+    padding: 10px 12px;
+  }
+  
+  .title {
+    font-size: 11px;
+    line-height: 13px;
+  }
+  
+  .chartContainer {
+    padding: 6px 3px;
+  }
+  
+  .lineChart {
+    height: 180px !important;
+  }
 }

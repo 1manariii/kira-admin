@@ -4,8 +4,88 @@ import styles from './style.module.scss';
 import { useReferralTariff } from 'features/referral-stats/api';
 
 const TariffAndDurationSelection = () => {
-    // 🟩 Запрашиваем данные тарифов для сервиса KIRA (можно сделать пропсом)
-    const {  data: tariffData, isLoading } = useReferralTariff('KIRA');
+    const { data: tariffData, isLoading } = useReferralTariff('KIRA');
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    // Определяем тип устройства
+    React.useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    // Адаптивные настройки для графиков
+    const getChartSettings = React.useMemo(() => {
+        if (typeof window === 'undefined') {
+            return {
+                height: 300,
+                innerRadius: 92,
+                outerRadius: 110,
+                fontSize: 16
+            };
+        }
+
+        const width = window.innerWidth;
+        
+        if (width < 360) {
+            return {
+                height: 200,
+                innerRadius: 60,
+                outerRadius: 75,
+                fontSize: 11
+            };
+        }
+        
+        if (width < 480) {
+            return {
+                height: 220,
+                innerRadius: 70,
+                outerRadius: 85,
+                fontSize: 12
+            };
+        }
+        
+        if (width < 600) {
+            return {
+                height: 240,
+                innerRadius: 75,
+                outerRadius: 90,
+                fontSize: 13
+            };
+        }
+        
+        if (width < 768) {
+            return {
+                height: 260,
+                innerRadius: 80,
+                outerRadius: 95,
+                fontSize: 15
+            };
+        }
+        
+        if (width < 1024) {
+            return {
+                height: 280,
+                innerRadius: 85,
+                outerRadius: 100,
+                fontSize: 14
+            };
+        }
+        
+        return {
+            height: 300,
+            innerRadius: 92,
+            outerRadius: 110,
+            fontSize: 16
+        };
+    }, []);
+
+    const { height, innerRadius, outerRadius, fontSize } = getChartSettings;
 
     if (isLoading) {
         return (
@@ -15,12 +95,12 @@ const TariffAndDurationSelection = () => {
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#666' }}>
+                        <p className={styles.loadingState}>
                             Загрузка данных...
                         </p>
                     </div>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#666' }}>
+                        <p className={styles.loadingState}>
                             Загрузка данных...
                         </p>
                     </div>
@@ -37,12 +117,12 @@ const TariffAndDurationSelection = () => {
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#888' }}>
+                        <p className={styles.errorState}>
                             Данные недоступны
                         </p>
                     </div>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#888' }}>
+                        <p className={styles.errorState}>
                             Данные недоступны
                         </p>
                     </div>
@@ -51,27 +131,38 @@ const TariffAndDurationSelection = () => {
         );
     }
 
-    // ✅ Формируем данные для "Популярного тарифа"
+    // Формируем данные для "Популярного тарифа"
     const popularTariffItems = [
         { label: 'Индивидуальный', value: tariffData.individual_count, color: '#D6D6D6' },
         { label: 'Корпоративный', value: tariffData.corporate_count, color: '#635EE7' },
         { label: 'Корпоративный поставщик', value: tariffData.supplier_count, color: '#FFC107' },
-        { label: 'Поставщик', value: tariffData.supplier_count, color: '#28A745' },// Можно заменить на другое значение, если нужно
-        { label: 'Остальные', value: 0, color: '#FFC107' }, // Остальные — пока 0, можно рассчитать как остаток
+        { label: 'Поставщик', value: tariffData.supplier_count, color: '#28A745' },
+        { label: 'Остальные', value: 0, color: '#FF5722' },
     ];
 
-    // Сумма всех тарифов
     const totalTariffs = popularTariffItems.reduce((sum, item) => sum + item.value, 0);
 
-    // Преобразуем в проценты
+    // Сокращаем названия для мобильных
+    const getTariffLabel = (label: string) => {
+        if (!isMobile) return label;
+        const shortLabels: { [key: string]: string } = {
+            'Индивидуальный': 'Индивид.',
+            'Корпоративный': 'Корпорат.',
+            'Корпоративный поставщик': 'Корп. постав.',
+            'Поставщик': 'Поставщик',
+            'Остальные': 'Остальные'
+        };
+        return shortLabels[label] || label;
+    };
+
     const popularTariffData = popularTariffItems.map(item => ({
         id: item.label,
         value: totalTariffs > 0 ? (item.value / totalTariffs) * 100 : 0,
-        label: `${item.label} ${totalTariffs > 0 ? Math.round((item.value / totalTariffs) * 100) + '%' : '0%'}`,
+        label: `${getTariffLabel(item.label)} ${totalTariffs > 0 ? Math.round((item.value / totalTariffs) * 100) + '%' : '0%'}`,
         color: item.color,
     }));
 
-    // ✅ Формируем данные для "Оплаченного срока"
+    // Формируем данные для "Оплаченного срока"
     const paidDurationItems = [
         { label: '1 месяц', value: tariffData.one_month_count, color: '#D6D6D6' },
         { label: '3 месяца', value: tariffData.three_month_count, color: '#635EE7' },
@@ -81,10 +172,22 @@ const TariffAndDurationSelection = () => {
 
     const totalDurations = paidDurationItems.reduce((sum, item) => sum + item.value, 0);
 
+    // Сокращаем названия для мобильных
+    const getDurationLabel = (label: string) => {
+        if (!isMobile) return label;
+        const shortLabels: { [key: string]: string } = {
+            '1 месяц': '1 мес.',
+            '3 месяца': '3 мес.',
+            '6 месяцев': '6 мес.',
+            '1 год': '1 год'
+        };
+        return shortLabels[label] || label;
+    };
+
     const paidDurationData = paidDurationItems.map(item => ({
         id: item.label,
         value: totalDurations > 0 ? (item.value / totalDurations) * 100 : 0,
-        label: `${item.label} ${totalDurations > 0 ? Math.round((item.value / totalDurations) * 100) + '%' : '0%'}`,
+        label: `${getDurationLabel(item.label)} ${totalDurations > 0 ? Math.round((item.value / totalDurations) * 100) + '%' : '0%'}`,
         color: item.color,
     }));
 
@@ -101,8 +204,8 @@ const TariffAndDurationSelection = () => {
                         series={[
                             {
                                 data: popularTariffData,
-                                innerRadius: 92,
-                                outerRadius: 110,
+                                innerRadius: innerRadius,
+                                outerRadius: outerRadius,
                                 paddingAngle: 2,
                                 cornerRadius: 0,
                                 startAngle: 0,
@@ -111,9 +214,14 @@ const TariffAndDurationSelection = () => {
                                 cy: '50%',
                             },
                         ]}
-                        height={300}
+                        height={height}
                         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                         hideLegend={true}
+                        sx={{
+                            '& .MuiChartsWrapper-root': {
+                                width: 'min-content !important'
+                            }
+                        }}
                     >
                         <text
                             x="50%"
@@ -121,6 +229,7 @@ const TariffAndDurationSelection = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.donutLabel}
+                            style={{ fontSize: fontSize }}
                         >
                             ПОПУЛЯРНЫЙ
                         </text>
@@ -130,6 +239,7 @@ const TariffAndDurationSelection = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.donutLabel}
+                            style={{ fontSize: fontSize }}
                         >
                             ТАРИФ
                         </text>
@@ -154,8 +264,8 @@ const TariffAndDurationSelection = () => {
                         series={[
                             {
                                 data: paidDurationData,
-                                innerRadius: 92,
-                                outerRadius: 110,
+                                innerRadius: innerRadius,
+                                outerRadius: outerRadius,
                                 paddingAngle: 4,
                                 cornerRadius: 0,
                                 startAngle: 0,
@@ -164,9 +274,14 @@ const TariffAndDurationSelection = () => {
                                 cy: '50%',
                             },
                         ]}
-                        height={300}
+                        height={height}
                         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                         hideLegend={true}
+                        sx={{
+                            '& .MuiChartsWrapper-root': {
+                                width: 'min-content !important'
+                            }
+                        }}
                     >
                         <text
                             x="50%"
@@ -174,6 +289,7 @@ const TariffAndDurationSelection = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.donutLabel}
+                            style={{ fontSize: fontSize }}
                         >
                             ОПЛАЧЕННЫЙ
                         </text>
@@ -183,6 +299,7 @@ const TariffAndDurationSelection = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.donutLabel}
+                            style={{ fontSize: fontSize }}
                         >
                             СРОК
                         </text>

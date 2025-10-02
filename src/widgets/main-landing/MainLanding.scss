@@ -1,27 +1,39 @@
 .main-landing {
-  &__wrapper {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &__body {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
   &__charts {
     display: grid;
     width: 100%;
-    margin: 0 auto;
-    max-width: 1660px;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-    gap: 20px; /* или любой другой отступ между элементами */
     margin: 80px auto;
+    max-width: 1660px;
+    padding: 0 20px;
+    
+    // Автоматическая адаптивная сетка
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+    gap: 20px;
 
-    @media (max-width: 1440px) {
-      grid-template-columns: 1fr;
+    // Адаптация для разных экранов
+    @media (max-width: 1439px) {
       max-width: 1380px;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    }
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 16px;
+      margin: 60px auto;
+      padding: 0 16px;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 50px auto;
+      padding: 0 16px;
+    }
+
+    @media (max-width: 480px) {
+      gap: 12px;
+      margin: 30px auto;
+      padding: 0 12px;
     }
   }
 }

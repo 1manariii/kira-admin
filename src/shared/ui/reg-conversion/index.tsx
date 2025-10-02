@@ -14,40 +14,55 @@ const RegistrationConversion = () => {
         return months;
     }, []);
 
-    // Форматируем для отображения: "сентябрь", "октябрь" и т.д.
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    // Определяем тип устройства
+    React.useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    // Форматируем для отображения с учетом адаптива
     const monthLabels = React.useMemo(() => {
-        const ruMonths = [
+        const ruMonths = isMobile ? [
+            'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+            'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+        ] : [
             'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
             'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
         ];
         return last6Months.map(d => ruMonths[d.getMonth()]);
-    }, [last6Months]);
+    }, [last6Months, isMobile]);
 
-    // Диапазон дат для API: с первого дня 6 месяцев назад по сегодня
-    const startDate = last6Months[0]; // самый ранний месяц
-    const endDate = new Date();       // сегодня
+    // Диапазон дат для API
+    const startDate = last6Months[0];
+    const endDate = new Date();
 
     const { data: conversionRateData, isLoading } = useReferralConversionRate(
-        startDate.toISOString().split('T')[0], // YYYY-MM-DD
+        startDate.toISOString().split('T')[0],
         endDate.toISOString().split('T')[0],
         '1 month',
-        6 // ожидаем 6 записей
+        6
     );
 
-    // Преобразуем данные в массив для графика (по порядку last6Months)
+    // Преобразуем данные в массив для графика
     const registrationData = React.useMemo(() => {
         if (!conversionRateData || conversionRateData.length === 0) {
             return Array(6).fill(0);
         }
 
-        // Создаём мапу: "YYYY-MM" → count
         const dataMap = new Map<string, number>();
         conversionRateData.forEach(item => {
-            const key = item.date.substring(0, 7); // "2024-09"
+            const key = item.date.substring(0, 7);
             dataMap.set(key, item.count);
         });
 
-        // Генерируем значения в порядке last6Months
         return last6Months.map(date => {
             const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
             return dataMap.get(key) || 0;
@@ -55,6 +70,67 @@ const RegistrationConversion = () => {
     }, [conversionRateData, last6Months]);
 
     const totalRegistrations = registrationData.reduce((sum, val) => sum + val, 0);
+
+    // Адаптивные настройки для графика
+    const getChartSettings = React.useMemo(() => {
+        if (typeof window === 'undefined') {
+            return {
+                height: 400,
+                fontSize: 12,
+                margin: { top: 20, right: 20, bottom: 40, left: 40 }
+            };
+        }
+
+        const width = window.innerWidth;
+        
+        if (width < 360) {
+            return {
+                height: 220,
+                fontSize: 9,
+                margin: { top: 15, right: 5, bottom: 30, left: 35 }
+            };
+        }
+        
+        if (width < 480) {
+            return {
+                height: 260,
+                fontSize: 10,
+                margin: { top: 15, right: 8, bottom: 35, left: 38 }
+            };
+        }
+        
+        if (width < 600) {
+            return {
+                height: 300,
+                fontSize: 11,
+                margin: { top: 18, right: 12, bottom: 38, left: 40 }
+            };
+        }
+        
+        if (width < 768) {
+            return {
+                height: 340,
+                fontSize: 11,
+                margin: { top: 20, right: 15, bottom: 40, left: 42 }
+            };
+        }
+        
+        if (width < 1024) {
+            return {
+                height: 380,
+                fontSize: 12,
+                margin: { top: 20, right: 18, bottom: 40, left: 45 }
+            };
+        }
+        
+        return {
+            height: 400,
+            fontSize: 12,
+            margin: { top: 20, right: 20, bottom: 40, left: 50 }
+        };
+    }, []);
+
+    const { height, fontSize, margin } = getChartSettings;
 
     if (isLoading) {
         return (
@@ -77,7 +153,7 @@ const RegistrationConversion = () => {
                     </div>
                 </div>
                 <div className={styles.chartContainer}>
-                    <p style={{ textAlign: 'center', padding: '60px', color: '#666' }}>
+                    <p className={styles.loadingState}>
                         Загрузка данных...
                     </p>
                 </div>
@@ -87,7 +163,6 @@ const RegistrationConversion = () => {
 
     return (
         <div className={styles.container}>
-            {/* Заголовок */}
             <div className={styles.header}>
                 <h3 className={styles.title}>Конверсия по количеству регистраций</h3>
                 <div className={styles.yearSelector}>
@@ -106,23 +181,26 @@ const RegistrationConversion = () => {
                 </div>
             </div>
 
-            {/* Диаграмма */}
             <div className={styles.chartContainer}>
                 <BarChart
                     hideLegend={true}
-                    height={400}
+                    height={height}
                     xAxis={[{
                         data: monthLabels,
                         scaleType: 'band',
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
                         },
                     }]}
                     yAxis={[{
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
+                        },
+                        label: 'Количество регистраций',
+                        labelStyle: {
+                            fontSize: fontSize,
                         },
                     }]}
                     series={[
@@ -132,12 +210,23 @@ const RegistrationConversion = () => {
                             color: '#635EE7',
                         },
                     ]}
-                    margin={{ top: 20, right: 20, bottom: 40, left: 40 }}
+                    margin={margin}
+                    sx={{
+                        '& .MuiChartsWrapper-root': {
+                            width: 'min-content !important'
+                        },
+                        '& .MuiChartsAxis-tickLabel': {
+                            fontSize: `${fontSize}px !important`,
+                        },
+                        '& .MuiChartsAxis-label': {
+                            fontSize: `${fontSize}px !important`,
+                        }
+                    }}
+                    className={styles.chartWrapper}
                 />
 
-                {/* Общее количество регистраций */}
                 <div className={styles.totalRegistrations}>
-                    Всего регистраций: <strong>{totalRegistrations}</strong>
+                    Всего регистраций: <strong>{totalRegistrations.toLocaleString('ru-RU')}</strong>
                 </div>
             </div>
         </div>

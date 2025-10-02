@@ -1,7 +1,6 @@
 import { FC } from "react";
 import './ReferalStatistics.scss';
 import { useReferralSummary } from "features/referral-stats/api";
-import { data } from "react-router";
 
 const ReferalStatistics: FC = () => {
   const { data: summary, isLoading } = useReferralSummary();
@@ -10,12 +9,37 @@ const ReferalStatistics: FC = () => {
     return (
       <div className="referal-statistics__wrapper">
         <div className="referal-statistics__content container">
-          {/* Лоадер */}
-          <div className="referal-statistics__item">Загрузка...</div>
-          <div className="referal-statistics__item">Загрузка...</div>
-          <div className="referal-statistics__item">Загрузка...</div>
-          <div className="referal-statistics__item">Загрузка...</div>
-          <div className="referal-statistics__item referal-statistics__item--wide">Загрузка...</div>
+          {/* Адаптивный лоадер */}
+          <div className="referal-statistics__item">
+            <span>
+              <strong>Загрузка...</strong>
+            </span>
+            Общий оборот
+          </div>
+          <div className="referal-statistics__item">
+            <span>
+              <strong>Загрузка...</strong>
+            </span>
+            Потенциальный доход
+          </div>
+          <div className="referal-statistics__item">
+            <span>
+              <strong>Загрузка...</strong>
+            </span>
+            Конверсия
+          </div>
+          <div className="referal-statistics__item">
+            <span>
+              <strong>Загрузка...</strong>
+            </span>
+            Баланс
+          </div>
+          <div className="referal-statistics__item referal-statistics__item--wide">
+            <span>
+              <strong>Загрузка...</strong>
+            </span>
+            Выведено
+          </div>
         </div>
       </div>
     );
@@ -25,7 +49,12 @@ const ReferalStatistics: FC = () => {
     return (
       <div className="referal-statistics__wrapper">
         <div className="referal-statistics__content container">
-          <div className="referal-statistics__item">Данные недоступны</div>
+          <div className="referal-statistics__item referal-statistics__item--wide">
+            <span>
+              <strong>Данные недоступны</strong>
+            </span>
+            Обновите страницу или попробуйте позже
+          </div>
         </div>
       </div>
     );
@@ -45,15 +74,14 @@ const ReferalStatistics: FC = () => {
           <span>
             <strong>{summary.potential || 0}</strong> RUB
           </span>
-          Потенциальный доход в феврале
+          Потенциальный доход
         </div>
 
         <div className="referal-statistics__item">
           <span>
-            <strong>{summary.potential || 0}</strong> RUB
+            <strong>{summary.conversion_percent || 0}%</strong>
           </span>
           Конверсия
-          {/* ⚠️ Замечание: в API это потенциал, а не процент. Если нужно показать % — используйте summary.conversion_percent + "%" */}
         </div>
 
         <div className="referal-statistics__item">

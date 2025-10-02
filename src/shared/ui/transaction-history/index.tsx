@@ -116,10 +116,50 @@ const EnhancedTableHead = (props: EnhancedTableProps) => {
     );
 };
 
+// Мобильная карточка для транзакции
+const MobileTransactionCard: React.FC<{ transaction: Transaction; index: number }> = ({ transaction, index }) => {
+    return (
+        <div className={styles.mobileCard} key={index}>
+            <div className={styles.mobileRow}>
+                <span className={styles.mobileLabel}>Дата:</span>
+                <span className={styles.mobileValue}>{transaction.date}</span>
+            </div>
+            <div className={styles.mobileRow}>
+                <span className={styles.mobileLabel}>Компания:</span>
+                <span className={styles.mobileValue}>{transaction.company}</span>
+            </div>
+            <div className={styles.mobileRow}>
+                <span className={styles.mobileLabel}>Сумма:</span>
+                <span className={`${styles.mobileValue} ${styles.mobileAmount} ${transaction.amount > 0 ? styles.positive : styles.negative}`}>
+                    {transaction.amount.toLocaleString('ru-RU')} ₽
+                </span>
+            </div>
+            <div className={styles.mobileRow}>
+                <span className={styles.mobileLabel}>Ваш бонус:</span>
+                <span className={`${styles.mobileValue} ${styles.mobileAmount} ${transaction.bonus > 0 ? styles.positive : styles.negative}`}>
+                    {transaction.bonus.toLocaleString('ru-RU')} ₽
+                </span>
+            </div>
+        </div>
+    );
+};
+
 const TransactionHistory = () => {
-    // 🟩 Запрашиваем историю начислений для сервиса KIRA
     const { data: accrualHistoryData, isLoading } = useReferralAccrualHistory('KIRA', 1, 10);
-    // Функция для преобразования ISO-даты в формат DD.MM.YY
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    // Определяем тип устройства
+    React.useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
     const formatIsoDate = (isoDate: string): string => {
         const date = new Date(isoDate);
         const day = String(date.getDate()).padStart(2, '0');
@@ -128,14 +168,12 @@ const TransactionHistory = () => {
         return `${day}.${month}.${year}`;
     };
 
-    // Преобразуем данные из API в формат таблицы
     const transactions: Transaction[] = React.useMemo(() => {
         if (!accrualHistoryData || !accrualHistoryData.results || accrualHistoryData.results.length === 0) {
             return [];
         }
 
         return accrualHistoryData.results.map(item => {
-            // Приводим строковые значения к числам
             const amount = parseFloat(item.order_amount) || 0;
             const bonus = parseFloat(item.referrer_fee) || 0;
             const isCorporate = !!item.company_name;
@@ -152,18 +190,15 @@ const TransactionHistory = () => {
         });
     }, [accrualHistoryData]);
 
-    // Состояние для сортировки
-    const [order, setOrder] = React.useState<'asc' | 'desc'>('desc'); // По умолчанию — по дате (новые сверху)
+    const [order, setOrder] = React.useState<'asc' | 'desc'>('desc');
     const [orderBy, setOrderBy] = React.useState<keyof Transaction>('date');
 
-    // Функция для сортировки
     const handleRequestSort = (property: keyof Transaction) => {
         const isAsc = orderBy === property && order === 'asc';
         setOrder(isAsc ? 'desc' : 'asc');
         setOrderBy(property);
     };
 
-    // Сортировка данных
     const sortedTransactions = React.useMemo(() => {
         const stabilizedThis = transactions.map((el, index) => [el, index] as [Transaction, number]);
         stabilizedThis.sort((a, b) => {
@@ -186,6 +221,54 @@ const TransactionHistory = () => {
         return stabilizedThis.map((el) => el[0]);
     }, [transactions, order, orderBy]);
 
+    const renderDesktopTable = () => (
+        <Table className={styles.table} aria-labelledby="tableTitle">
+            <EnhancedTableHead
+                order={order}
+                orderBy={orderBy}
+                onRequestSort={handleRequestSort}
+            />
+            <TableBody>
+                <TableRow className={styles.trgap}></TableRow>
+                {sortedTransactions.map((transaction, index) => (
+                    <React.Fragment key={index}>
+                        <TableRow className={styles.trgap}></TableRow>
+                        <TableRow className={styles.tr} hover>
+                            <TableCell className={styles.td}>
+                                {transaction.date}
+                            </TableCell>
+                            <TableCell className={styles.td}>
+                                {transaction.company}
+                            </TableCell>
+                            <TableCell className={styles.td}>
+                                <span className={transaction.amount > 0 ? styles.positiveAmount : styles.negativeAmount}>
+                                    {transaction.amount.toLocaleString('ru-RU')}
+                                </span>
+                            </TableCell>
+                            <TableCell className={styles.td}>
+                                <span className={transaction.bonus > 0 ? styles.positiveAmount : styles.negativeAmount}>
+                                    {transaction.bonus.toLocaleString('ru-RU')}
+                                </span>
+                            </TableCell>
+                        </TableRow>
+                    </React.Fragment>
+                ))}
+            </TableBody>
+        </Table>
+    );
+
+    const renderMobileTable = () => (
+        <div className={styles.mobileTable}>
+            {sortedTransactions.map((transaction, index) => (
+                <MobileTransactionCard 
+                    key={index} 
+                    transaction={transaction} 
+                    index={index} 
+                />
+            ))}
+        </div>
+    );
+
     if (isLoading) {
         return (
             <div className={styles.container}>
@@ -206,21 +289,7 @@ const TransactionHistory = () => {
                     </Tooltip>
                 </div>
                 <TableContainer className={styles.tableContainer}>
-                    <Table className={styles.table} aria-labelledby="tableTitle">
-                        <EnhancedTableHead
-                            order={order}
-                            orderBy={orderBy}
-                            onRequestSort={handleRequestSort}
-                        />
-                        <TableBody>
-                            <TableRow className={styles.trgap}></TableRow>
-                            <TableRow>
-                                <TableCell colSpan={4} style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
-                                    Загрузка данных...
-                                </TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
+                    <p className={styles.loadingState}>Загрузка данных...</p>
                 </TableContainer>
             </div>
         );
@@ -246,21 +315,7 @@ const TransactionHistory = () => {
                     </Tooltip>
                 </div>
                 <TableContainer className={styles.tableContainer}>
-                    <Table className={styles.table} aria-labelledby="tableTitle">
-                        <EnhancedTableHead
-                            order={order}
-                            orderBy={orderBy}
-                            onRequestSort={handleRequestSort}
-                        />
-                        <TableBody>
-                            <TableRow className={styles.trgap}></TableRow>
-                            <TableRow>
-                                <TableCell colSpan={4} style={{ textAlign: 'center', padding: '40px', color: '#888' }}>
-                                    Поступлений пока нет
-                                </TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
+                    <p className={styles.emptyState}>Поступлений пока нет</p>
                 </TableContainer>
             </div>
         );
@@ -268,7 +323,6 @@ const TransactionHistory = () => {
 
     return (
         <div className={styles.container}>
-            {/* Заголовок */}
             <div className={styles.header}>
                 <Typography className={styles.title} variant="h6">
                     История поступлений
@@ -286,45 +340,14 @@ const TransactionHistory = () => {
                 </Tooltip>
             </div>
 
-            {/* Таблица */}
             <TableContainer className={styles.tableContainer}>
-                <Table className={styles.table} aria-labelledby="tableTitle">
-                    <EnhancedTableHead
-                        order={order}
-                        orderBy={orderBy}
-                        onRequestSort={handleRequestSort}
-                    />
-                    <TableBody>
-                        <TableRow className={styles.trgap}></TableRow>
-                        {sortedTransactions.map((transaction, index) => (
-                            <React.Fragment key={index}>
-                                <TableRow className={styles.trgap}></TableRow>
-                                <TableRow
-                                    key={index}
-                                    className={styles.tr}
-                                    hover
-                                >
-                                    <TableCell className={styles.td}>
-                                        {transaction.date}
-                                    </TableCell>
-                                    <TableCell className={styles.td}>
-                                        {transaction.company}
-                                    </TableCell>
-                                    <TableCell className={styles.td}>
-                                        <span className={transaction.amount > 0 ? styles.positiveAmount : styles.negativeAmount}>
-                                            {transaction.amount.toLocaleString('ru-RU')}
-                                        </span>
-                                    </TableCell>
-                                    <TableCell className={styles.td}>
-                                        <span className={transaction.bonus > 0 ? styles.positiveAmount : styles.negativeAmount}>
-                                            {transaction.bonus.toLocaleString('ru-RU')}
-                                        </span>
-                                    </TableCell>
-                                </TableRow>
-                            </React.Fragment>
-                        ))}
-                    </TableBody>
-                </Table>
+                {/* Десктопная версия */}
+                <div className={styles.desktopTable}>
+                    {renderDesktopTable()}
+                </div>
+                
+                {/* Мобильная версия */}
+                {renderMobileTable()}
             </TableContainer>
         </div>
     );

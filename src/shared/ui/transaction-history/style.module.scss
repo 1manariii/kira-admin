@@ -6,6 +6,15 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   font-family: "Roboto", "Helvetica", "Arial", sans-serif;
   width: 100%;
+  
+  // Адаптив для контейнера
+  @media (max-width: 768px) {
+    border-radius: 10px;
+  }
+  
+  @media (max-width: 480px) {
+    border-radius: 8px;
+  }
 }
 
 .header {
@@ -17,6 +26,29 @@
   border-top-right-radius: 10px;
   border-bottom: 1px solid #e0e0e0;
   background-color: rgba(229, 235, 242, 1);
+  
+  // Адаптив для хедера
+  @media (max-width: 1024px) {
+    padding: 20px 25px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 18px 20px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 16px 18px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 14px 16px;
+  }
+  
+  @media (max-width: 360px) {
+    padding: 12px 14px;
+  }
 }
 
 .title {
@@ -25,12 +57,46 @@
   font-weight: 500;
   color: #333333;
   line-height: 22px;
+  
+  // Адаптив для заголовка
+  @media (max-width: 1024px) {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  @media (max-width: 600px) {
+    font-size: 13px;
+    line-height: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 12px;
+    line-height: 14px;
+  }
 }
 
 .infoIcon {
   margin-left: 8px;
   fill: #666666;
   cursor: pointer;
+  width: 18px;
+  height: 18px;
+  
+  // Адаптив для иконки
+  @media (max-width: 768px) {
+    width: 16px;
+    height: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 .actionButton {
@@ -52,11 +118,42 @@
 .tableContainer {
   padding: 20px;
   overflow-x: auto;
+  
+  // Адаптив для контейнера таблицы
+  @media (max-width: 1024px) {
+    padding: 18px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 14px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 12px 8px;
+  }
+  
+  @media (max-width: 360px) {
+    padding: 10px 6px;
+  }
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 600px; // Минимальная ширина для скролла на мобильных
+  
+  // Адаптив для таблицы
+  @media (max-width: 768px) {
+    min-width: 500px;
+  }
+  
+  @media (max-width: 480px) {
+    min-width: 400px;
+  }
 }
 
 .th {
@@ -69,11 +166,36 @@
   background-color: #fafafa;
   position: relative;
   user-select: none;
+  white-space: nowrap;
+  
+  // Адаптив для заголовков
+  @media (max-width: 1024px) {
+    padding: 14px 20px;
+    font-size: 13px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
 }
 
 .sortable {
   cursor: pointer;
   transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 
   &:hover {
     background-color: #f0f0f0;
@@ -84,7 +206,36 @@
   padding: 16px 24px;
   font-size: 14px;
   color: #333333;
-  border-bottom: none; // Убираем нижнюю границу ячейки
+  border-bottom: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  
+  // Адаптив для ячеек
+  @media (max-width: 1024px) {
+    padding: 14px 20px;
+    font-size: 13px;
+    max-width: 150px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 12px 16px;
+    font-size: 12px;
+    max-width: 120px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 10px 12px;
+    font-size: 11px;
+    max-width: 100px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 8px 10px;
+    font-size: 10px;
+    max-width: 80px;
+  }
 }
 
 .positiveAmount {
@@ -100,9 +251,19 @@
 .arrowIcon {
   width: 16px;
   height: 16px;
-  margin-left: 8px;
   fill: #666666;
   transition: transform 0.2s;
+  
+  // Адаптив для иконок сортировки
+  @media (max-width: 768px) {
+    width: 14px;
+    height: 14px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 12px;
+    height: 12px;
+  }
 }
 
 .arrowIconAsc {
@@ -120,7 +281,8 @@
   background: rgba(255, 255, 255, 1);
   border-radius: 5px;
   padding: 0 !important;
-  overflow: hidden; // Обрезаем содержимое строки
+  overflow: hidden;
+  
   &:hover {
     background-color: #f5f5f5;
   }
@@ -128,4 +290,169 @@
 
 .trgap {
   height: 7.5px;
+  
+  // Адаптив для отступов между строками
+  @media (max-width: 768px) {
+    height: 6px;
+  }
+  
+  @media (max-width: 480px) {
+    height: 5px;
+  }
+}
+
+// Стили для состояний загрузки и пустых данных
+.loadingState, .emptyState {
+  text-align: center;
+  color: #666;
+  padding: 40px;
+  font-size: 14px;
+  
+  @media (max-width: 1024px) {
+    padding: 35px 30px;
+    font-size: 13px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+    font-size: 12px;
+  }
+  
+  @media (max-width: 600px) {
+    padding: 25px 15px;
+    font-size: 11px;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 20px 10px;
+    font-size: 10px;
+  }
+}
+
+.emptyState {
+  color: #888;
+  font-style: italic;
+}
+
+// Мобильная версия таблицы
+.mobileTable {
+  display: none;
+  
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
+
+.mobileCard {
+  background: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(246, 246, 246, 1);
+  border-radius: 5px;
+  padding: 16px;
+  margin-bottom: 10px;
+  box-shadow: 0px 2px 10px 0px rgba(12, 11, 11, 0.03);
+}
+
+.mobileRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.mobileLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666666;
+  flex: 0 0 120px;
+}
+
+.mobileValue {
+  font-size: 12px;
+  color: #333333;
+  text-align: right;
+  flex: 1;
+}
+
+.mobileAmount {
+  font-weight: 500;
+  
+  &.positive {
+    color: #2e7d32;
+  }
+  
+  &.negative {
+    color: #d32f2f;
+  }
+}
+
+// Специфичные стили для очень маленьких экранов
+@media (max-width: 320px) {
+  .container {
+    border-radius: 6px;
+  }
+  
+  .header {
+    padding: 10px 12px;
+  }
+  
+  .title {
+    font-size: 11px;
+    line-height: 13px;
+  }
+  
+  .infoIcon {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .tableContainer {
+    padding: 8px 4px;
+  }
+  
+  .th {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+  
+  .td {
+    padding: 6px 8px;
+    font-size: 9px;
+    max-width: 70px;
+  }
+  
+  .trgap {
+    height: 4px;
+  }
+  
+  .mobileLabel {
+    font-size: 10px;
+    flex: 0 0 100px;
+  }
+  
+  .mobileValue {
+    font-size: 10px;
+  }
+}
+
+// Ландшафтная ориентация для мобильных
+@media (max-width: 768px) and (orientation: landscape) {
+  .tableContainer {
+    padding: 10px;
+  }
+  
+  .table {
+    min-width: 700px;
+  }
+}
+
+// Скрытие десктопной таблицы на мобильных
+.desktopTable {
+  @media (max-width: 768px) {
+    display: none;
+  }
 }

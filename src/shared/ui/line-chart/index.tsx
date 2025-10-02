@@ -6,29 +6,88 @@ import { useReferralTurnover } from 'features/referral-stats/api';
 const BasicLineChart = () => {
     const { data: turnoverData, isLoading } = useReferralTurnover('KIRA', undefined, undefined, '1 month', 7);
 
-    // Функция для получения названия месяца
     const getMonthName = (isoDate: string): string => {
         const date = new Date(isoDate);
         const monthsRu = [
-            'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
-            'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
+            'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+            'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
         ];
         return monthsRu[date.getMonth()];
     };
 
-    // ✅ Преобразуем данные из API в формат для графика
     const chartData = React.useMemo(() => {
         if (!turnoverData || turnoverData.length === 0) return [];
 
-        // Преобразуем каждый элемент: строку "amount" → число, и дату → название месяца
         return turnoverData.map(item => ({
             month: getMonthName(item.date),
-            value: parseFloat(item.amount) / 1000, // переводим в тыс. ₽
+            value: parseFloat(item.amount) / 1000,
         }));
     }, [turnoverData]);
 
     const months = chartData.map(item => item.month);
     const turnoverValues = chartData.map(item => item.value);
+
+    // Улучшенная функция для определения размеров с учетом всех брейкпоинтов
+    const getChartSettings = React.useMemo(() => {
+        if (typeof window === 'undefined') {
+            return {
+                height: 400,
+                fontSize: 12,
+                margin: { top: 20, right: 20, bottom: 40, left: 40 }
+            };
+        }
+
+        const width = window.innerWidth;
+        
+        if (width < 360) {
+            return {
+                height: 200,
+                fontSize: 9,
+                margin: { top: 15, right: 5, bottom: 25, left: 35 }
+            };
+        }
+        
+        if (width < 480) {
+            return {
+                height: 240,
+                fontSize: 10,
+                margin: { top: 15, right: 8, bottom: 30, left: 40 }
+            };
+        }
+        
+        if (width < 600) {
+            return {
+                height: 280,
+                fontSize: 11,
+                margin: { top: 18, right: 12, bottom: 35, left: 42 }
+            };
+        }
+        
+        if (width < 768) {
+            return {
+                height: 320,
+                fontSize: 11,
+                margin: { top: 20, right: 15, bottom: 38, left: 45 }
+            };
+        }
+        
+        if (width < 1024) {
+            return {
+                height: 350,
+                fontSize: 12,
+                margin: { top: 20, right: 18, bottom: 40, left: 45 }
+            };
+        }
+        
+        return {
+            height: 400,
+            fontSize: 12,
+            margin: { top: 20, right: 20, bottom: 40, left: 50 }
+        };
+    }, []);
+
+    const { height, fontSize, margin } = getChartSettings;
+
     if (isLoading) {
         return (
             <div className={styles.container}>
@@ -36,7 +95,7 @@ const BasicLineChart = () => {
                     <h3 className={styles.title}>Динамика оборота</h3>
                 </div>
                 <div className={styles.chartContainer}>
-                    <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>Загрузка данных...</p>
+                    <p className={styles.loadingState}>Загрузка данных...</p>
                 </div>
             </div>
         );
@@ -49,13 +108,7 @@ const BasicLineChart = () => {
                     <h3 className={styles.title}>Динамика оборота</h3>
                 </div>
                 <div className={styles.chartContainer}>
-                    <p style={{
-                        textAlign: 'center',
-                        padding: '40px',
-                        color: '#888',
-                        fontStyle: 'italic',
-                        fontSize: '14px'
-                    }}>
+                    <p className={`${styles.emptyState} ${styles.loadingState}`}>
                         За выбранный период оборот пока равен 0 ₽. Первая сделка скоро будет!
                     </p>
                 </div>
@@ -76,16 +129,19 @@ const BasicLineChart = () => {
                         data: months,
                         scaleType: 'band',
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
                         },
                     }]}
                     yAxis={[{
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
                         },
                         label: 'Оборот, тыс. ₽',
+                        labelStyle: {
+                            fontSize: fontSize,
+                        },
                         min: 0,
                     }]}
                     series={[
@@ -97,8 +153,21 @@ const BasicLineChart = () => {
                             curve: 'linear'
                         },
                     ]}
-                    height={440}
-                    margin={{ top: 20, right: 20, bottom: 40, left: 40 }}
+                    sx={{
+                        '& .MuiChartsWrapper-root': {
+                            width: 'min-content !important'
+                        },
+                        // Дополнительные адаптивные стили
+                        '& .MuiChartsAxis-tickLabel': {
+                            fontSize: `${fontSize}px !important`,
+                        },
+                        '& .MuiChartsAxis-label': {
+                            fontSize: `${fontSize}px !important`,
+                        }
+                    }}
+                    className={styles.lineChart}
+                    margin={margin}
+                    height={height}
                 />
             </div>
         </div>

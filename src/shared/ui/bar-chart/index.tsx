@@ -3,10 +3,13 @@ import { BarChart } from '@mui/x-charts/BarChart';
 import styles from './style.module.scss';
 import { useReferralAvgReceipt } from 'features/referral-stats/api';
 
-// Функция для получения названия месяца по дате в формате ISO
-const getMonthName = (isoDate: string): string => {
+// Функция для получения сокращенного названия месяца для мобильных
+const getMonthName = (isoDate: string, isMobile: boolean): string => {
     const date = new Date(isoDate);
-    const monthsRu = [
+    const monthsRu = isMobile ? [
+        'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+        'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+    ] : [
         'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
         'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
     ];
@@ -15,10 +18,23 @@ const getMonthName = (isoDate: string): string => {
 
 const BasicBarChart = () => {
     const [selectedYear, setSelectedYear] = React.useState(2024);
+    const [isMobile, setIsMobile] = React.useState(false);
 
-    // 🟩 Запрашиваем среднюю стоимость чека за 6 месяцев текущего года
+    // Определяем тип устройства
+    React.useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    // Запрашиваем среднюю стоимость чека за 6 месяцев текущего года
     const { data: avgReceiptData, isLoading } = useReferralAvgReceipt(
-        'KIRA', // замените на нужный сервис: KIRA, DOSIE, VPN
+        'KIRA',
         undefined,
         undefined,
         '1 month',
@@ -27,18 +43,19 @@ const BasicBarChart = () => {
 
     // Преобразуем данные API в массив месяцев и значений
     const chartData = React.useMemo(() => {
-        // @ts-ignore
         if (!avgReceiptData || avgReceiptData.length === 0) return [];
 
-        // @ts-ignore
         return avgReceiptData.map(item => ({
-            month: getMonthName(item.date),
+            month: getMonthName(item.date, isMobile),
             value: parseFloat(item.amount),
         }));
-    }, [avgReceiptData]);
+    }, [avgReceiptData, isMobile]);
 
-    // Сортируем по порядку месяцев (если данные пришли не по порядку)
-    const monthsOrder = [
+    // Сортируем по порядку месяцев
+    const monthsOrder = isMobile ? [
+        'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+        'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+    ] : [
         'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
         'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
     ];
@@ -50,8 +67,69 @@ const BasicBarChart = () => {
     const months = sortedData.map(item => item.month);
     const avgReceiptValues = sortedData.map(item => item.value);
 
-    // Вычисляем общую сумму всех средних чеков (не очень логично, но можно показать)
+    // Вычисляем общую сумму всех средних чеков
     const totalAvgReceipt = sortedData.reduce((sum, item) => sum + item.value, 0);
+
+    // Адаптивные настройки для графика
+    const getChartSettings = React.useMemo(() => {
+        if (typeof window === 'undefined') {
+            return {
+                height: 440,
+                fontSize: 12,
+                margin: { top: 20, right: 20, bottom: 40, left: 40 }
+            };
+        }
+
+        const width = window.innerWidth;
+        
+        if (width < 360) {
+            return {
+                height: 220,
+                fontSize: 9,
+                margin: { top: 15, right: 5, bottom: 30, left: 35 }
+            };
+        }
+        
+        if (width < 480) {
+            return {
+                height: 260,
+                fontSize: 10,
+                margin: { top: 15, right: 8, bottom: 35, left: 38 }
+            };
+        }
+        
+        if (width < 600) {
+            return {
+                height: 300,
+                fontSize: 11,
+                margin: { top: 18, right: 12, bottom: 38, left: 40 }
+            };
+        }
+        
+        if (width < 768) {
+            return {
+                height: 340,
+                fontSize: 11,
+                margin: { top: 20, right: 15, bottom: 40, left: 42 }
+            };
+        }
+        
+        if (width < 1024) {
+            return {
+                height: 380,
+                fontSize: 12,
+                margin: { top: 20, right: 18, bottom: 40, left: 45 }
+            };
+        }
+        
+        return {
+            height: 440,
+            fontSize: 12,
+            margin: { top: 20, right: 20, bottom: 40, left: 50 }
+        };
+    }, []);
+
+    const { height, fontSize, margin } = getChartSettings;
 
     if (isLoading) {
         return (
@@ -68,12 +146,12 @@ const BasicBarChart = () => {
                 </div>
 
                 <div className={styles.chartContainer}>
-                    <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>Загрузка данных...</p>
+                    <p className={styles.loadingState}>Загрузка данных...</p>
                 </div>
             </div>
         );
     }
-    // @ts-ignore
+
     if (avgReceiptData?.length === 0) {
         return (
             <div className={styles.container}>
@@ -89,7 +167,7 @@ const BasicBarChart = () => {
                 </div>
 
                 <div className={styles.chartContainer}>
-                    <p style={{ textAlign: 'center', padding: '40px', color: '#888' }}>
+                    <p className={`${styles.emptyState} ${styles.loadingState}`}>
                         Нет данных за выбранный период
                     </p>
                 </div>
@@ -99,7 +177,6 @@ const BasicBarChart = () => {
 
     return (
         <div className={styles.container}>
-            {/* Заголовок с фильтром года */}
             <div className={styles.header}>
                 <h3 className={styles.title}>Средняя стоимость чека</h3>
                 <select
@@ -111,7 +188,6 @@ const BasicBarChart = () => {
                 </select>
             </div>
 
-            {/* Диаграмма */}
             <div className={styles.chartContainer}>
                 <BarChart
                     hideLegend={true}
@@ -119,16 +195,19 @@ const BasicBarChart = () => {
                         data: months,
                         scaleType: 'band',
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
                         },
                     }]}
                     yAxis={[{
                         tickLabelStyle: {
-                            fontSize: 12,
+                            fontSize: fontSize,
                             fill: '#666666',
                         },
                         label: 'Стоимость, ₽',
+                        labelStyle: {
+                            fontSize: fontSize,
+                        },
                         min: 0,
                     }]}
                     series={[
@@ -138,12 +217,23 @@ const BasicBarChart = () => {
                             color: '#635EE7',
                         },
                     ]}
-                    height={440}
-                    margin={{ top: 20, right: 20, bottom: 40, left: 40 }}
+                    sx={{
+                        '& .MuiChartsWrapper-root': {
+                            width: 'min-content !important'
+                        },
+                        '& .MuiChartsAxis-tickLabel': {
+                            fontSize: `${fontSize}px !important`,
+                        },
+                        '& .MuiChartsAxis-label': {
+                            fontSize: `${fontSize}px !important`,
+                        }
+                    }}
+                    height={height}
+                    margin={margin}
+                    className={styles.chartWrapper}
                 />
             </div>
 
-            {/* Легенда и общая сумма */}
             <div className={styles.footer}>
                 <div className={styles.legend}>
                     <div className={styles.legendItem}>
@@ -152,7 +242,9 @@ const BasicBarChart = () => {
                     </div>
                 </div>
                 <div className={styles.total}>
-                    Среднее за период: {totalAvgReceipt / months.length > 0 ? (totalAvgReceipt / months.length).toLocaleString('ru-RU') : '0'} ₽
+                    Среднее за период: {months.length > 0 ? (totalAvgReceipt / months.length).toLocaleString('ru-RU', { 
+                        maximumFractionDigits: 2 
+                    }) : '0'} ₽
                 </div>
             </div>
         </div>

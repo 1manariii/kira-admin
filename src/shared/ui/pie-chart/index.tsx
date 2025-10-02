@@ -5,6 +5,19 @@ import { useReferralInvolvement } from 'features/referral-stats/api';
 
 const BasicPieChart = () => {
     const { data: involvement, isLoading } = useReferralInvolvement();
+    const [isMobile, setIsMobile] = React.useState(false);
+
+    // Определяем тип устройства
+    React.useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     const pieData = React.useMemo(() => {
         if (!involvement) return [];
@@ -13,25 +26,100 @@ const BasicPieChart = () => {
             {
                 id: 0,
                 value: involvement.demo_count || 0,
-                label: 'демо',
-                color: 'rgba(31, 189, 84, 1)', // зеленый
+                label: isMobile ? 'демо' : 'демо',
+                color: 'rgba(31, 189, 84, 1)',
             },
             {
                 id: 1,
                 value: involvement.ends_in_week_count || 0,
-                label: 'заканчивают через неделю',
-                color: 'rgba(138, 125, 231, 1)', // фиолетовый
+                label: isMobile ? 'заканчивают через неделю' : 'заканчивают через неделю',
+                color: 'rgba(138, 125, 231, 1)',
             },
             {
                 id: 2,
                 value: involvement.paid_count || 0,
-                label: 'оплачено',
-                color: 'rgba(210, 206, 238, 1)', // светло-фиолетовый
+                label: isMobile ? 'оплачено' : 'оплачено',
+                color: 'rgba(210, 206, 238, 1)',
             },
         ];
-    }, [involvement]);
+    }, [involvement, isMobile]);
 
     const totalUsers = involvement?.total_count || 0;
+
+    // Адаптивные настройки для графика
+    const getChartSettings = React.useMemo(() => {
+        if (typeof window === 'undefined') {
+            return {
+                height: 300,
+                innerRadius: 92,
+                outerRadius: 110,
+                fontSizeLarge: 44,
+                fontSizeSmall: 12
+            };
+        }
+
+        const width = window.innerWidth;
+        
+        if (width < 360) {
+            return {
+                height: 200,
+                innerRadius: 60,
+                outerRadius: 75,
+                fontSizeLarge: 20,
+                fontSizeSmall: 7
+            };
+        }
+        
+        if (width < 480) {
+            return {
+                height: 220,
+                innerRadius: 70,
+                outerRadius: 85,
+                fontSizeLarge: 24,
+                fontSizeSmall: 8
+            };
+        }
+        
+        if (width < 600) {
+            return {
+                height: 240,
+                innerRadius: 75,
+                outerRadius: 90,
+                fontSizeLarge: 28,
+                fontSizeSmall: 9
+            };
+        }
+        
+        if (width < 768) {
+            return {
+                height: 260,
+                innerRadius: 80,
+                outerRadius: 95,
+                fontSizeLarge: 32,
+                fontSizeSmall: 10
+            };
+        }
+        
+        if (width < 1024) {
+            return {
+                height: 280,
+                innerRadius: 85,
+                outerRadius: 100,
+                fontSizeLarge: 38,
+                fontSizeSmall: 11
+            };
+        }
+        
+        return {
+            height: 300,
+            innerRadius: 92,
+            outerRadius: 110,
+            fontSizeLarge: 44,
+            fontSizeSmall: 12
+        };
+    }, []);
+
+    const { height, innerRadius, outerRadius, fontSizeLarge, fontSizeSmall } = getChartSettings;
 
     if (isLoading) {
         return (
@@ -41,7 +129,7 @@ const BasicPieChart = () => {
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '60px', color: '#666' }}>
+                        <p className={styles.loadingState}>
                             Загрузка данных...
                         </p>
                     </div>
@@ -67,7 +155,7 @@ const BasicPieChart = () => {
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
-                        <p style={{ textAlign: 'center', padding: '120px 60px', color: '#888' }}>
+                        <p className={`${styles.emptyState} ${styles.loadingState}`}>
                             Нет данных о новых пользователях
                         </p>
                     </div>
@@ -86,20 +174,18 @@ const BasicPieChart = () => {
 
     return (
         <div className={styles.container}>
-            {/* Заголовок */}
             <div className={styles.header}>
                 <h3 className={styles.title}>Вовлеченность клиентов</h3>
             </div>
 
-            {/* Диаграмма */}
             <div className={styles.chartContainer}>
                 <div className={styles.chart}>
                     <PieChart
                         series={[
                             {
                                 data: pieData,
-                                innerRadius: 92,
-                                outerRadius: 110,
+                                innerRadius: innerRadius,
+                                outerRadius: outerRadius,
                                 paddingAngle: 4,
                                 cornerRadius: 0,
                                 startAngle: 0,
@@ -108,9 +194,14 @@ const BasicPieChart = () => {
                                 cy: '50%',
                             },
                         ]}
-                        height={300}
+                        height={height}
                         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                         hideLegend={true}
+                        sx={{
+                            '& .MuiChartsWrapper-root': {
+                                width: 'min-content !important'
+                            }
+                        }}
                     >
                         <text
                             x="50%"
@@ -118,6 +209,7 @@ const BasicPieChart = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.centerTextLarge}
+                            style={{ fontSize: fontSizeLarge }}
                         >
                             {totalUsers}
                         </text>
@@ -127,6 +219,7 @@ const BasicPieChart = () => {
                             textAnchor="middle"
                             dominantBaseline="middle"
                             className={styles.centerTextSmall}
+                            style={{ fontSize: fontSizeSmall }}
                         >
                             всего клиентов
                         </text>
@@ -134,7 +227,6 @@ const BasicPieChart = () => {
                 </div>
             </div>
 
-            {/* Легенда */}
             <div className={styles.legendList}>
                 <div className={styles.legend}>
                     {pieData.map((item) => (
