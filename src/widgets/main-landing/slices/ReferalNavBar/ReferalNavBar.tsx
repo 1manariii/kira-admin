@@ -13,9 +13,13 @@ import { CreateWithdrawalRequest } from "shared/services/types/referral.types";
 import Popup from "reactjs-popup";
 import { useReferralSummary } from "features/referral-stats/api";
 
-const ReferalNavBar: FC = () => {
+interface IProps {
+    countClientInitial?: number;
+}
+
+const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
     const location = useLocation();
-    const [countClients, setCountClients] = useState(0)
+    const [countClients, setCountClients] = useState(countClientInitial || 0)
     const { control, getValues, setValue } = useForm({
         defaultValues: {
             referalLink: "",

@@ -51,7 +51,7 @@ const ClientsLanding = () => {
         <>
             <div className="clients__wrapper">
                 <div className='clients__body'>
-                    <ReferalNavBar />
+                    <ReferalNavBar countClientInitial={clientsData?.count} />
                     <FilterClients
                         toggleViewListLine={toggleViewListLine}
                         viewToggle={viewToggle}

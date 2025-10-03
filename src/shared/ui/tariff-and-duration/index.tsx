@@ -12,10 +12,10 @@ const TariffAndDurationSelection = () => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth < 768);
         };
-        
+
         checkMobile();
         window.addEventListener('resize', checkMobile);
-        
+
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
@@ -31,7 +31,7 @@ const TariffAndDurationSelection = () => {
         }
 
         const width = window.innerWidth;
-        
+
         if (width < 360) {
             return {
                 height: 200,
@@ -40,7 +40,7 @@ const TariffAndDurationSelection = () => {
                 fontSize: 11
             };
         }
-        
+
         if (width < 480) {
             return {
                 height: 220,
@@ -49,7 +49,7 @@ const TariffAndDurationSelection = () => {
                 fontSize: 12
             };
         }
-        
+
         if (width < 600) {
             return {
                 height: 240,
@@ -58,7 +58,7 @@ const TariffAndDurationSelection = () => {
                 fontSize: 13
             };
         }
-        
+
         if (width < 768) {
             return {
                 height: 260,
@@ -67,7 +67,7 @@ const TariffAndDurationSelection = () => {
                 fontSize: 15
             };
         }
-        
+
         if (width < 1024) {
             return {
                 height: 280,
@@ -76,7 +76,7 @@ const TariffAndDurationSelection = () => {
                 fontSize: 14
             };
         }
-        
+
         return {
             height: 300,
             innerRadius: 92,
@@ -278,8 +278,13 @@ const TariffAndDurationSelection = () => {
                         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                         hideLegend={true}
                         sx={{
-                            '& .MuiChartsWrapper-root': {
-                                width: 'min-content !important'
+                            '&.MuiChartsWrapper-root': {
+                                width: '100% !important',
+                                maxWidth: 'none !important',
+                                '& > svg': {
+                                    width: '100% !important',
+                                    height: 'auto !important'
+                                }
                             }
                         }}
                     >
