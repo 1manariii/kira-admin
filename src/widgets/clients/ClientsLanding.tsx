@@ -29,7 +29,6 @@ const ClientsLanding = () => {
         search.trim() ? search : undefined
     );
 
-    console.log('clientsData', clientsData)
 
     const toggleViewListLine = (isLine?: boolean) => {
         setViewToggle(isLine ? 'line' : 'grid');
@@ -105,8 +104,8 @@ const ClientsLanding = () => {
                         </div>
                     ) : (
                         <div className='clients__list-line container'>
-                            {clients.map(client => (
-                                <ClientItemLine key={client.user_id} client={client} />
+                            {clients.map((client, i) => (
+                                <ClientItemLine key={client.user_id} client={client} id={i+1} />
                             ))}
                         </div>
                     )}

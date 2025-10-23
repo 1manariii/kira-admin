@@ -19,7 +19,6 @@ interface IProps {
 
 const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
     const location = useLocation();
-    const [countClients, setCountClients] = useState(countClientInitial || 0)
     const { control, getValues, setValue } = useForm({
         defaultValues: {
             referalLink: "",
@@ -129,7 +128,7 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
                         >
                             Мои клиенты
                         </a>
-                        <span className="referal-nav-bar__count">{countClients}</span>
+                        <span className="referal-nav-bar__count">{countClientInitial || 0}</span>
                     </li>
                 </ul>
                 <div className="referal-nav-bar__item">

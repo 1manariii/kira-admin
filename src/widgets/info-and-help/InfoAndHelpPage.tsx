@@ -15,8 +15,10 @@ import { Referral1JSX, Referral2JSX, Referral3JSX } from 'shared/assets/svg/refe
 import { SmartLink } from 'shared/ui/smart-link';
 import { CloseIconJSX } from 'shared/assets/svg/common';
 import { useGetUser } from 'features/profile/api';
+import { useReferralClientList } from 'features/referral/api';
 
 const InfoAndHelpLanding = () => {
+    const { data: clientsData, isLoading, isError, error } = useReferralClientList();
     const navigate = useNavigate();
     const { userData } = useGetUser()
     const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
@@ -36,7 +38,7 @@ const InfoAndHelpLanding = () => {
     return (
         <>
             <div className="info-and-help__wrapper">
-                <ReferalNavBar />
+                <ReferalNavBar countClientInitial={clientsData?.count}/>
                 <div className='info-and-help__body container'>
                     <div className='info-and-help__nav'>
                         <ul className='info-and-help__nav-list'>

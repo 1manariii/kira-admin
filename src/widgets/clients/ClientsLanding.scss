@@ -732,6 +732,7 @@
     // Мобильные устройства
     @media (max-width: 768px) {
       padding: 10px 0;
+      display: none;
     }
   }
 
@@ -881,6 +882,7 @@
 
         .input-block {
           min-height: 50px;
+          margin-bottom: 0;
 
           // Мобильные устройства
           @media (max-width: 1024px) {
@@ -889,8 +891,7 @@
         }
 
         .input-block input {
-          padding-left: 0;
-          min-height: auto;
+          padding-left: 50px;
           padding-right: 0;
         }
 

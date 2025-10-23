@@ -2,7 +2,7 @@ import React from 'react';
 import { Client } from 'shared/services/types/referral.types';
 
 // 👇 Теперь принимаем один пропс — объект Client
-const ClientItemLine: React.FC<{ client: Client }> = ({ client }) => {
+const ClientItemLine: React.FC<{ client: Client, id: number }> = ({ client, id }) => {
   // Форматируем дату из ISO в DD.MM.YY
   const formatDate = (isoDate: string): string => {
     const date = new Date(isoDate);
@@ -19,7 +19,7 @@ const ClientItemLine: React.FC<{ client: Client }> = ({ client }) => {
     <div className="clients__list-line-item">
       {/* ID клиента */}
       <div className="clients__list-line-item__id">
-        {client.user_id}
+        {id}
       </div>
 
       {/* Название компании / имя */}

@@ -12,16 +12,18 @@ import { CloseIconJSX } from 'shared/assets/svg/common';
 import { SmartLink } from 'shared/ui/smart-link';
 import 'widgets/user-profile/navigation/ProfileNav.scss'
 import { useGetUser } from 'features/profile/api';
+import { useReferralClientList } from 'features/referral/api';
 
 const MainLanding = () => {
 	const navigate = useNavigate();
 	const token = Cookies.get('kira_access_token');
 	const {userData} = useGetUser()
+	const { data: clientsData, isLoading, isError, error } = useReferralClientList();
 	return (
 		<>
 			<div className="main-landing__wrapper">
 				<div className='main-landing__body'>
-					<ReferalNavBar />
+					<ReferalNavBar countClientInitial={clientsData?.count}/>
 					<ReferalStatistics />
 					<div className='main-landing__charts container'>
 						<BasicLineChart />
