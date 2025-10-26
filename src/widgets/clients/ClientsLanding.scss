@@ -505,6 +505,7 @@
       letter-spacing: 0%;
       vertical-align: middle;
       color: rgba(51, 51, 51, 1);
+      border-radius: 10px;
 
       // Планшеты
       @media (max-width: 1199px) {
@@ -1152,5 +1153,11 @@
 
   .clients__list-line-item {
     grid-template-columns: 8% 30% 1fr 1fr 1fr 15% 10%;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1640px) {
+  .clients__list-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

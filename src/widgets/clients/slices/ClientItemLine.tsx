@@ -51,7 +51,6 @@ const ClientItemLine: React.FC<{ client: Client, id: number }> = ({ client, id }
       {/* Действия (например, кнопка "Подробнее" или "Редактировать") */}
       <div className="clients__list-line-item__actions">
         {/* Здесь можно добавить иконку или кнопку, например: */}
-        <button className="action-btn">Подробнее</button>
       </div>
     </div>
   );
