@@ -549,6 +549,10 @@
         border-top-left-radius: 10px;
         border-bottom-left-radius: 10px;
 
+        &.demo {
+          background-color: #d45123;
+        }
+
         // Планшеты
         @media (max-width: 1023px) {
           grid-area: id;

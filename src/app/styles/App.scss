@@ -65,6 +65,7 @@ main {
 .container {
 	width: 100%;
 	max-width: 1660px;
+	padding: 0 1rem;
 	margin: 0 auto;
 	@media (max-width: 1440px) {
 		max-width: 1380px;

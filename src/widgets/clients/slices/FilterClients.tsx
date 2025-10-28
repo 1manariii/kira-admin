@@ -175,7 +175,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
     }, [formSearchValue, onSearchChange]);
 
     return (
-        <div className="filter-clients__wrapper">
+        <div className="filter-clients__wrapper container">
             <div className={viewToggle === 'line' ? 'filter-clients__grid container' : 'filter-clients__body container'}>
                 {viewToggle === 'line' ? (
                     <>

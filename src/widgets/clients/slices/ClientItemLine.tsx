@@ -15,10 +15,23 @@ const ClientItemLine: React.FC<{ client: Client, id: number }> = ({ client, id }
   // Определяем статус: демо или оплаченный
   const statusText = client.subscription.is_demo ? 'Демо' : 'Оплачен';
 
+  const colorCard = (name: string) => {
+    switch (name) {
+      case 'Демо':
+        return 'demo'
+      case 'Оплачен':
+        return 'pay'
+      default:
+        return ''
+    }
+  }
+
+  console.log(statusText, colorCard(statusText))
+
   return (
-    <div className="clients__list-line-item">
+    <div className={`clients__list-line-item`}>
       {/* ID клиента */}
-      <div className="clients__list-line-item__id">
+      <div className={`clients__list-line-item__id ${colorCard(statusText)}`}>
         {id}
       </div>
 

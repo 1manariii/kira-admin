@@ -15,7 +15,7 @@ import 'widgets/user-profile/navigation/ProfileNav.scss'
 import { CloseIconJSX } from 'shared/assets/svg/common';
 import { SmartLink } from 'shared/ui/smart-link';
 import { useGetUser } from 'features/profile/api';
-
+import 'app/styles/App.scss'
 const ClientsLanding = () => {
     const navigate = useNavigate();
     const { userData } = useGetUser()
