@@ -11,11 +11,25 @@ const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
     const year = String(date.getFullYear()).slice(-2);
     return `${day}.${month}.${year}`;
   };
+  
+  const statusText = client.subscription.is_demo ? 'Демо' : 'Оплачен';
+
+  const colorCard = (name: string) => {
+    switch (name) {
+      case 'Демо':
+        return 'demo'
+      case 'Оплачен':
+        return 'pay'
+      default:
+        return ''
+    }
+  }
+
 
   return (
     <div className="clients__list-grid-item">
       {/* Метка статуса */}
-      <div className="status-badge">
+      <div className={`status-badge  ${colorCard(statusText)}`}>
         <span>{client.subscription.is_demo ? 'Демо' : 'Оплаченный период'}</span>
       </div>
 

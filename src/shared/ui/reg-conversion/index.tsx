@@ -138,9 +138,6 @@ const RegistrationConversion = () => {
                 <div className={styles.header}>
                     <h3 className={styles.title}>Конверсия по количеству регистраций</h3>
                     <div className={styles.yearSelector}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={styles.yearIcon}>
-                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-2-7l-5 5-5-5" />
-                        </svg>
                         <select
                             value={2025}
                             className={styles.select}
@@ -166,9 +163,6 @@ const RegistrationConversion = () => {
             <div className={styles.header}>
                 <h3 className={styles.title}>Конверсия по количеству регистраций</h3>
                 <div className={styles.yearSelector}>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={styles.yearIcon}>
-                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-2-7l-5 5-5-5" />
-                    </svg>
                     <select
                         value={2025}
                         className={styles.select}

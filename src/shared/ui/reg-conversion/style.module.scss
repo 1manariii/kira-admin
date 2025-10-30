@@ -85,17 +85,41 @@
 }
 
 .yearSelector {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  background-color: #f5f5f5;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+  cursor: pointer;
+  transition: background-color 0.2s;
   
-  // Адаптив для селектора года
+  // Адаптив для селектора
+  @media (max-width: 1024px) {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+  
   @media (max-width: 600px) {
     align-self: flex-end;
+    padding: 5px 10px;
+    font-size: 11px;
   }
   
   @media (max-width: 480px) {
-    gap: 4px;
+    padding: 4px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+  }
+
+  &:focus {
+    outline: none;
   }
 }
 
@@ -226,6 +250,7 @@
   background: transparent;
   color: #666666;
   font-size: 14px;
+  padding: 8px 16px;
   cursor: pointer;
   outline: none;
   

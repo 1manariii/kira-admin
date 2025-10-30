@@ -38,7 +38,6 @@
         align-items: center;
         gap: 20px;
         width: 100%;
-        max-width: 1660px;
 
         // Планшеты
         @media (max-width: 1440px) {
@@ -239,6 +238,9 @@
         margin-left: 25px;
         line-height: 12px;
 
+        &.demo {
+          background-color: #d45123;
+        }
         // Мобильные устройства
         @media (max-width: 767px) {
           margin-top: 20px;
@@ -454,7 +456,6 @@
   }
 
   &__list-line {
-    max-width: 1660px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -742,33 +743,31 @@
   }
 
   &__body {
-    max-width: 1660px;
     width: 100%;
-    padding: 14px 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    // Планшеты
-    @media (max-width: 1440px) {
-      max-width: 1380px;
-    }
-
     // Мобильные устройства
     @media (max-width: 1024px) {
-      padding: 12px 20px;
+      padding-top: 12px;
+      padding-bottom: 12px;
       flex-direction: column;
       gap: 15px;
       align-items: stretch;
     }
 
     @media (max-width: 768px) {
-      padding: 10px 16px;
+      padding-top: 10px;
+      padding-bottom: 10px;
       gap: 12px;
     }
 
     @media (max-width: 480px) {
-      padding: 8px 12px;
+      padding-top: 8px;
+      padding-bottom: 8px;
       gap: 10px;
     }
 
@@ -850,7 +849,6 @@
   }
 
   &__grid {
-    max-width: 1660px;
     width: 100%;
     padding-top: 14px;
     padding-bottom: 14px;

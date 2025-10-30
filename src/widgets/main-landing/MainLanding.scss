@@ -3,8 +3,6 @@
     display: grid;
     width: 100%;
     margin: 80px auto;
-    max-width: 1660px;
-    padding: 0 20px;
     
     // Автоматическая адаптивная сетка
     grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
