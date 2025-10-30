@@ -22,6 +22,7 @@ const ClientsLanding = () => {
     const [viewToggle, setViewToggle] = useState<'line' | 'grid'>('grid');
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
+    const isAuthApp = Cookies.get('kira_access_token');
 
     const { data: clientsData, isLoading, isError, error } = useReferralClientList(
         page,
@@ -45,7 +46,7 @@ const ClientsLanding = () => {
     };
 
     const clients: Client[] = clientsData?.results || [];
-
+    console.log('isAuthApp', isAuthApp)
     return (
         <>
             <div className="clients__wrapper">
@@ -105,7 +106,7 @@ const ClientsLanding = () => {
                     ) : (
                         <div className='clients__list-line container'>
                             {clients.map((client, i) => (
-                                <ClientItemLine key={client.user_id} client={client} id={i+1} />
+                                <ClientItemLine key={client.user_id} client={client} id={i + 1} />
                             ))}
                         </div>
                     )}
@@ -139,7 +140,7 @@ const ClientsLanding = () => {
                     )}
                 </div>
             </div>
-            {!userData && (
+            {!isAuthApp && (
                 <div className='profile-overlay fixed'>
                     <div className='profile-overlay-wrapper'>
                         <div className='profile-overlay-content'>

@@ -16,11 +16,12 @@ import { SmartLink } from 'shared/ui/smart-link';
 import { CloseIconJSX } from 'shared/assets/svg/common';
 import { useGetUser } from 'features/profile/api';
 import { useReferralClientList } from 'features/referral/api';
+import Cookies from 'js-cookie';
 
 const InfoAndHelpLanding = () => {
     const { data: clientsData, isLoading, isError, error } = useReferralClientList();
     const navigate = useNavigate();
-    const { userData } = useGetUser()
+    const isAuthApp = Cookies.get('kira_access_token');
     const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
         e.preventDefault();
         // Обновляем URL
@@ -180,7 +181,7 @@ const InfoAndHelpLanding = () => {
                     </div>
                 </div>
             </div>
-            {!userData && (
+            {!isAuthApp && (
                 <div className='profile-overlay fixed'>
                     <div className='profile-overlay-wrapper'>
                         <div className='profile-overlay-content'>

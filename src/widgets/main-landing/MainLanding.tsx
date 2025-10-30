@@ -16,8 +16,8 @@ import { useReferralClientList } from 'features/referral/api';
 
 const MainLanding = () => {
 	const navigate = useNavigate();
-	const token = Cookies.get('kira_access_token');
-	const {userData} = useGetUser()
+	const isAuthApp = Cookies.get('kira_access_token');
+	console.log('isAuthApp', isAuthApp)
 	const { data: clientsData, isLoading, isError, error } = useReferralClientList();
 	return (
 		<>
@@ -35,7 +35,7 @@ const MainLanding = () => {
 					</div>
 				</div>
 			</div>
-			{!userData && (
+			{!isAuthApp && (
 					<div className='profile-overlay fixed'>
 						<div className='profile-overlay-wrapper'>
 							<div className='profile-overlay-content'>
