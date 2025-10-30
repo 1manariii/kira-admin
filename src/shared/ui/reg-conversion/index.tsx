@@ -141,7 +141,6 @@ const RegistrationConversion = () => {
                         <select
                             value={2025}
                             className={styles.select}
-                            disabled
                         >
                             <option key={2025} value={2025}>
                                 2025
