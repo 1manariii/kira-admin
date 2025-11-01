@@ -23,7 +23,10 @@ const ClientsLanding = () => {
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
     const isAuthApp = Cookies.get('kira_access_token');
-
+    const [filters, setFilters] = useState({
+        paid: true,
+        demo: true
+    });
     const { data: clientsData, isLoading, isError, error } = useReferralClientList(
         page,
         15,
@@ -46,7 +49,7 @@ const ClientsLanding = () => {
     };
 
     const clients: Client[] = clientsData?.results || [];
-    console.log('isAuthApp', isAuthApp)
+    console.log('clients', clients)
     return (
         <>
             <div className="clients__wrapper">
@@ -57,6 +60,8 @@ const ClientsLanding = () => {
                         viewToggle={viewToggle}
                         search={search}
                         onSearchChange={setSearch}
+                        filters={filters}
+                        setFilters={setFilters}
                     />
 
                     <ReferalStatistics />

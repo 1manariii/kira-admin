@@ -83,13 +83,21 @@ interface IProps {
     viewToggle: 'line' | 'grid';
     search: string;
     onSearchChange: Dispatch<SetStateAction<string>>;
+    filters: {
+        paid: boolean;
+        demo: boolean;
+    };
+    setFilters: React.Dispatch<React.SetStateAction<{
+        paid: boolean;
+        demo: boolean;
+    }>>
 }
 
 interface FormValues {
     search: string;
 }
 
-const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onSearchChange }) => {
+const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onSearchChange, filters, setFilters }) => {
     const { control, setValue } = useForm<FormValues>({
         defaultValues: {
             search: '',
@@ -130,16 +138,6 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
         setAnchorEl(null);
     };
 
-    // Состояние для выбранных фильтров
-    const [filters, setFilters] = useState({
-        paid: true,
-        paid_expiring: true,
-        paid_ended: true,
-        trial: true,
-        trial_expiring: true,
-        trial_ended: true,
-    });
-
     const handleToggle = (key: keyof typeof filters) => {
         setFilters(prev => ({
             ...prev,
@@ -155,11 +153,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
     const getStatusLabel = (key: string) => {
         const labels: Record<string, string> = {
             paid: 'Оплаченный период',
-            paid_expiring: 'Оплаченный период завершается',
-            paid_ended: 'Оплаченный период завершён',
-            trial: 'Пробный период',
-            trial_expiring: 'Пробный период завершается',
-            trial_ended: 'Пробный период завершён',
+            demo: 'Демо'
         };
         return labels[key] || key;
     };

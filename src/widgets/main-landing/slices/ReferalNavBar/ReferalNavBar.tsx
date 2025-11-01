@@ -17,11 +17,14 @@ interface IProps {
     countClientInitial?: number;
 }
 
-const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
+const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
     const location = useLocation();
-    const { control, getValues, setValue } = useForm({
+    const { control, getValues, setValue, reset, handleSubmit } = useForm({
         defaultValues: {
-            referalLink: "",
+            referralLink: "",   // исправлено написание (см. ниже)
+            contact: "",
+            amount: "",         // оставляем строкой — input возвращает строку
+            comment: "",
         },
     });
     const { data: summary, isLoading } = useReferralSummary();
@@ -41,8 +44,8 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
 
     const { referralUrl, isPending, isError } = useReferralUrl();
 
-    if (referralUrl && !getValues('referalLink')) {
-        setValue('referalLink', referralUrl);
+    if (referralUrl && !getValues('referralLink')) {
+        setValue('referralLink', referralUrl);
     }
 
     const toggleLink = () => {
@@ -50,7 +53,7 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
             const newValue = !prev;
             if (!newValue) return newValue;
 
-            const referalLink = getValues('referalLink');
+            const referalLink = getValues('referralLink');
             if (referalLink) {
                 navigator.clipboard.writeText(referalLink);
             }
@@ -92,7 +95,7 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
                                     </span>
                                     <Input
                                         control={control}
-                                        name="referalLink"
+                                        name="referralLink"
                                         startIcon={<ClipIcon />}
                                         readOnly
                                         placeholder={isPending ? "Загрузка ссылки..." : ""}
@@ -141,7 +144,6 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
                         contentStyle={{
                             padding: '24px',
                             borderRadius: '12px',
-                            width: '400px',
                             maxWidth: '90vw',
                             background: '#fff',
                         }}
@@ -152,98 +154,47 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
                                 Укажите контакт и сумму для вывода.
                             </p>
 
-                            <form
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    const formData = new FormData(e.currentTarget);
-                                    const contact = formData.get('contact') as string;
-                                    const amount = Number(formData.get('amount'));
-                                    const comment = formData.get('comment') as string;
+                            <form onSubmit={handleSubmit((data) => {
+                                const amount = Number(data.amount);
+                                if (!data.contact || !amount || amount <= 0) {
+                                    addAlertMessage('Заполните все поля корректно', 'error');
+                                    return;
+                                }
 
-                                    if (!contact || !amount || amount <= 0) {
-                                        addAlertMessage('Заполните все поля корректно', 'error');
-                                        return;
-                                    }
-
-                                    const payload: CreateWithdrawalRequest = {
-                                        contact,
-                                        amount,
-                                        comment: comment || undefined,
-                                    };
-
-                                    createWithdrawal(payload);
-                                }}
-                            >
+                                createWithdrawal({
+                                    contact: data.contact,
+                                    amount,
+                                    comment: data.comment || undefined,
+                                });
+                            })}>
                                 <div style={{ marginBottom: '16px' }}>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
-                                        Контакт (email или телефон)*
-                                    </label>
-                                    <input
-                                        name="contact"
-                                        required
-                                        style={{
-                                            width: '100%',
-                                            padding: '10px 12px',
-                                            border: '1px solid #ccc',
-                                            borderRadius: '6px',
-                                            fontSize: '14px',
-                                        }}
-                                    />
+                                    <Input control={control} name="contact" label="Контакт (email или телефон)*" />
                                 </div>
 
                                 <div style={{ marginBottom: '16px' }}>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
-                                        Сумма (RUB)*
-                                    </label>
-                                    <input
-                                        name="amount"
-                                        type="number"
-                                        min="1"
-                                        step="1"
-                                        required
-                                        style={{
-                                            width: '100%',
-                                            padding: '10px 12px',
-                                            border: '1px solid #ccc',
-                                            borderRadius: '6px',
-                                            fontSize: '14px',
-                                        }}
-                                    />
+                                    <Input control={control} name="amount" label="Сумма (RUB)*" />
                                 </div>
 
                                 <div style={{ marginBottom: '24px' }}>
-                                    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
-                                        Комментарий (необязательно)
-                                    </label>
-                                    <textarea
-                                        name="comment"
-                                        rows={3}
-                                        style={{
-                                            width: '100%',
-                                            padding: '10px 12px',
-                                            border: '1px solid #ccc',
-                                            borderRadius: '6px',
-                                            fontSize: '14px',
-                                            resize: 'vertical',
-                                        }}
-                                    />
+                                    <Input control={control} name="comment" label="Комментарий (необязательно)" textArea />
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-                                    <button
+                                    <Button
                                         type="button"
                                         onClick={() => setIsWithdrawalOpen(false)}
                                         style={{
                                             padding: '8px 16px',
                                             background: '#f1f1f1',
+                                            color: 'gray',
                                             border: 'none',
                                             borderRadius: '6px',
                                             cursor: 'pointer',
                                         }}
                                     >
                                         Отмена
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
                                         type="submit"
                                         disabled={isWithdrawalPending}
                                         style={{
@@ -257,7 +208,7 @@ const ReferalNavBar: FC<IProps> = ({countClientInitial}) => {
                                         }}
                                     >
                                         {isWithdrawalPending ? 'Отправка...' : 'Отправить запрос'}
-                                    </button>
+                                    </Button>
                                 </div>
                             </form>
                         </div>
