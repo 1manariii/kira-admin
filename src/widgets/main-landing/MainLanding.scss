@@ -18,20 +18,17 @@
       grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
       gap: 16px;
       margin: 60px auto;
-      padding: 0 16px;
     }
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
       gap: 16px;
       margin: 50px auto;
-      padding: 0 16px;
     }
 
     @media (max-width: 480px) {
       gap: 12px;
       margin: 30px auto;
-      padding: 0 12px;
     }
   }
 }

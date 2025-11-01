@@ -98,6 +98,7 @@ const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
                                         name="referralLink"
                                         startIcon={<ClipIcon />}
                                         readOnly
+                                        disabled
                                         placeholder={isPending ? "Загрузка ссылки..." : ""}
                                         aria-label="Реферальная ссылка"
                                     />

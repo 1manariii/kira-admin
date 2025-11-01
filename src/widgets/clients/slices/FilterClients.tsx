@@ -1,5 +1,5 @@
 import SettingTableIcon from "assets/SettingTableIcon";
-import { Dispatch, FC, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
@@ -81,8 +81,6 @@ const IOSSwitch = styled((props: SwitchProps) => (
 interface IProps {
     toggleViewListLine: (isLine?: boolean) => void;
     viewToggle: 'line' | 'grid';
-    search: string;
-    onSearchChange: Dispatch<SetStateAction<string>>;
     filters: {
         paid: boolean;
         demo: boolean;
@@ -90,29 +88,41 @@ interface IProps {
     setFilters: React.Dispatch<React.SetStateAction<{
         paid: boolean;
         demo: boolean;
-    }>>
+    }>>;
+    onSearchChange: (value: string) => void; // ← ДОБАВЬТЕ ЭТУ СТРОКУ
 }
 
 interface FormValues {
     search: string;
 }
 
-const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onSearchChange, filters, setFilters }) => {
+const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, setFilters, onSearchChange }) => {
     const { control, setValue } = useForm<FormValues>({
         defaultValues: {
             search: '',
         },
     });
-
+    const [search, setSearch] = useState('');
     const [isSearchMode, setIsSearchMode] = useState(false);
-    const [searchValue, setSearchValue] = useState('');
+    const formSearchValue = useWatch({
+        control,
+        name: 'search',
+    });
 
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            setSearch(formSearchValue);
+            onSearchChange(formSearchValue); // ← ПЕРЕДАЁМ ЗНАЧЕНИЕ НАВЕРХ
+        }, 300);
+        return () => clearTimeout(handler);
+    }, [formSearchValue, onSearchChange]);
+    
     const handleSearchIconClick = () => {
         setIsSearchMode(prevState => !prevState);
     };
 
     const handleBlur = () => {
-        if (!searchValue.trim()) {
+        if (!search.trim()) {
             setIsSearchMode(false);
         }
     };
@@ -122,7 +132,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
             // Можно отправить поиск или просто закрыть
             setIsSearchMode(false);
         } else if (e.key === 'Escape') {
-            setSearchValue('');
+            setValue('search', '');
             setIsSearchMode(false);
         }
     };
@@ -145,11 +155,6 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
         }));
     };
     // Следим за значением поля в форме
-    const formSearchValue = useWatch({
-        control,
-        name: 'search',
-    });
-
     const getStatusLabel = (key: string) => {
         const labels: Record<string, string> = {
             paid: 'Оплаченный период',
@@ -158,16 +163,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
         return labels[key] || key;
     };
 
-    // Синхронизируем внешний search → в форму (например, при сбросе фильтров)
-    useEffect(() => {
-        setValue('search', search, { shouldValidate: false, shouldDirty: false });
-    }, [search, setValue]);
-
-    // Синхронизируем форму → внешний стейт
-    useEffect(() => {
-        onSearchChange(formSearchValue);
-    }, [formSearchValue, onSearchChange]);
-
+    const searchIcon = useMemo(() => <SearchIcon />, []);
     return (
         <div className="filter-clients__wrapper">
             <div className={viewToggle === 'line' ? 'filter-clients__grid container' : 'filter-clients__body container'}>
@@ -190,9 +186,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
                                         name="search"
                                         placeholder="Поиск по компании..."
                                         autoFocus
-                                        startIcon={
-                                            <SearchIcon />
-                                        }
+                                        startIcon={searchIcon}
                                         onBlur={handleBlur}
                                         onKeyDown={handleKeyDown}
                                     />
@@ -268,7 +262,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
                     <Input
                         control={control}
                         name="search"
-                        startIcon={<SearchIcon />}
+                        startIcon={searchIcon}
                         placeholder="Поиск..."
                     />
                 )}
@@ -277,7 +271,11 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
                         <button
                             type='button'
                             className={viewToggle === "grid" ? 'active' : ''}
-                            onClick={() => toggleViewListLine()}
+                            onClick={() => {
+                                toggleViewListLine()
+                                setIsSearchMode(false)
+                                setValue('search', '')
+                            }}
                         >
                             <svg width='23' height='23' viewBox='0 0 23 23' fill='none' xmlns='http://www.w3.org/2000/svg'>
                                 <g opacity='0.4'>
@@ -291,7 +289,11 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, search, onS
                         <button
                             type='button'
                             className={viewToggle === "line" ? 'active' : ''}
-                            onClick={() => toggleViewListLine(true)}
+                            onClick={() => {
+                                toggleViewListLine(true)
+                                setIsSearchMode(false)
+                                setValue('search', '')
+                            }}
                         >
                             <svg width='23' height='23' viewBox='0 0 23 23' fill='none' xmlns='http://www.w3.org/2000/svg'>
                                 <g opacity='0.4'>

@@ -4,15 +4,15 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    margin-top: 20px;
+    margin: 20px 0;
     
     // Адаптив для wrapper
     @media (max-width: 768px) {
-      margin-top: 16px;
+      margin: 16px 0;
     }
     
     @media (max-width: 480px) {
-      margin-top: 12px;
+      margin: 12px 0;
     }
   }
 
@@ -34,7 +34,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      padding: 0 15px;
       
       .referal-statistics__item--wide {
         grid-column: span 2;
@@ -45,14 +44,12 @@
     @media (max-width: 768px) {
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      padding: 0 12px;
     }
 
     // Мобильные устройства
     @media (max-width: 600px) {
       grid-template-columns: 1fr;
       gap: 12px;
-      padding: 0 10px;
       
       .referal-statistics__item--wide {
         grid-column: span 1;
@@ -62,13 +59,11 @@
     // Маленькие телефоны
     @media (max-width: 480px) {
       gap: 10px;
-      padding: 0 8px;
     }
 
     // Очень маленькие экраны
     @media (max-width: 360px) {
       gap: 8px;
-      padding: 0 6px;
     }
   }
 
