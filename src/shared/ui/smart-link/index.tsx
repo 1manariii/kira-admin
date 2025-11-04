@@ -59,7 +59,7 @@ export const SmartLink = ({
 		}
 
 		const targetHost = `id.${baseDomain}`;
-		const targetPath = isAuthApp ? '/login' : '/register';
+		const targetPath = !isAuthApp ? '/login' : '/register';
 		const targetUrl = `${protocol}//${targetHost}${port}${targetPath}`;
 		if (!token) {
 			return (

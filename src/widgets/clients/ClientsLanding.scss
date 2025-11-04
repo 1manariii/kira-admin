@@ -157,7 +157,6 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       margin: 60px auto 20px auto;
-      padding: 0 16px;
     }
 
     // Маленькие планшеты (768px - 839px)
@@ -171,21 +170,18 @@
       grid-template-columns: 1fr;
       gap: 15px;
       margin: 50px auto 20px auto;
-      padding: 0 15px;
     }
 
     // Мобильные устройства (480px - 599px)
     @media (max-width: 599px) {
       gap: 12px;
       margin: 40px auto 15px auto;
-      padding: 0 12px;
     }
 
     // Маленькие мобильные (< 480px)
     @media (max-width: 479px) {
       gap: 10px;
       margin: 30px auto 10px auto;
-      padding: 0 10px;
     }
 
     &-item {
