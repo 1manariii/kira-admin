@@ -65,26 +65,6 @@ const InfoAndHelpLanding = () => {
                                 </a>
                             </li>
                         </ul>
-                        <div className='info-and-help__nav-manager'>
-                            <div className='info-and-help__nav-manager-title__wrapper'>
-                                <img alt="" />
-                                <div className='info-and-help__nav-manager-title__body'>
-                                    <h3 className='info-and-help__nav-manager-name'>Валентина Макарова</h3>
-                                    <span className='info-and-help__nav-manager-description'>ваш личный менеджер партнёрской программы</span>
-                                </div>
-                            </div>
-                            <div className='info-and-help__nav-manager-contacts'>
-                                <div className='info-and-help__nav-manager-contacts__item'>
-                                    <span className='info-and-help__nav-manager-phone'>+7 (927) 789 - 91 - 98</span>
-                                    <span className='info-and-help__nav-manager-subphone'>Бесплатные звонки по всей России </span>
-                                </div>
-                                <div className='info-and-help__nav-manager-contacts__item'>
-                                    <span className='info-and-help__nav-manager-email'>kirahelp@gmail.com</span>
-                                    <span className='info-and-help__nav-manager-subemail'>Пишите на почту или оставьте сообщение </span>
-                                </div>
-                            </div>
-                            <Button>Заказать звонок</Button>
-                        </div>
                     </div>
                     <div className='info-and-help__content' id='setting'>
                         <div className='info-and-help__content-block'>

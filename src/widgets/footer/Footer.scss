@@ -189,12 +189,14 @@
 
 .footer-bottom {
 	width: 100%;
+	background: #ebf1f8;
 }
 
 .footer-bottom__content {
 	display: flex;
-	align-items: flex-end;
-	justify-content: flex-end;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
 	min-height: 12px;
 	margin-bottom: 0;
 	padding-bottom: 8px;
@@ -210,6 +212,10 @@
 	@media (max-width: 420px) {
 		justify-content: flex-start;
 	}
+}
+
+.footer-bottom__links {
+	display: flex;
 }
 
 .footer-bottom__bg {

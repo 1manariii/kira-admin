@@ -17,7 +17,6 @@ import { useReferralClientList } from 'features/referral/api';
 const MainLanding = () => {
 	const navigate = useNavigate();
 	const isAuthApp = Cookies.get('kira_access_token');
-	console.log('isAuthApp', isAuthApp)
 	const { data: clientsData, isLoading, isError, error } = useReferralClientList();
 	return (
 		<>

@@ -88,7 +88,7 @@ body {
       gap: 7px;
       list-style: none;
       position: sticky;
-      top: 10%;
+      top: 14%;
 
       // Мобильные устройства
       @media (max-width: 1024px) {
@@ -392,6 +392,7 @@ body {
 
     &-block {
       margin-bottom: 60px;
+      scroll-margin-top: 120px;
 
       // Мобильные устройства
       @media (max-width: 768px) {

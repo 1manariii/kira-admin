@@ -20,7 +20,7 @@ import {
 	FooterVK,
 	FooterWhatsApp
 } from '../../shared/assets/svg/main/icons';
-import './Footer.scss';
+import './Footer.scss'
 
 interface IProps {
 	isOtherDomain?: boolean;
@@ -74,14 +74,6 @@ export const footerLink = [
 		fullUrl: true,
 		icon: <ReportJSX />
 	},
-	{
-		name: 'KIRA.VPN',
-		otherResources: true,
-		to: 'https://vpn.kira.pw/',
-		fullUrl: true,
-		icon: <MdOutlineVpnKey />
-	},
-
 ];
 
 export const socialIcons = [
@@ -320,42 +312,39 @@ const Footer: FC<IProps> = ({ isOtherDomain }) => {
 					)}
 				</div>
 			</div>
-
 			<div className='footer-bottom'>
 				<div className='container'>
 					<div className='footer-bottom__content'>
-						<div className='footer-bottom__bg'>
-							<svg
-								xmlns='http://www.w3.org/2000/svg'
-								width='1429'
-								height='44'
-								viewBox='0 0 1429 44'
-								fill='none'
-								preserveAspectRatio='none'
-							>
-								<path d='M1995 15H70L15 73H1995V15Z' fill='#EBF1F8' />
-							</svg>
+						<div className='footer-bottom__links'>
+							<p className='footer-bottom__link'>
+								<CustomLink
+									external={isOtherDomain}
+									to={createLink('/terms_of_use', isOtherDomain)}
+								>
+									Пользовательское соглашение
+								</CustomLink>
+							</p>
+							<p className='footer-bottom__link'>
+								<CustomLink
+									external={isOtherDomain}
+									to={createLink('/privacy_policy', isOtherDomain)}
+								>
+									Политика конфиденциальности
+								</CustomLink>
+							</p>
+							<p className='footer-bottom__link'>
+								<CustomLink
+									external={isOtherDomain}
+									to={createLink('/license', isOtherDomain)}
+								>
+									Лицензионное соглашение
+								</CustomLink>
+							</p>
 						</div>
-
-						<p className='footer-bottom__link'>
-							<CustomLink
-								external={isOtherDomain}
-								to={createLink('/terms_of_use', isOtherDomain)}
-							>
-								Пользовательское соглашение
-							</CustomLink>
-						</p>
-						<p className='footer-bottom__link'>
-							<CustomLink
-								external={isOtherDomain}
-								to={createLink('/privacy_policy', isOtherDomain)}
-							>
-								Политика конфиденциальности
-							</CustomLink>
-						</p>
 						<p className='footer-bottom__copyright'>
-							© {currentDate} <span>KIRA B2B маркетплейс.</span> Все права
-							защищены
+							© {currentDate} <span>KIRA B2B Сервис.</span> Все права
+							защищены.
+							Внимание! Информация на сайте не является публичной офертой.
 						</p>
 					</div>
 				</div>

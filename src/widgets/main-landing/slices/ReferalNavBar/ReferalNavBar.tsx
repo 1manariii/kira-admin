@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { Button } from "shared/ui/form/button";
 import { LinkJSX } from "shared/assets/svg/main/icons";
@@ -44,21 +44,34 @@ const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
 
     const { referralUrl, isPending, isError } = useReferralUrl();
 
-    if (referralUrl && !getValues('referralLink')) {
-        setValue('referralLink', referralUrl);
-    }
-
+    useEffect(() => {
+        if (referralUrl) {
+            setValue('referralLink', referralUrl, {
+                shouldValidate: false,
+                shouldDirty: false,
+                shouldTouch: false
+            });
+        }
+    }, [referralUrl, setValue]);
+    const copyReferralLink = () => {
+        const link = getValues('referralLink');
+        if (link) {
+            navigator.clipboard.writeText(link)
+                .then(() => {
+                    addAlertMessage("Ссылка скопирована в буфер обмена. Отправьте её клиенту.", "info");
+                })
+                .catch(() => {
+                    addAlertMessage("Не удалось скопировать ссылку", "error");
+                });
+        }
+    };
     const toggleLink = () => {
-        setIsLinkOpen(prev => {
-            const newValue = !prev;
-            if (!newValue) return newValue;
-
-            const referalLink = getValues('referralLink');
-            if (referalLink) {
-                navigator.clipboard.writeText(referalLink);
-            }
-            return newValue;
-        });
+        if (isLinkOpen) {
+            setIsLinkOpen(false);
+        } else {
+            copyReferralLink();
+            setIsLinkOpen(true);
+        }
     };
 
     const isActive = (path: string) => {
@@ -93,15 +106,18 @@ const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
                                     <span className="referal-nav-bar-link__title">
                                         Ссылка скопирована, отправьте её клиенту
                                     </span>
+
                                     <Input
                                         control={control}
                                         name="referralLink"
                                         startIcon={<ClipIcon />}
                                         readOnly
-                                        disabled
                                         placeholder={isPending ? "Загрузка ссылки..." : ""}
                                         aria-label="Реферальная ссылка"
+                                        onClick={copyReferralLink}
+                                        style={{ cursor: 'pointer' }}
                                     />
+
                                     <span className="referal-nav-bar-link__description">
                                         Зарегистрируйте клиента через эту ссылку и получайте 20% с каждого платежа.
                                     </span>

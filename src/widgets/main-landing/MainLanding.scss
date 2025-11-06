@@ -10,7 +10,6 @@
 
     // Адаптация для разных экранов
     @media (max-width: 1439px) {
-      max-width: 1380px;
       grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
     }
 

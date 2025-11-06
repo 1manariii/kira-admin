@@ -13,6 +13,7 @@ export const Input: FC<IPropsInput> = ({
   control,
   name,
   className,
+  readOnly,
   label,
   rules,
   info,
@@ -23,6 +24,7 @@ export const Input: FC<IPropsInput> = ({
   phone,
   type = 'text',
   noMargin,
+  onClick,
   onChange: onChangeInput,
   startIcon, // Новый пропс для иконки слева
   endIcon,   // Новый пропс для иконки справа
@@ -82,6 +84,7 @@ export const Input: FC<IPropsInput> = ({
               noMargin && 'no-margin',
               !label && 'no-label'
             )}
+            onClick={onClick}
             style={{ border: errorMessage ? '1px solid red' : '' }}
           >
             {phone ? (
@@ -139,6 +142,7 @@ export const Input: FC<IPropsInput> = ({
                     appearance: 'none'
                   }}
                   name={name}
+                  readOnly={readOnly}
                   onBlur={onBlur}
                   disabled={disabled}
                   value={type === 'checkbox' ? undefined : value}
