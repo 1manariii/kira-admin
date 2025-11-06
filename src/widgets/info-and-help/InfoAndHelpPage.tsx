@@ -19,7 +19,6 @@ import { useReferralClientList } from 'features/referral/api';
 import Cookies from 'js-cookie';
 
 const InfoAndHelpLanding = () => {
-    const { data: clientsData, isLoading, isError, error } = useReferralClientList();
     const navigate = useNavigate();
     const isAuthApp = Cookies.get('kira_access_token');
     const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
@@ -39,7 +38,7 @@ const InfoAndHelpLanding = () => {
     return (
         <>
             <div className="info-and-help__wrapper">
-                <ReferalNavBar countClientInitial={clientsData?.count}/>
+                <ReferalNavBar />
                 <div className='info-and-help__body container'>
                     <div className='info-and-help__nav'>
                         <ul className='info-and-help__nav-list'>

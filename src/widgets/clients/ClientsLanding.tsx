@@ -16,6 +16,7 @@ import { CloseIconJSX } from 'shared/assets/svg/common';
 import { SmartLink } from 'shared/ui/smart-link';
 import { useGetUser } from 'features/profile/api';
 import 'app/styles/App.scss'
+import { Loader } from 'shared/ui/loader';
 const ClientsLanding = () => {
     const navigate = useNavigate();
     const { userData } = useGetUser()
@@ -30,7 +31,7 @@ const ClientsLanding = () => {
     const { data: clientsData, isLoading, isError, error } = useReferralClientList(
         page,
         15,
-        search.trim() ? search : undefined
+        search.trim() ? search.trim() : undefined
     );
 
 
@@ -54,7 +55,7 @@ const ClientsLanding = () => {
         <>
             <div className="clients__wrapper">
                 <div className='clients__body'>
-                    <ReferalNavBar countClientInitial={clientsData?.count} />
+                    <ReferalNavBar />
 
                     <ReferalStatistics />
                     <FilterClients
@@ -62,90 +63,121 @@ const ClientsLanding = () => {
                         viewToggle={viewToggle}
                         filters={filters}
                         setFilters={setFilters}
-                        onSearchChange={setSearch} 
+                        onSearchChange={setSearch}
                     />
 
 
                     {/* Список клиентов */}
-                    {isLoading ? (
-                        <div className="clients__loading">Загрузка...</div>
-                    ) : isError ? (
-                        <div className='emptyproducts-wrapper container'>
-                            <div className="emptyproducts-container">
-                                <div className='emptyproducts-header'>
-                                    <div className="emptyproducts-icon">!</div>
-                                    <p className="emptyproducts-title">Окак</p>
-                                </div>
-                                <div className="emptyproducts-content">
-                                    <p className="emptyproducts-text">
-                                        К сожалению, мы не нашли у вас клиентов
-                                    </p>
-                                    {/* <ol className="emptyproducts-list">
+
+                    {viewToggle === 'grid' ? (
+                        <>
+                            <div className='clients__list-grid container'>
+                                <AddClientItem onClick={onClickButton} />
+                                {clients.map(client => (
+                                    <ClientItemGrid key={client.user_id} client={client} />
+                                ))}
+                            </div>
+                            {isLoading ? (
+                                <Loader isFixed />
+                            ) : isError ? (
+                                <div className='emptyproducts-wrapper container'>
+                                    <div className="emptyproducts-container">
+                                        <div className='emptyproducts-header'>
+                                            <div className="emptyproducts-icon">!</div>
+                                            <p className="emptyproducts-title">Окак</p>
+                                        </div>
+                                        <div className="emptyproducts-content">
+                                            <p className="emptyproducts-text">
+                                                К сожалению, мы не нашли у вас клиентов
+                                            </p>
+                                            {/* <ol className="emptyproducts-list">
                                     <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
                                     <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
                                 </ol> */}
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                    ) : clients.length === 0 ? (
-                        <div className='emptyproducts-wrapper container'>
-                            <div className="emptyproducts-container">
-                                <div className='emptyproducts-header'>
-                                    <div className="emptyproducts-icon">!</div>
-                                    <p className="emptyproducts-title">Окак</p>
-                                </div>
-                                <div className="emptyproducts-content">
-                                    <p className="emptyproducts-text">
-                                        К сожалению, мы не нашли у вас клиентов
-                                    </p>
-                                    {/* <ol className="emptyproducts-list">
+                            ) : clients.length === 0 && (
+                                <div className='emptyproducts-wrapper container'>
+                                    <div className="emptyproducts-container">
+                                        <div className='emptyproducts-header'>
+                                            <div className="emptyproducts-icon">!</div>
+                                            <p className="emptyproducts-title">Окак</p>
+                                        </div>
+                                        <div className="emptyproducts-content">
+                                            <p className="emptyproducts-text">
+                                                К сожалению, мы не нашли у вас клиентов
+                                            </p>
+                                            {/* <ol className="emptyproducts-list">
                                     <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
                                     <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
                                 </ol> */}
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                    ) : viewToggle === 'grid' ? (
-                        <div className='clients__list-grid container'>
-                            <AddClientItem onClick={onClickButton} />
-                            {clients.map(client => (
-                                <ClientItemGrid key={client.user_id} client={client} />
-                            ))}
-                        </div>
+                            )}
+                        </>
                     ) : (
                         <div className='clients__list-line container'>
+                            <Button className='line-btn' onClick={onClickButton}>
+                                Добавить клиента
+                            </Button>
                             {clients.map((client, i) => (
                                 <ClientItemLine key={client.user_id} client={client} id={i + 1} />
                             ))}
+                            {isLoading ? (
+                                <Loader isFixed />
+                            ) : isError ? (
+                                <div className='emptyproducts-wrapper container'>
+                                    <div className="emptyproducts-container">
+                                        <div className='emptyproducts-header'>
+                                            <div className="emptyproducts-icon">!</div>
+                                            <p className="emptyproducts-title">Окак</p>
+                                        </div>
+                                        <div className="emptyproducts-content">
+                                            <p className="emptyproducts-text">
+                                                К сожалению, мы не нашли у вас клиентов
+                                            </p>
+                                            {/* <ol className="emptyproducts-list">
+                                    <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
+                                    <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
+                                </ol> */}
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : clients.length === 0 && (
+                                <div className='emptyproducts-wrapper container'>
+                                    <div className="emptyproducts-container">
+                                        <div className='emptyproducts-header'>
+                                            <div className="emptyproducts-icon">!</div>
+                                            <p className="emptyproducts-title">Окак</p>
+                                        </div>
+                                        <div className="emptyproducts-content">
+                                            <p className="emptyproducts-text">
+                                                К сожалению, мы не нашли у вас клиентов
+                                            </p>
+                                            {/* <ol className="emptyproducts-list">
+                                    <li>Попробуйте сменить раскладку или изменить свой запрос (Напишите артикул товара или марку/модель).</li>
+                                    <li>Напишите в поддержку — какой товар вы ищете, а мы найдём для вас поставщиков.</li>
+                                </ol> */}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     )}
 
                     {/* Пагинация */}
-                    {!isError || clients.length > 0 && (
-                        <>
-                            <div className='onshow-more__wrapper container'>
-                                <div className='onshow-more__body'>
-                                    {viewToggle === 'grid' ? (
-                                        <ShowMore
-                                            onClick={handleLoadMore}
-                                            currentColor={!!(clientsData && page < clientsData.num_pages)}
-                                            text='Загрузить ещё'
-                                        />
-                                    ) : (
-                                        <>
-                                            <ShowMore
-                                                onClick={handleLoadMore}
-                                                currentColor={!!(clientsData && page < clientsData.num_pages)}
-                                                text='Загрузить ещё'
-                                            />
-                                            <Button className='line-btn' onClick={onClickButton}>
-                                                Добавить клиента
-                                            </Button>
-                                        </>
-                                    )}
-                                </div>
+                    {!isError && (
+                        <div className='onshow-more__wrapper container'>
+                            <div className='onshow-more__body'>
+                                <ShowMore
+                                    onClick={handleLoadMore}
+                                    currentColor={!!(clientsData && page < clientsData.num_pages)}
+                                    text='Загрузить ещё'
+                                />
                             </div>
-                        </>
+                        </div>
                     )}
                 </div>
             </div>

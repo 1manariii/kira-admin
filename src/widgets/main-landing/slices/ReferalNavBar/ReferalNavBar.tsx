@@ -12,12 +12,12 @@ import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
 import { CreateWithdrawalRequest } from "shared/services/types/referral.types";
 import Popup from "reactjs-popup";
 import { useReferralSummary } from "features/referral-stats/api";
+import { useReferralClientList } from "features/referral/api";
 
 interface IProps {
-    countClientInitial?: number;
 }
 
-const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
+const ReferalNavBar: FC<IProps> = () => {
     const location = useLocation();
     const { control, getValues, setValue, reset, handleSubmit } = useForm({
         defaultValues: {
@@ -27,6 +27,11 @@ const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
             comment: "",
         },
     });
+
+    const { data: clientsData } = useReferralClientList(
+        1,
+        15,
+    );
     const { data: summary, isLoading } = useReferralSummary();
     const [isWithdrawalOpen, setIsWithdrawalOpen] = useState(false);
     const { addAlertMessage } = useAlertMessage();
@@ -148,7 +153,7 @@ const ReferalNavBar: FC<IProps> = ({ countClientInitial }) => {
                         >
                             Мои клиенты
                         </a>
-                        <span className="referal-nav-bar__count">{countClientInitial || 0}</span>
+                        <span className="referal-nav-bar__count">{clientsData?.count || 0}</span>
                     </li>
                 </ul>
                 <div className="referal-nav-bar__item">

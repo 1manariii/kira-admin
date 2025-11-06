@@ -8,6 +8,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    margin-bottom: 40px;
 
     .onshow-more {
       &__wrapper {
@@ -41,7 +42,6 @@
 
         // Планшеты
         @media (max-width: 1440px) {
-          max-width: 1380px;
         }
 
         // Мобильные устройства
@@ -142,7 +142,7 @@
 
     // Большие планшеты (1200px - 1439px)
     @media (max-width: 1439px) {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
     // Планшеты (1024px - 1199px)
@@ -454,9 +454,29 @@
     margin-top: 50px;
     margin-bottom: 30px;
 
+    .line-btn {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0px 2px 10px 0px rgba(12, 11, 11, 0.05);
+      font-family: "Montserrat";
+      font-weight: 500;
+      height: auto;
+      font-style: Medium;
+      font-size: 16px;
+      line-height: 23px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      transition: all 0.3s ease-in-out;
+    }
+
     // Планшеты
     @media (max-width: 1440px) {
-      max-width: 1380px;
     }
 
     // Мобильные устройства
@@ -873,7 +893,6 @@
 
     // Планшеты
     @media (max-width: 1440px) {
-      max-width: 1380px;
     }
 
     // Адаптация для планшетов и мобильных
@@ -959,6 +978,7 @@
 
         .search-container.active {
           width: 50%;
+          border-radius: 10px;
 
           // Мобильные устройства
           @media (max-width: 1024px) {
@@ -1163,6 +1183,6 @@
 
 @media (min-width: 1440px) and (max-width: 1640px) {
   .clients__list-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }

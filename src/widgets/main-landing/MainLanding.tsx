@@ -17,12 +17,11 @@ import { useReferralClientList } from 'features/referral/api';
 const MainLanding = () => {
 	const navigate = useNavigate();
 	const isAuthApp = Cookies.get('kira_access_token');
-	const { data: clientsData, isLoading, isError, error } = useReferralClientList();
 	return (
 		<>
 			<div className="main-landing__wrapper">
 				<div className='main-landing__body'>
-					<ReferalNavBar countClientInitial={clientsData?.count}/>
+					<ReferalNavBar />
 					<ReferalStatistics />
 					<div className='main-landing__charts container'>
 						<BasicLineChart />
