@@ -256,6 +256,7 @@
         line-height: 22px;
         padding: 0 5px 15px 5px;
         margin: 0 20px;
+        width: stretch;
         border-bottom: rgba(235, 241, 248, 1) solid 1px;
 
         // Мобильные устройства
@@ -275,14 +276,15 @@
       }
 
       .info-flex {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        display: grid;
+        grid-template-rows: 1fr 1fr 1fr;
+        width: 100%;
+        // gap: 20px;
 
         // Мобильные устройства
-        @media (max-width: 480px) {
-          gap: 15px;
-        }
+        // @media (max-width: 480px) {
+        //   gap: 15px;
+        // }
       }
 
       .info-row {
@@ -290,8 +292,11 @@
         grid-template-columns: 40% 60%;
         padding: 15px 5px;
         margin: 0 20px;
-        border-bottom: rgba(235, 241, 248, 1) solid 1px;
 
+        &.center {
+          border-top: rgb(235, 241, 248) solid 1px;
+          border-bottom: rgba(235, 241, 248, 1) solid 1px;
+        }
         // Мобильные устройства
         @media (max-width: 767px) {
           margin: 0 15px;
@@ -365,7 +370,6 @@
 
       .contact-info {
         padding: 20px 25px;
-
         // Мобильные устройства
         @media (max-width: 767px) {
           padding: 15px 20px;

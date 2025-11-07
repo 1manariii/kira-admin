@@ -2,6 +2,7 @@ import React from 'react';
 import { Client } from 'shared/services/types/referral.types';
 
 const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
+  console.log("client", client)
   const formatDate = (isoDate: string | null): string => {
     if (!isoDate) return '—';
     const date = new Date(isoDate);
@@ -47,18 +48,22 @@ const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
 
       {/* Сетка с информацией */}
       <div className="info-flex">
-        <div className="info-row">
-          <div className="info-col">
-            <p className="label">Оплачено до:</p>
-            <p className="value">{formatDate(subscription.expired_at)}</p>
-          </div>
-          <div className="info-col">
-            <p className="label">Тариф:</p>
-            <p className="value">{subscription.tariff || '—'}</p>
-          </div>
+        {/* Контактная информация */}
+        <div className="contact-info">
+          <p>
+            <strong>Контактное лицо:</strong>{' '}
+            {client.first_name || ''} {client.last_name || ''}
+            {!client.first_name && !client.last_name && '—'}
+          </p>
+          <p>
+            <strong>Телефон:</strong> {client.phone_number || '—'}
+          </p>
+          <p>
+            <strong>Email:</strong> {client.email || '—'}
+          </p>
         </div>
 
-        <div className="info-row">
+        <div className="info-row center">
           <div className="info-col">
             <p className="label">Дата регистрации:</p>
             {/* ⚠️ Здесь была ошибка: вы использовали expired_at дважды */}
@@ -75,21 +80,17 @@ const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
             <p className="value">{(client.profit ?? 0).toLocaleString()} ₽</p>
           </div>
         </div>
-      </div>
 
-      {/* Контактная информация */}
-      <div className="contact-info">
-        <p>
-          <strong>Контактное лицо:</strong>{' '}
-          {client.first_name || ''} {client.last_name || ''}
-          {!client.first_name && !client.last_name && '—'}
-        </p>
-        <p>
-          <strong>Телефон:</strong> {client.phone_number || '—'}
-        </p>
-        <p>
-          <strong>Email:</strong> {client.email || '—'}
-        </p>
+        <div className="info-row">
+          <div className="info-col">
+            <p className="label">Оплачено до:</p>
+            <p className="value">{formatDate(subscription.expired_at)}</p>
+          </div>
+          <div className="info-col">
+            <p className="label">Тариф:</p>
+            <p className="value">{subscription.tariff || '—'}</p>
+          </div>
+        </div>
       </div>
     </div>
   );
