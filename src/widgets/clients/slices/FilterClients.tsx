@@ -275,6 +275,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                 toggleViewListLine()
                                 setIsSearchMode(false)
                                 setValue('search', '')
+                                onSearchChange('');
                             }}
                         >
                             <svg width='23' height='23' viewBox='0 0 23 23' fill='none' xmlns='http://www.w3.org/2000/svg'>
@@ -293,6 +294,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                 toggleViewListLine(true)
                                 setIsSearchMode(false)
                                 setValue('search', '')
+                                onSearchChange('');
                             }}
                         >
                             <svg width='23' height='23' viewBox='0 0 23 23' fill='none' xmlns='http://www.w3.org/2000/svg'>

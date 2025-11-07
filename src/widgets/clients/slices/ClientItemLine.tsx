@@ -1,32 +1,40 @@
 import React from 'react';
 import { Client } from 'shared/services/types/referral.types';
 
-// 👇 Теперь принимаем один пропс — объект Client
-const ClientItemLine: React.FC<{ client: Client, id: number }> = ({ client, id }) => {
-  // Форматируем дату из ISO в DD.MM.YY
-  const formatDate = (isoDate: string): string => {
+const ClientItemLine: React.FC<{ client: Client; id: number }> = ({ client, id }) => {
+  // Безопасное форматирование даты
+  const formatDate = (isoDate: string | null | undefined): string => {
+    if (!isoDate) return '—';
     const date = new Date(isoDate);
+    if (isNaN(date.getTime())) return '—';
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = String(date.getFullYear()).slice(-2);
     return `${day}.${month}.${year}`;
   };
 
-  // Определяем статус: демо или оплаченный
-  const statusText = client.subscription.is_demo ? 'Демо' : 'Оплачен';
+  // 🔑 Защита от null subscription
+  const subscription = client.subscription || {
+    is_demo: false,
+    expired_at: null,
+    tariff: '—',
+  };
+
+  const statusText = subscription.is_demo ? 'Демо' : 'Оплачен';
 
   const colorCard = (name: string) => {
     switch (name) {
       case 'Демо':
-        return 'demo'
+        return 'demo';
       case 'Оплачен':
-        return 'pay'
+        return 'pay';
       default:
-        return ''
+        return '';
     }
-  }
+  };
 
-  console.log(statusText, colorCard(statusText))
+  // Отладка (можно удалить после проверки)
+  // console.log({ id, client, subscription, statusText });
 
   return (
     <div className={`clients__list-line-item`}>
@@ -35,35 +43,39 @@ const ClientItemLine: React.FC<{ client: Client, id: number }> = ({ client, id }
         {id}
       </div>
 
-      {/* Название компании / имя */}
+      {/* Название компании / ФИО */}
       <div className="clients__list-line-item__name">
-        {client.company_name || `${client.first_name} ${client.last_name}`}
+        {client.company_name?.trim()
+          ? client.company_name
+          : `${client.first_name || ''} ${client.last_name || ''}`.trim() || '—'}
       </div>
 
-      {/* Дата регистрации (можно использовать created_at, если будет в API) */}
-      {/* Пока используем дату начала подписки как fallback */}
+      {/* Дата регистрации — лучше использовать client.created_at, если есть */}
       <div className="clients__list-line-item__datereg">
-        {formatDate(client.subscription.expired_at)}
+        {subscription.is_history && subscription.expired_at
+          ? formatDate(subscription.expired_at) // если исторический — используем expired_at как fallback (но лучше created_at!)
+          : '-'}
       </div>
 
       {/* Дата окончания подписки */}
       <div className="clients__list-line-item__datebuy">
-        {formatDate(client.subscription.expired_at)}
+        {formatDate(subscription.expired_at)}
       </div>
 
-      {/* Статус (Демо / Оплачен) */}
+      {/* Статус */}
       <div className="clients__list-line-item__status">
         {statusText}
       </div>
 
       {/* Тариф */}
       <div className="clients__list-line-item__tariff">
-        {client.subscription.tariff}
+        {subscription.tariff}
       </div>
 
-      {/* Действия (например, кнопка "Подробнее" или "Редактировать") */}
+      {/* Действия */}
       <div className="clients__list-line-item__actions">
-        {/* Здесь можно добавить иконку или кнопку, например: */}
+        {/* Например, можно добавить иконку просмотра */}
+        {/* <button className="icon-btn"><EyeIcon /></button> */}
       </div>
     </div>
   );

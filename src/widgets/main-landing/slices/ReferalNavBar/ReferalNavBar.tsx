@@ -171,8 +171,8 @@ const ReferalNavBar: FC<IProps> = () => {
                         }}
                     >
                         <div>
-                            <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 600 }}>Запрос на вывод средств</h3>
-                            <p style={{ color: '#666', marginTop: '8px', marginBottom: '24px' }}>
+                            <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 600, textAlign: 'center' }}>Запрос на вывод средств</h3>
+                            <p style={{ color: '#666', marginTop: '8px', marginBottom: '24px', textAlign: 'center' }}>
                                 Укажите контакт и сумму для вывода.
                             </p>
 
