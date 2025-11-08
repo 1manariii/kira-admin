@@ -1,38 +1,35 @@
-import { FC, useEffect, useState } from "react";
-import { useLocation } from "react-router";
-import { Button } from "shared/ui/form/button";
-import { LinkJSX } from "shared/assets/svg/main/icons";
-import './ReferalNavBar.scss';
-import { Input } from "shared/ui/form/input";
-import { useForm } from "react-hook-form"; // 👈 setValue — внутри useForm, не импортится отдельно
 import ClipIcon from "assets/ClipIcon";
-import { useReferralUrl } from "features/profile/api"; // 👈 Ваш кастомный хук
-import { useAlertMessage } from "shared/hooks";
-import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
-import { CreateWithdrawalRequest } from "shared/services/types/referral.types";
-import Popup from "reactjs-popup";
+import { useReferralUrl } from "features/profile/api";
 import { useReferralSummary } from "features/referral-stats/api";
 import { useReferralClientList } from "features/referral/api";
+import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
+import { FC, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { FaQuestionCircle } from "react-icons/fa";
+import { FaChartLine, FaLink, FaMoneyBillWave, FaUsers } from "react-icons/fa6";
+import { useLocation } from "react-router";
+import Popup from "reactjs-popup";
+import { useAlertMessage } from "shared/hooks";
+import { useMediaQuery } from "shared/hooks/useMediaQuery";
+import { Button } from "shared/ui/form/button";
+import { Input } from "shared/ui/form/input";
+import './ReferalNavBar.scss'
 
-interface IProps {
-}
+interface IProps { }
 
 const ReferalNavBar: FC<IProps> = () => {
     const location = useLocation();
-    const { control, getValues, setValue, reset, handleSubmit } = useForm({
+    const { control, getValues, setValue, handleSubmit } = useForm({
         defaultValues: {
-            referralLink: "",   // исправлено написание (см. ниже)
+            referralLink: "",
             contact: "",
-            amount: "",         // оставляем строкой — input возвращает строку
+            amount: "",
             comment: "",
         },
     });
 
-    const { data: clientsData } = useReferralClientList(
-        1,
-        15,
-    );
-    const { data: summary, isLoading } = useReferralSummary();
+    const { data: clientsData } = useReferralClientList(1, 15);
+    const { data: summary } = useReferralSummary();
     const [isWithdrawalOpen, setIsWithdrawalOpen] = useState(false);
     const { addAlertMessage } = useAlertMessage();
     const { mutate: createWithdrawal, isPending: isWithdrawalPending } = useCreateWithdrawal({
@@ -45,118 +42,158 @@ const ReferalNavBar: FC<IProps> = () => {
             console.error("Ошибка вывода:", error);
         },
     });
-    const [isLinkOpen, setIsLinkOpen] = useState(false);
 
-    const { referralUrl, isPending, isError } = useReferralUrl();
+    const [isLinkOpen, setIsLinkOpen] = useState(false);
+    const { referralUrl, isPending } = useReferralUrl();
+
+    // Адаптивность без библиотек
+    const isMobile = useMediaQuery('(max-width: 1150px)');
 
     useEffect(() => {
         if (referralUrl) {
             setValue('referralLink', referralUrl, {
                 shouldValidate: false,
                 shouldDirty: false,
-                shouldTouch: false
+                shouldTouch: false,
             });
         }
     }, [referralUrl, setValue]);
+
     const copyReferralLink = () => {
         const link = getValues('referralLink');
         if (link) {
             navigator.clipboard.writeText(link)
                 .then(() => {
-                    addAlertMessage("Ссылка скопирована в буфер обмена. Отправьте её клиенту.", "info");
+                    addAlertMessage("Ссылка скопирована. Отправьте её клиенту.", "info");
+                    if (isMobile) setIsLinkOpen(false); // на мобилке — закрыть после копирования
                 })
                 .catch(() => {
                     addAlertMessage("Не удалось скопировать ссылку", "error");
                 });
         }
     };
+
     const toggleLink = () => {
         if (isLinkOpen) {
             setIsLinkOpen(false);
         } else {
             copyReferralLink();
-            setIsLinkOpen(true);
+            if (!isMobile) setIsLinkOpen(true); // на десктопе — показать блок
         }
     };
 
     const isActive = (path: string) => {
-        if (path === '/') {
-            return location.pathname === '/';
-        }
+        if (path === '/') return location.pathname === '/';
         return location.pathname.startsWith(path);
     };
 
     return (
         <div className="referal-nav-bar__wrapper">
             <div className="referal-nav-bar__content container">
-                <div className="referal-nav-bar__item">
-                    <span>
-                        Баланс: <strong>{summary?.balance}</strong> RUB
-                    </span>
+                {/* Баланс */}
+                <div className="referal-nav-bar__item referal-nav-bar__item--balance">
+                    {!isMobile && (
+                        <span>
+                            Баланс: <strong>{summary?.balance?.toLocaleString() || 0}</strong> RUB
+                        </span>
+                    )}
+                    {isMobile && (
+                        <div className="referal-nav-bar__balance-mobile">
+                            <strong>{summary?.balance?.toLocaleString() || 0}</strong>
+                            <span>RUB</span>
+                        </div>
+                    )}
                 </div>
+
+                {/* Навигация */}
                 <ul className="referal-nav-bar__list">
-                    <li className="referal-nav-bar__list-item referal-nav-bar__list-item--dropdown">
+                    {/* Реферальная ссылка */}
+                    <li className="referal-nav-bar__list-item referal-nav-bar__list-item--link">
                         <button
-                            className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
+                            className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen && !isMobile ? 'active' : ''}`}
                             onClick={toggleLink}
                             disabled={isPending}
+                            aria-label="Реферальная ссылка"
                         >
-                            <LinkJSX className={`referal-icon ${isLinkOpen ? 'rotated' : ''}`} />
-                            Реферальная ссылка
+                            <FaLink size={isMobile ? 18 : 20} />
+                            {!isMobile && "Реферальная ссылка"}
+                            {isMobile && clientsData?.count && clientsData.count > 0 && (
+                                <span className="referal-nav-bar__count--mobile">{clientsData.count}</span>
+                            )}
                         </button>
 
-                        {isLinkOpen && (
+                        {/* Выпадашка — только на десктопе/планшете */}
+                        {!isMobile && isLinkOpen && (
                             <div className="referal-nav-bar-link__wrapper">
                                 <div className="referal-nav-bar-link__body">
                                     <span className="referal-nav-bar-link__title">
-                                        Ссылка скопирована, отправьте её клиенту
+                                        Ссылка скопирована
                                     </span>
-
                                     <Input
                                         control={control}
                                         name="referralLink"
                                         startIcon={<ClipIcon />}
                                         readOnly
-                                        placeholder={isPending ? "Загрузка ссылки..." : ""}
-                                        aria-label="Реферальная ссылка"
+                                        placeholder={isPending ? "Загрузка..." : ""}
                                         onClick={copyReferralLink}
                                         style={{ cursor: 'pointer' }}
                                     />
-
                                     <span className="referal-nav-bar-link__description">
-                                        Зарегистрируйте клиента через эту ссылку и получайте 20% с каждого платежа.
+                                        Зарегистрируйте клиента и получайте 20% с каждого платежа.
                                     </span>
                                 </div>
                             </div>
                         )}
                     </li>
+
+                    {/* Аналитика */}
                     <li className="referal-nav-bar__list-item">
                         <a
                             href="/"
                             className={`referal-nav-bar__link ${isActive('/') ? 'active' : ''}`}
+                            aria-label="Аналитика"
                         >
-                            Аналитика
+                            <FaChartLine size={isMobile ? 18 : 20} />
+                            {!isMobile && "Аналитика"}
                         </a>
                     </li>
+
+                    {/* Инструкции */}
                     <li className="referal-nav-bar__list-item">
                         <a
                             href="/info_and_help/"
                             className={`referal-nav-bar__link ${isActive('/info_and_help/') ? 'active' : ''}`}
+                            aria-label="Инструкции и помощь"
                         >
-                            Инструкции и помощь
+                            <FaQuestionCircle size={isMobile ? 18 : 20} />
+                            {!isMobile && "Инструкции"}
                         </a>
                     </li>
+
+                    {/* Мои клиенты */}
                     <li className="referal-nav-bar__list-item">
                         <a
                             href="/clients/"
                             className={`referal-nav-bar__link ${isActive('/clients/') ? 'active' : ''}`}
+                            aria-label={`Мои клиенты${clientsData?.count ? `, ${clientsData.count}` : ''}`}
                         >
-                            Мои клиенты
+                            <FaUsers size={isMobile ? 18 : 20} />
+                            {!isMobile ? (
+                                <>
+                                    Мои клиенты
+                                    <span className="referal-nav-bar__count">{clientsData?.count || 0}</span>
+                                </>
+                            ) : (
+                                clientsData?.count && clientsData.count > 0 && (
+                                    <span className="referal-nav-bar__count--mobile">{clientsData.count}</span>
+                                )
+                            )}
                         </a>
-                        <span className="referal-nav-bar__count">{clientsData?.count || 0}</span>
                     </li>
                 </ul>
-                <div className="referal-nav-bar__item">
+
+                {/* Вывод средств */}
+                <div className="referal-nav-bar__item referal-nav-bar__item--withdraw">
                     <Popup
                         open={isWithdrawalOpen}
                         onClose={() => setIsWithdrawalOpen(false)}
@@ -171,37 +208,37 @@ const ReferalNavBar: FC<IProps> = () => {
                         }}
                     >
                         <div>
-                            <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 600, textAlign: 'center' }}>Запрос на вывод средств</h3>
-                            <p style={{ color: '#666', marginTop: '8px', marginBottom: '24px', textAlign: 'center' }}>
+                            <h3 className="referal-popup__title">Запрос на вывод средств</h3>
+                            <p className="referal-popup__subtitle">
                                 Укажите контакт и сумму для вывода.
                             </p>
 
                             <form onSubmit={handleSubmit((data) => {
                                 const amount = Number(data.amount);
-                                if (!data.contact || !amount || amount <= 0) {
-                                    addAlertMessage('Заполните все поля корректно', 'error');
+                                if (!data.contact?.trim() || !amount || amount <= 0) {
+                                    addAlertMessage('Заполните все обязательные поля', 'error');
                                     return;
                                 }
 
                                 createWithdrawal({
-                                    contact: data.contact,
+                                    contact: data.contact.trim(),
                                     amount,
-                                    comment: data.comment || undefined,
+                                    comment: data.comment?.trim() || undefined,
                                 });
                             })}>
-                                <div style={{ marginBottom: '16px' }}>
+                                <div className="referal-popup__field">
                                     <Input control={control} name="contact" label="Контакт (email или телефон)*" />
                                 </div>
 
-                                <div style={{ marginBottom: '16px' }}>
+                                <div className="referal-popup__field">
                                     <Input control={control} name="amount" label="Сумма (RUB)*" />
                                 </div>
 
-                                <div style={{ marginBottom: '24px' }}>
+                                <div className="referal-popup__field">
                                     <Input control={control} name="comment" label="Комментарий (необязательно)" textArea />
                                 </div>
 
-                                <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                                <div className="referal-popup__actions">
                                     <Button
                                         type="button"
                                         onClick={() => setIsWithdrawalOpen(false)}
@@ -219,15 +256,6 @@ const ReferalNavBar: FC<IProps> = () => {
                                     <Button
                                         type="submit"
                                         disabled={isWithdrawalPending}
-                                        style={{
-                                            padding: '8px 16px',
-                                            background: '#8a7de7',
-                                            color: '#fff',
-                                            border: 'none',
-                                            borderRadius: '6px',
-                                            cursor: 'pointer',
-                                            opacity: isWithdrawalPending ? 0.7 : 1,
-                                        }}
                                     >
                                         {isWithdrawalPending ? 'Отправка...' : 'Отправить запрос'}
                                     </Button>
@@ -236,8 +264,11 @@ const ReferalNavBar: FC<IProps> = () => {
                         </div>
                     </Popup>
 
-                    <Button onClick={() => setIsWithdrawalOpen(true)}>
-                        Вывести средства
+                    <Button
+                        onClick={() => setIsWithdrawalOpen(true)}
+                        size={isMobile ? 'small' : 'default'}
+                    >
+                        {isMobile ? <FaMoneyBillWave size={16} /> : 'Вывести средства'}
                     </Button>
                 </div>
             </div>
