@@ -65,7 +65,6 @@ const ReferalNavBar: FC<IProps> = () => {
             navigator.clipboard.writeText(link)
                 .then(() => {
                     addAlertMessage("Ссылка скопирована. Отправьте её клиенту.", "info");
-                    if (isMobile) setIsLinkOpen(false); // на мобилке — закрыть после копирования
                 })
                 .catch(() => {
                     addAlertMessage("Не удалось скопировать ссылку", "error");
@@ -78,7 +77,7 @@ const ReferalNavBar: FC<IProps> = () => {
             setIsLinkOpen(false);
         } else {
             copyReferralLink();
-            if (!isMobile) setIsLinkOpen(true); // на десктопе — показать блок
+            setIsLinkOpen(true);
         }
     };
 
@@ -110,7 +109,7 @@ const ReferalNavBar: FC<IProps> = () => {
                     {/* Реферальная ссылка */}
                     <li className="referal-nav-bar__list-item referal-nav-bar__list-item--link">
                         <button
-                            className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen && !isMobile ? 'active' : ''}`}
+                            className={`referal-nav-bar__link referal-nav-bar__link-btn ${isLinkOpen ? 'active' : ''}`}
                             onClick={toggleLink}
                             disabled={isPending}
                             aria-label="Реферальная ссылка"
@@ -120,7 +119,7 @@ const ReferalNavBar: FC<IProps> = () => {
                         </button>
 
                         {/* Выпадашка — только на десктопе/планшете */}
-                        {!isMobile && isLinkOpen && (
+                        {isLinkOpen && (
                             <div className="referal-nav-bar-link__wrapper">
                                 <div className="referal-nav-bar-link__body">
                                     <span className="referal-nav-bar-link__title">
@@ -154,7 +153,7 @@ const ReferalNavBar: FC<IProps> = () => {
                             {!isMobile && "Аналитика"}
                         </a>
                     </li>
-                    
+
                     {/* Мои клиенты */}
                     <li className="referal-nav-bar__list-item">
                         <a
