@@ -117,9 +117,6 @@ const ReferalNavBar: FC<IProps> = () => {
                         >
                             <FaLink size={isMobile ? 18 : 20} />
                             {!isMobile && "Реферальная ссылка"}
-                            {isMobile && clientsData?.count && clientsData.count > 0 && (
-                                <span className="referal-nav-bar__count--mobile">{clientsData.count}</span>
-                            )}
                         </button>
 
                         {/* Выпадашка — только на десктопе/планшете */}
@@ -157,19 +154,7 @@ const ReferalNavBar: FC<IProps> = () => {
                             {!isMobile && "Аналитика"}
                         </a>
                     </li>
-
-                    {/* Инструкции */}
-                    <li className="referal-nav-bar__list-item">
-                        <a
-                            href="/info_and_help/"
-                            className={`referal-nav-bar__link ${isActive('/info_and_help/') ? 'active' : ''}`}
-                            aria-label="Инструкции и помощь"
-                        >
-                            <FaQuestionCircle size={isMobile ? 18 : 20} />
-                            {!isMobile && "Инструкции"}
-                        </a>
-                    </li>
-
+                    
                     {/* Мои клиенты */}
                     <li className="referal-nav-bar__list-item">
                         <a
@@ -190,6 +175,20 @@ const ReferalNavBar: FC<IProps> = () => {
                             )}
                         </a>
                     </li>
+
+                    {/* Инструкции */}
+                    <li className="referal-nav-bar__list-item">
+                        <a
+                            href="/info_and_help/"
+                            className={`referal-nav-bar__link ${isActive('/info_and_help/') ? 'active' : ''}`}
+                            aria-label="Инструкции и помощь"
+                        >
+                            <FaQuestionCircle size={isMobile ? 18 : 20} />
+                            {!isMobile && "Инструкции"}
+                        </a>
+                    </li>
+
+
                 </ul>
 
                 {/* Вывод средств */}
