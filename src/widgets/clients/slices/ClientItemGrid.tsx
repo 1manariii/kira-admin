@@ -2,7 +2,6 @@ import React from 'react';
 import { Client } from 'shared/services/types/referral.types';
 
 const ClientItemGrid: React.FC<{ client: Client }> = ({ client }) => {
-  console.log("client", client)
   const formatDate = (isoDate: string | null): string => {
     if (!isoDate) return '—';
     const date = new Date(isoDate);

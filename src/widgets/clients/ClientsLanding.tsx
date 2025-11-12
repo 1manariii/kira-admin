@@ -44,6 +44,7 @@ const ClientsLanding = () => {
 
     // Накапливаем клиентов при успешной загрузке новой страницы
     useEffect(() => {
+        console.log('search')
         if (pageData?.results) {
             if (page === 1) {
                 setAllClients(pageData.results);
@@ -54,6 +55,7 @@ const ClientsLanding = () => {
         }
         // Если results пустой при page=1 — возможно, нет клиентов
         if (page === 1 && pageData?.results?.length === 0) {
+            console.log('search 2')
             setAllClients([]);
             setHasMore(false);
         }
@@ -75,10 +77,9 @@ const ClientsLanding = () => {
 
     // Сброс страницы при изменении поиска или фильтров
     useEffect(() => {
+        console.log('clients', pageData, allClients)
         setPage(1);
-        if (search !== '') {
-            setAllClients([]);
-        }
+        setAllClients(pageData?.results || []);
         setHasMore(true);
     }, [search, filters]); // если фильтры влияют на API — добавьте их сюда
 

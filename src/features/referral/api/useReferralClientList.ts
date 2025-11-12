@@ -9,7 +9,6 @@ export const useReferralClientList = (
 ) => {
   return useQuery<ClientListResponse>({
     queryFn: () => {
-      console.log(search);
       return ReferralService.getClientList({
         page,
         page_size,

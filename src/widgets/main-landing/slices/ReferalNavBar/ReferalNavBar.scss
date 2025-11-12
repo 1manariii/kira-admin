@@ -70,7 +70,8 @@
   }
 
   &__list {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     align-items: center;
     justify-content: center;
     gap: 16px;
@@ -85,6 +86,8 @@
       position: relative;
       display: flex;
       align-items: center;
+      justify-content: center;
+      height: 100%;
     }
 
     &-item--link {
@@ -100,6 +103,7 @@
     text-decoration: none;
     color: rgba(34, 34, 34, 1);
     border-bottom: 2px solid transparent;
+    height: 100%;
     padding: 6px 8px;
     border-radius: 6px;
     transition: all 0.2s ease;
