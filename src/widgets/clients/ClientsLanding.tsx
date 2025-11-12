@@ -34,12 +34,12 @@ const ClientsLanding = () => {
         paid: true,
         demo: true
     });
-
+    const hasSearch = !!search.trim();
     // Загружаем ТОЛЬКО текущую страницу
     const { data: pageData, isLoading, isError, error } = useReferralClientList(
         page,
         15,
-        search.trim() ? search.trim() : undefined
+        hasSearch ? search.trim() : undefined
     );
 
     // Накапливаем клиентов при успешной загрузке новой страницы
@@ -76,7 +76,9 @@ const ClientsLanding = () => {
     // Сброс страницы при изменении поиска или фильтров
     useEffect(() => {
         setPage(1);
-        setAllClients([]);
+        if (search !== '') {
+            setAllClients([]);
+        }
         setHasMore(true);
     }, [search, filters]); // если фильтры влияют на API — добавьте их сюда
 
@@ -90,7 +92,6 @@ const ClientsLanding = () => {
 
         setAllClients(pageData?.results ? pageData?.results : [])
     }, [viewToggle]);
-
     return (
         <>
             <div className="clients__wrapper">
@@ -152,7 +153,16 @@ const ClientsLanding = () => {
                                 </div>
                                 <div className="emptyproducts-content">
                                     <p className="emptyproducts-text">
-                                        {error?.message || 'Не удалось загрузить клиентов'}
+                                        {/* @ts-ignore */}
+                                        {error.status === 404 ? (
+                                            <>
+                                                К сожалению, мы не нашли у вас клиентов
+                                            </>
+                                        ) : (
+                                            <>
+                                                {error?.message || 'Не удалось загрузить клиентов'}
+                                            </>
+                                        )}
                                     </p>
                                 </div>
                             </div>
@@ -172,7 +182,7 @@ const ClientsLanding = () => {
                         </div>
                     )}
                 </div>
-            </div>
+            </div >
 
             {!isAuthApp && (
                 <div className='profile-overlay fixed'>
@@ -192,7 +202,8 @@ const ClientsLanding = () => {
                         </div>
                     </div>
                 </div>
-            )}
+            )
+            }
         </>
     );
 };

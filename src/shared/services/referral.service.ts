@@ -38,11 +38,16 @@ const ReferralService = {
   },
 
   async getClientList({ page = 1, page_size = 50, search = "" }) {
-    const params = {
+    // Собираем параметры только с "истинными" значениями (но page/page_size нужны всегда)
+    const params: Record<string, any> = {
       page,
       page_size,
-      search,
     };
+
+    // Добавляем search ТОЛЬКО если он есть и не пустой
+    if (search && search.trim()) {
+      params.search = search.trim();
+    }
 
     const response = await axiosInstance.get<ClientListResponse>(
       getReferralUrl("/client"),
@@ -52,7 +57,9 @@ const ReferralService = {
     return response.data;
   },
 
-    async createWithdrawal(request: CreateWithdrawalRequest): Promise<CreateWithdrawalResponse> {
+  async createWithdrawal(
+    request: CreateWithdrawalRequest
+  ): Promise<CreateWithdrawalResponse> {
     const response = await axiosInstance.post<CreateWithdrawalResponse>(
       getReferralUrl("/withdrawal"),
       request

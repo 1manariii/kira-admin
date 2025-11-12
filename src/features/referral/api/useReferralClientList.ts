@@ -8,14 +8,16 @@ export const useReferralClientList = (
   search: string = ""
 ) => {
   return useQuery<ClientListResponse>({
-    queryFn: () =>
-      ReferralService.getClientList({
+    queryFn: () => {
+      console.log(search);
+      return ReferralService.getClientList({
         page,
         page_size,
         search,
-      }),
+      });
+    },
     queryKey: ["referral", "client-list", page, page_size, search],
     select: (data) => data,
-    retry: 0
+    retry: 0,
   });
 };
