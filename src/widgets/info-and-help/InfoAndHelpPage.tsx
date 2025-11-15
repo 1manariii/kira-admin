@@ -117,13 +117,13 @@ const InfoAndHelpLanding = () => {
                     </div>
                 </div>
             </div>
-            {/* {false && (
+            {true && (
                 <div className='profile-overlay fixed'>
                     <div className='profile-overlay-wrapper'>
                         <div className='profile-overlay-content'>
                             <p>
                                 Необходимо
-                                <SmartLink to='/login'> авторизоваться</SmartLink>
+                                <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
                             </p>
                         </div>
                         <div className='profile-overlay-close'>
@@ -135,7 +135,7 @@ const InfoAndHelpLanding = () => {
                         </div>
                     </div>
                 </div>
-            )} */}
+            )}
         </>
     );
 };
