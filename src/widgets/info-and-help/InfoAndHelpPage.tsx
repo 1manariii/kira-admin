@@ -43,18 +43,13 @@ const InfoAndHelpLanding = () => {
                                 </a>
                             </li>
                             <li className='info-and-help__nav-item'>
-                                <a href="#how_to_work" onClick={(e) => handleAnchorClick(e, 'how_to_work')}>
-                                    Формирование реферальной ссылки
-                                </a>
-                            </li>
-                            <li className='info-and-help__nav-item'>
-                                <a href="#tools" onClick={(e) => handleAnchorClick(e, 'tools')}>
+                                <a href="#signup" onClick={(e) => handleAnchorClick(e, 'signup')}>
                                     Регистрация клиента
                                 </a>
                             </li>
                             <li className='info-and-help__nav-item'>
                                 <a
-                                    href="#">
+                                    href="#how_to_withdrawal" onClick={(e) => handleAnchorClick(e, 'how_to_withdrawal')}>
                                     Как вывести средства?
                                 </a>
                             </li>
@@ -72,7 +67,7 @@ const InfoAndHelpLanding = () => {
                             </div>
                         </div>
 
-                        <div className='info-and-help__content-block' id='how_to_work'>
+                        <div className='info-and-help__content-block' id='signup'>
                             <h1 className='info-and-help__content-title'>Регистрация клиента</h1>
                             <div className='info-and-help__content-step-list'>
                                 <div className='info-and-help__content-step'>
@@ -108,7 +103,7 @@ const InfoAndHelpLanding = () => {
                             </div>
                         </div>
 
-                        <div className='info-and-help__content-block' id='tools'>
+                        <div className='info-and-help__content-block' id='how_to_withdrawal'>
                             <h1 className='info-and-help__content-title'>Как вывести средства?</h1>
                             <p className='info-and-help__content-description'>Доступную сумму для вывода Вы можете посмотреть на страницах Аналитика или Мои клиенты в графе Баланс.</p>
                             <div className='info-and-help__content-step-list'>
@@ -122,7 +117,7 @@ const InfoAndHelpLanding = () => {
                     </div>
                 </div>
             </div>
-            {!isAuthApp && (
+            {/* {false && (
                 <div className='profile-overlay fixed'>
                     <div className='profile-overlay-wrapper'>
                         <div className='profile-overlay-content'>
@@ -140,7 +135,7 @@ const InfoAndHelpLanding = () => {
                         </div>
                     </div>
                 </div>
-            )}
+            )} */}
         </>
     );
 };
