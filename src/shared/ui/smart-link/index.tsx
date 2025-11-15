@@ -34,14 +34,20 @@ export const SmartLink = ({
 				onClick={onClick}
 				{...rest}
 			>
-				{children} 
+				{children}
 			</NavLink>
 		);
 	}
 
-	if (typeof to === 'string' && to.includes('login') || to.includes('register')) {
+	if (typeof to === 'string' && (to.includes('login') || to.includes('register'))) {
 		const isAuthApp = Cookies.get('kira_login');
 		const token = Cookies.get('kira_access_token');
+
+		if (token) {
+			// Если уже авторизован — не показываем ссылку на вход
+			// (опционально: можно скрыть или заменить на "личный кабинет")
+			return null;
+		}
 
 		const currentHost = window.location.hostname;
 		const protocol = window.location.protocol;
@@ -59,15 +65,24 @@ export const SmartLink = ({
 		}
 
 		const targetHost = `id.${baseDomain}`;
-		const targetPath = !isAuthApp ? '/login' : '/register';
-		const targetUrl = `${protocol}//${targetHost}${port}${targetPath}`;
-		if (!token) {
-			return (
-				<a href={targetUrl} className={className}>
-					{children} 
-				</a>
-			)
+		const targetPort = port;
+
+		// 🔑 Парсим путь и параметры из `to`
+		const [path, query] = to.split('?');
+		const isLogin = path.includes('login');
+		const targetPath = isLogin ? '/login' : '/register';
+
+		// ✅ Формируем URL с сохранением query-параметров
+		let targetUrl = `${protocol}//${targetHost}${targetPort}${targetPath}`;
+		if (query) {
+			targetUrl += `?${query}`;
 		}
+
+		return (
+			<a href={targetUrl} className={className} {...rest}>
+				{children}
+			</a>
+		);
 	}
 
 	const isExternalLink = to.startsWith('http') || to.startsWith('//');
@@ -109,7 +124,7 @@ export const SmartLink = ({
 
 	return (
 		<NavLink to={to} className={className} onClick={handleClick} {...rest}>
-			{children} 
+			{children}
 		</NavLink>
 	);
 };

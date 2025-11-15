@@ -117,7 +117,7 @@ const InfoAndHelpLanding = () => {
                     </div>
                 </div>
             </div>
-            {true && (
+            {!isAuthApp && (
                 <div className='profile-overlay fixed'>
                     <div className='profile-overlay-wrapper'>
                         <div className='profile-overlay-content'>

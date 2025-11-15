@@ -191,7 +191,7 @@ const ClientsLanding = () => {
                         <div className='profile-overlay-content'>
                             <p>
                                 Необходимо
-                                <SmartLink to='/login'> авторизоваться</SmartLink>
+                                <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
                             </p>
                         </div>
                         <div className='profile-overlay-close'>
