@@ -235,7 +235,7 @@ const BasicPieChart = () => {
                                 className={styles.legendColorBox}
                                 style={{ backgroundColor: item.color }}
                             ></div>
-                            <span>{item.value} {item.label}</span>
+                            <span>{item.label} - {item.value}</span>
                         </div>
                     ))}
                 </div>
