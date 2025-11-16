@@ -90,8 +90,7 @@ const ClientsLanding = () => {
             console.log('[viewToggle] resetting search from', `"${search}"`, 'to ""');
             setSearch('');
         }
-
-        setAllClients(pageData?.results ? pageData?.results : [])
+        setPage(1)
     }, [viewToggle]);
     return (
         <>
@@ -171,7 +170,7 @@ const ClientsLanding = () => {
                     )}
 
                     {/* Кнопка "Загрузить ещё" */}
-                    {!isError && allClients.length > 0 && (
+                    {!isError && allClients.length > 0 && hasMore && (
                         <div className='onshow-more__wrapper container'>
                             <div className='onshow-more__body'>
                                 <ShowMore
