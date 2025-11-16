@@ -30,7 +30,6 @@ export const Input: FC<IPropsInput> = ({
   endIcon,   // Новый пропс для иконки справа
   ...props
 }) => {
-  console.log(error)
   const [showPassword, setShowPassword] = useState(false);
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);

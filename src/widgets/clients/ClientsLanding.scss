@@ -758,6 +758,14 @@
       padding: 10px 0;
       display: none;
     }
+
+    .MuiSwitch-thumb {
+      color: white;
+    }
+
+    .referal-nav-bar-link__wrapper {
+      z-index: 9;
+    }
   }
 
   &__body {

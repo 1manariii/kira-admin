@@ -1,5 +1,5 @@
 import SettingTableIcon from "assets/SettingTableIcon";
-import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from "react";
+import { Dispatch, FC, SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
@@ -116,7 +116,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
         }, 300);
         return () => clearTimeout(handler);
     }, [formSearchValue, onSearchChange]);
-    
+
     const handleSearchIconClick = () => {
         setIsSearchMode(prevState => !prevState);
     };
@@ -162,7 +162,20 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
         };
         return labels[key] || key;
     };
+    const dropdownRefClient = useRef<HTMLDivElement>(null);
 
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (open && dropdownRefClient.current && !dropdownRefClient.current.contains(event.target as Node)) {
+                handleClose(); // или setIsLinkOpen(false), в зависимости от реализации
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [open]);
     const searchIcon = useMemo(() => <SearchIcon />, []);
     return (
         <div className="filter-clients__wrapper">
@@ -192,8 +205,47 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                     />
                                 </div>
                             </div>
+                            <div>
 
-                            <Button onClick={handleOpen}><SettingTableIcon /></Button>
+                                <Button onClick={(event) => {
+                                    if (open) {
+                                        handleClose()
+                                    } else {
+                                        handleOpen(event)
+                                    }
+                                }}><SettingTableIcon /></Button>
+                                {open && (
+                                    <div
+                                        ref={dropdownRefClient}
+                                        className="referal-nav-bar-link__wrapper"
+                                    >
+                                        <div className="referal-nav-bar-link__body">
+                                            <ClickAwayListener onClickAway={handleClose}>
+                                                <div>
+                                                    {Object.entries(filters).map(([key, value]) => (
+                                                        <MenuItem key={key} sx={{ pl: 1 }}>
+                                                            <FormControlLabel
+                                                                control={
+                                                                    <IOSSwitch
+                                                                        checked={value}
+                                                                        onChange={() => handleToggle(key as keyof typeof filters)}
+                                                                        size="small"
+                                                                        sx={{
+                                                                            mr: '10px',
+                                                                        }}
+                                                                    />
+                                                                }
+                                                                label={getStatusLabel(key)}
+                                                                sx={{ width: '100%', margin: 0 }}
+                                                            />
+                                                        </MenuItem>
+                                                    ))}
+                                                </div>
+                                            </ClickAwayListener>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                             <Button onClick={handleSearchIconClick}>
                                 {isSearchMode ? (
                                     <CloseIconJSX />
@@ -202,7 +254,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                 )}</Button>
 
                             {/* Menu остается на месте */}
-                            <Menu
+                            {/* <Menu
                                 anchorEl={anchorEl}
                                 open={open}
                                 onClose={handleClose}
@@ -240,7 +292,7 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                         ))}
                                     </div>
                                 </ClickAwayListener>
-                            </Menu>
+                            </Menu> */}
                         </div>
                         <div className="filter-clients__grid-item">
                             <span>
