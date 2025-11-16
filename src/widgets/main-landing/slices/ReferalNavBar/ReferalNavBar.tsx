@@ -3,7 +3,7 @@ import { useReferralUrl } from "features/profile/api";
 import { useReferralSummary } from "features/referral-stats/api";
 import { useReferralClientList } from "features/referral/api";
 import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaQuestionCircle } from "react-icons/fa";
 import { FaChartLine, FaLink, FaMoneyBillWave, FaUsers } from "react-icons/fa6";
@@ -90,6 +90,21 @@ const ReferalNavBar: FC<IProps> = () => {
         setIsWithdrawalOpen(false)
     }
 
+    const dropdownRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (isLinkOpen && dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                toggleLink(); // или setIsLinkOpen(false), в зависимости от реализации
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isLinkOpen, toggleLink]);
+
     return (
         <div className="referal-nav-bar__wrapper">
             <div className="referal-nav-bar__content container">
@@ -124,7 +139,10 @@ const ReferalNavBar: FC<IProps> = () => {
 
                         {/* Выпадашка — только на десктопе/планшете */}
                         {isLinkOpen && (
-                            <div className="referal-nav-bar-link__wrapper">
+                            <div
+                                ref={dropdownRef}
+                                className="referal-nav-bar-link__wrapper"
+                            >
                                 <div className="referal-nav-bar-link__body">
                                     <span className="referal-nav-bar-link__title">
                                         Ссылка скопирована
@@ -139,7 +157,7 @@ const ReferalNavBar: FC<IProps> = () => {
                                         style={{ cursor: 'pointer' }}
                                     />
                                     <span className="referal-nav-bar-link__description">
-                                        Зарегистрируйте клиента и получайте 20% с каждого платежа.
+                                        Зарегистрируйте клиента и получайте 25% с каждого платежа.
                                     </span>
                                 </div>
                             </div>

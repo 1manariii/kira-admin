@@ -274,7 +274,7 @@ const TransactionHistory = () => {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <Typography className={styles.title} variant="h6">
-                        История поступлений
+                        История операций
                     </Typography>
                     <Tooltip title="Информация">
                         <IconButton size="small">
@@ -300,7 +300,7 @@ const TransactionHistory = () => {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <Typography className={styles.title} variant="h6">
-                        История поступлений
+                        История операций
                     </Typography>
                     <Tooltip title="Информация">
                         <IconButton size="small">
@@ -315,7 +315,7 @@ const TransactionHistory = () => {
                     </Tooltip>
                 </div>
                 <TableContainer className={styles.tableContainer}>
-                    <p className={styles.emptyState}>Поступлений пока нет</p>
+                    <p className={styles.emptyState}>операций пока нет</p>
                 </TableContainer>
             </div>
         );
@@ -325,7 +325,7 @@ const TransactionHistory = () => {
         <div className={styles.container}>
             <div className={styles.header}>
                 <Typography className={styles.title} variant="h6">
-                    История поступлений
+                    История операций
                 </Typography>
                 <Tooltip title="Информация">
                     <IconButton size="small">
