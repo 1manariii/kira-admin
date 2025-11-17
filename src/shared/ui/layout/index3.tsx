@@ -48,19 +48,18 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
 
   const navigateToMain = () => {
     if (window.location.hostname.includes('test')) {
-      window.location.href = 'kiratest.ru'
+      window.location.href = 'https://kiratest.ru'
     } else {
-      window.location.href = 'kira.pw'
+      window.location.href = 'https://kira.pw'
     }
     toggleMenu()
   }
 
   const navigateToProfile = () => {
-    navigate('/account/profile')
     if (window.location.hostname.includes('test')) {
-      window.location.href = 'kiratest.ru/account/profile'
+      window.location.href = 'https://kiratest.ru/account/profile';
     } else {
-      window.location.href = 'kira.pw/account/profile'
+      window.location.href = 'https://kira.pw/account/profile';
     }
     toggleProfile()
   }
@@ -68,7 +67,11 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
   const navigateLogout = async () => {
     await AuthService.logout()
     toggleProfile()
-    navigate('/')
+    if (window.location.hostname.includes('test')) {
+      window.location.href = 'https://kiratest.ru'
+    } else {
+      window.location.href = 'https://kira.pw'
+    }
   }
 
   // --- Прокрутка страницы ---
