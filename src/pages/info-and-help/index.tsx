@@ -24,12 +24,12 @@ const InfoAndHelp = () => {
     }, []);
     return (
         <div className="App">
-            <LazyLayout isBanner={!isAuthApp} />
+            <LazyLayout isBanner={!isAuthApp} isOtherDomain={true} />
             <Outlet />
             <main>
                 <InfoAndHelpLanding />
             </main>
-            <LazyFooter />
+            <LazyFooter isOtherDomain={true} />
         </div>
     );
 };

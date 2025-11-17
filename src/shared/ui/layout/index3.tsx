@@ -47,12 +47,21 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
   const navigate = useNavigate()
 
   const navigateToMain = () => {
-    navigate('/')
+    if (window.location.hostname.includes('test')) {
+      window.location.href = 'kiratest.ru'
+    } else {
+      window.location.href = 'kira.pw'
+    }
     toggleMenu()
   }
 
   const navigateToProfile = () => {
     navigate('/account/profile')
+    if (window.location.hostname.includes('test')) {
+      window.location.href = 'kiratest.ru/account/profile'
+    } else {
+      window.location.href = 'kira.pw/account/profile'
+    }
     toggleProfile()
   }
 
@@ -83,7 +92,7 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
 
   const toggleSettings = (onClose?: boolean) => {
     if (isOtherDomain) {
-      return (window.location.href = 'https://kira.pw/') 
+      return (window.location.href = 'https://kira.pw/')
     }
 
     if (isOpenSettings) {
