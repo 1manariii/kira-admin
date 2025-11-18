@@ -1,8 +1,6 @@
 import { useNavigate } from 'react-router';
-import Cookies from 'js-cookie';
 import { ReferalNavBar, ReferalStatistics } from 'widgets/main-landing/slices';
-import './ClientsLanding.scss';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, FC } from 'react';
 import AddClientItem from './slices/AddClientItem';
 import FilterClients from './slices/FilterClients';
 import ClientItemGrid from './slices/ClientItemGrid';
@@ -11,24 +9,24 @@ import { Button } from 'shared/ui/form/button';
 import { Client } from 'shared/services/types/referral.types';
 import { ShowMore } from 'shared/ui/form/show-more';
 import { useReferralClientList } from 'features/referral/api';
-import 'widgets/user-profile/navigation/ProfileNav.scss'
 import { CloseIconJSX } from 'shared/assets/svg/common';
 import { SmartLink } from 'shared/ui/smart-link';
-import { useGetUser } from 'features/profile/api';
-import 'app/styles/App.scss'
 import { Loader } from 'shared/ui/loader';
 
-const ClientsLanding = () => {
+import './ClientsLanding.scss';
+
+interface IProps {
+    isAuthApp: boolean;
+}
+
+const ClientsLanding:FC<IProps> = ({isAuthApp}) => {
     const navigate = useNavigate();
-    const { userData } = useGetUser();
 
     const [viewToggle, setViewToggle] = useState<'line' | 'grid'>('grid');
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
     const [allClients, setAllClients] = useState<Client[]>([]);
     const [hasMore, setHasMore] = useState(true);
-
-    const isAuthApp = Cookies.get('kira_access_token');
 
     const [filters, setFilters] = useState({
         paid: true,
@@ -44,7 +42,6 @@ const ClientsLanding = () => {
 
     // Накапливаем клиентов при успешной загрузке новой страницы
     useEffect(() => {
-        console.log('search')
         if (pageData?.results) {
             if (page === 1) {
                 setAllClients(pageData.results);
@@ -55,7 +52,6 @@ const ClientsLanding = () => {
         }
         // Если results пустой при page=1 — возможно, нет клиентов
         if (page === 1 && pageData?.results?.length === 0) {
-            console.log('search 2')
             setAllClients([]);
             setHasMore(false);
         }
@@ -77,17 +73,13 @@ const ClientsLanding = () => {
 
     // Сброс страницы при изменении поиска или фильтров
     useEffect(() => {
-        console.log('clients', pageData, allClients)
         setPage(1);
         setAllClients(pageData?.results || []);
         setHasMore(true);
     }, [search, filters]); // если фильтры влияют на API — добавьте их сюда
 
     useEffect(() => {
-        console.log('pageData', pageData)
-        console.log('allClients', allClients)
         if (search !== '') {
-            console.log('[viewToggle] resetting search from', `"${search}"`, 'to ""');
             setSearch('');
         }
         setPage(1)
@@ -190,7 +182,11 @@ const ClientsLanding = () => {
                         <div className='profile-overlay-content'>
                             <p>
                                 Необходимо
-                                <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
+                                {typeof window === 'undefined' ? (
+                                    <a href='https://kira.pw/login?redirect_uri=partner'> авторизоваться</a>
+                                ) : (
+                                    <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
+                                )}
                             </p>
                         </div>
                         <div className='profile-overlay-close'>
@@ -201,7 +197,7 @@ const ClientsLanding = () => {
                             </p>
                         </div>
                     </div>
-                </div>
+                </div >
             )
             }
         </>

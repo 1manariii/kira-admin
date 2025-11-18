@@ -1,13 +1,14 @@
 import Cookies from 'js-cookie';
-import { lazy, useEffect } from 'react';
+import { lazy, useContext, useEffect } from 'react';
 import { Outlet } from 'react-router';
+import CommonContext from 'services/AuthContext';
 import MainLanding from 'widgets/main-landing/MainLanding';
 
 const LazyLayout = lazy(() => import('shared/ui/layout/index3'))
 const LazyFooter = lazy(() => import('widgets/footer/index'))
 
 const Main = () => {
-	const isAuthApp = Cookies.get('kira_login');
+	const {authState: isAuthApp} = useContext(CommonContext);
 
 	useEffect(() => {
 		const appNode = window.document.querySelector('.App');
@@ -26,7 +27,7 @@ const Main = () => {
 			<LazyLayout isBanner={!isAuthApp} isOtherDomain={true} />
 			<Outlet />
 			<main>
-				<MainLanding />
+				<MainLanding isAuthApp={isAuthApp} />
 			</main>
 			<LazyFooter isOtherDomain={true} />
 		</div>

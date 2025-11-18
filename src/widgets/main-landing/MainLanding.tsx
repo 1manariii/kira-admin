@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router';
-import Cookies from 'js-cookie';
-import './MainLanding.scss'
 import { ReferalNavBar, ReferalStatistics } from './slices';
 import BasicBarChart from 'shared/ui/bar-chart';
 import BasicLineChart from 'shared/ui/line-chart';
@@ -11,12 +9,16 @@ import TransactionHistory from 'shared/ui/transaction-history';
 import { CloseIconJSX } from 'shared/assets/svg/common';
 import { SmartLink } from 'shared/ui/smart-link';
 import 'widgets/user-profile/navigation/ProfileNav.scss'
-import { useGetUser } from 'features/profile/api';
-import { useReferralClientList } from 'features/referral/api';
+import { FC } from 'react';
 
-const MainLanding = () => {
+import './MainLanding.scss'
+
+interface IProps {
+	isAuthApp: boolean;
+}
+
+const MainLanding: FC<IProps> = ({ isAuthApp }) => {
 	const navigate = useNavigate();
-	const isAuthApp = Cookies.get('kira_access_token');
 	return (
 		<>
 			<div className="main-landing__wrapper">
@@ -34,24 +36,28 @@ const MainLanding = () => {
 				</div>
 			</div>
 			{!isAuthApp && (
-					<div className='profile-overlay fixed'>
-						<div className='profile-overlay-wrapper'>
-							<div className='profile-overlay-content'>
-								<p>
-									Необходимо
+				<div className='profile-overlay fixed'>
+					<div className='profile-overlay-wrapper'>
+						<div className='profile-overlay-content'>
+							<p>
+								Необходимо
+								{typeof window !== 'undefined' ? (
 									<SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
-								</p>
-							</div>
-							<div className='profile-overlay-close'>
-								<p>
-									<button onClick={() => navigate(-1)}>
-										<CloseIconJSX />
-									</button>
-								</p>
-							</div>
+								) : (
+									<a href='https://id.kira.pw/login?redirect_uri=partner'> авторизоваться</a>
+								)}
+							</p>
+						</div>
+						<div className='profile-overlay-close'>
+							<p>
+								<button onClick={() => navigate(-1)}>
+									<CloseIconJSX />
+								</button>
+							</p>
 						</div>
 					</div>
-				)}
+				</div>
+			)}
 		</>
 	);
 };

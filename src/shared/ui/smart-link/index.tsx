@@ -43,12 +43,6 @@ export const SmartLink = ({
 		const isAuthApp = Cookies.get('kira_login');
 		const token = Cookies.get('kira_access_token');
 
-		if (token) {
-			// Если уже авторизован — не показываем ссылку на вход
-			// (опционально: можно скрыть или заменить на "личный кабинет")
-			return null;
-		}
-
 		const currentHost = window.location.hostname;
 		const protocol = window.location.protocol;
 		const port = window.location.port ? `:${window.location.port}` : '';

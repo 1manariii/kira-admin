@@ -1,17 +1,13 @@
 import SettingTableIcon from "assets/SettingTableIcon";
-import { Dispatch, FC, SetStateAction, useEffect, useMemo, useRef, useState } from "react";
+import { FC, useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
 
 import {
-    Menu,
     MenuItem,
-    Checkbox,
     FormControlLabel,
-    ClickAwayListener,
     Switch,
-    IconButton,
     styled,
     SwitchProps,
 } from '@mui/material';
@@ -171,9 +167,9 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
             }
         };
 
-        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('click', handleClickOutside);
         return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('click', handleClickOutside);
         };
     }, [open]);
     const searchIcon = useMemo(() => <SearchIcon />, []);
@@ -220,28 +216,26 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                         className="referal-nav-bar-link__wrapper"
                                     >
                                         <div className="referal-nav-bar-link__body">
-                                            <ClickAwayListener onClickAway={handleClose}>
-                                                <div>
-                                                    {Object.entries(filters).map(([key, value]) => (
-                                                        <MenuItem key={key} sx={{ pl: 1 }}>
-                                                            <FormControlLabel
-                                                                control={
-                                                                    <IOSSwitch
-                                                                        checked={value}
-                                                                        onChange={() => handleToggle(key as keyof typeof filters)}
-                                                                        size="small"
-                                                                        sx={{
-                                                                            mr: '10px',
-                                                                        }}
-                                                                    />
-                                                                }
-                                                                label={getStatusLabel(key)}
-                                                                sx={{ width: '100%', margin: 0 }}
-                                                            />
-                                                        </MenuItem>
-                                                    ))}
-                                                </div>
-                                            </ClickAwayListener>
+                                            <div>
+                                                {Object.entries(filters).map(([key, value]) => (
+                                                    <MenuItem key={key} sx={{ pl: 1 }}>
+                                                        <FormControlLabel
+                                                            control={
+                                                                <IOSSwitch
+                                                                    checked={value}
+                                                                    onChange={() => handleToggle(key as keyof typeof filters)}
+                                                                    size="small"
+                                                                    sx={{
+                                                                        mr: '10px',
+                                                                    }}
+                                                                />
+                                                            }
+                                                            label={getStatusLabel(key)}
+                                                            sx={{ width: '100%', margin: 0 }}
+                                                        />
+                                                    </MenuItem>
+                                                ))}
+                                            </div>
                                         </div>
                                     </div>
                                 )}

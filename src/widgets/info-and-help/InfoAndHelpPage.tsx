@@ -1,21 +1,23 @@
 import { useNavigate } from 'react-router';
 import { ReferalNavBar } from 'widgets/main-landing/slices';
-import { Button } from 'shared/ui/form/button';
 import refImg1 from 'assets/Ref_Step_1.png';
 import refImg2 from 'assets/Ref_Step_2.png';
 import refImg3 from 'assets/Ref_Step_3.png';
 import refImg4 from 'assets/Ref_Step_4.png';
 
-import './InfoAndHelpPage.scss';
-import { Referral1JSX, Referral2JSX, Referral3JSX } from 'shared/assets/svg/referral';
+import { Referral1JSX, Referral2JSX } from 'shared/assets/svg/referral';
 import { SmartLink } from 'shared/ui/smart-link';
 import { CloseIconJSX } from 'shared/assets/svg/common';
-import Cookies from 'js-cookie';
-import 'widgets/user-profile/navigation/ProfileNav.scss'
+import { FC } from 'react';
 
-const InfoAndHelpLanding = () => {
+import './InfoAndHelpPage.scss';
+
+interface IProps {
+    isAuthApp: boolean;
+}
+
+const InfoAndHelpLanding:FC<IProps> = ({isAuthApp}) => {
     const navigate = useNavigate();
-    const isAuthApp = Cookies.get('kira_access_token');
     const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
         e.preventDefault();
         // Обновляем URL
@@ -123,7 +125,11 @@ const InfoAndHelpLanding = () => {
                         <div className='profile-overlay-content'>
                             <p>
                                 Необходимо
-                                <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
+                                {typeof window === 'undefined' ? (
+                                    <a href='https://kira.pw/login?redirect_uri=partner'> авторизоваться</a>
+                                ) : (
+                                    <SmartLink to={`/login?redirect_uri=partner`}> авторизоваться</SmartLink>
+                                )}
                             </p>
                         </div>
                         <div className='profile-overlay-close'>
