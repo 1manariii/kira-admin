@@ -21,6 +21,7 @@ import {
 	FooterWhatsApp
 } from '../../shared/assets/svg/main/icons';
 import './Footer.scss'
+import { FaLink } from 'react-icons/fa6';
 
 interface IProps {
 	isOtherDomain?: boolean;
@@ -79,7 +80,7 @@ export const footerLink = [
 		otherResources: true,
 		to: 'https://partner.kira.pw/',
 		fullUrl: true,
-		icon: <ReportJSX />
+		icon: <FaLink />
 	},
 ];
 
