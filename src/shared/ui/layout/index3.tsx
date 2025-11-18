@@ -95,7 +95,11 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
 
   const toggleSettings = (onClose?: boolean) => {
     if (isOtherDomain) {
-      return (window.location.href = 'https://kira.pw/')
+      if (window.location.hostname.includes('test')) {
+        return (window.location.href = 'https://kiratest.ru/')
+      } else {
+        return (window.location.href = 'https://kira.pw/')
+      }
     }
 
     if (isOpenSettings) {

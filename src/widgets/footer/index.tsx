@@ -74,6 +74,13 @@ export const footerLink = [
 		fullUrl: true,
 		icon: <ReportJSX />
 	},
+	{
+		name: 'KIRA.Партнер',
+		otherResources: true,
+		to: 'https://partner.kira.pw/',
+		fullUrl: true,
+		icon: <ReportJSX />
+	},
 ];
 
 export const socialIcons = [

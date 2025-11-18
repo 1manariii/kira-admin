@@ -1,9 +1,9 @@
 import ClipIcon from "assets/ClipIcon";
-import { useReferralUrl } from "features/profile/api";
+import { useGetUser, useReferralUrl } from "features/profile/api";
 import { useReferralSummary } from "features/referral-stats/api";
 import { useReferralClientList } from "features/referral/api";
 import { useCreateWithdrawal } from "features/referral/api/useCreateWithdrawal";
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useContext, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaQuestionCircle } from "react-icons/fa";
 import { FaChartLine, FaLink, FaMoneyBillWave, FaUsers } from "react-icons/fa6";
@@ -14,11 +14,14 @@ import { useMediaQuery } from "shared/hooks/useMediaQuery";
 import { Button } from "shared/ui/form/button";
 import { Input } from "shared/ui/form/input";
 import './ReferalNavBar.scss'
+import CommonContext from "services/AuthContext";
 
 interface IProps { }
 
 const ReferalNavBar: FC<IProps> = () => {
     const location = useLocation();
+    const { userData } = useGetUser();
+    console.log(userData)
     const { control, getValues, setValue, handleSubmit } = useForm({
         defaultValues: {
             referralLink: "",
@@ -73,11 +76,15 @@ const ReferalNavBar: FC<IProps> = () => {
     };
 
     const toggleLink = () => {
-        if (isLinkOpen) {
-            setIsLinkOpen(false);
+        if (referralUrl || userData?.is_verified) {
+            if (isLinkOpen) {
+                setIsLinkOpen(false);
+            } else {
+                copyReferralLink();
+                setIsLinkOpen(true);
+            }
         } else {
-            copyReferralLink();
-            setIsLinkOpen(true);
+            addAlertMessage('Необходимо подтвердить Email','error')
         }
     };
 
