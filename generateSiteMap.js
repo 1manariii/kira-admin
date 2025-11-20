@@ -3,12 +3,9 @@ import { SitemapStream, streamToPromise } from 'sitemap';
 
 const routes = [
 	'/',
-	'/for-buyers/',
-	'/for-suppliers/',
-	'/for-agent/',
-	'/suppliers/',
- 	'/agents/',
-	'/search/'
+	'/clients/',
+	'/info_and_help/',
+	'/registration/'
 ];
 
 const sitemapStream = new SitemapStream({

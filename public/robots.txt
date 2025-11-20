@@ -1,18 +1,8 @@
 User-agent *
 
-Disallow: /accountprofile/
-Disallow: /account/
-Disallow: /login/
-Disallow: /accountemployees/
-Disallow: /accounthelp/
-Disallow: /accountpassword-change/
-Disallow: /accountrequest-suppliers/
-Disallow: /accountsources-statistics/
-Disallow: /accounttariffs/
-Disallow: /accountchat/
-Disallow: /accountagent/
-Disallow: /accountsupplier/
-Disallow: /projects/
+Disallow: /clients/
+Disallow: /info_and_helpount/
+Disallow: /registration/
 
 Clean-param: bx_sender_conversion_id&cm_id&utm&ref&search&code
 
