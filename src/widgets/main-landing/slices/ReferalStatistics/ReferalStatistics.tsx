@@ -1,6 +1,7 @@
 import { FC } from "react";
 import './ReferalStatistics.scss';
 import { useReferralSummary } from "features/referral-stats/api";
+import { TariffHelp } from "widgets/user-profile/tarrifs/TariffHelp";
 
 const ReferalStatistics: FC = () => {
   const { data: summary, isLoading } = useReferralSummary();
@@ -64,38 +65,42 @@ const ReferalStatistics: FC = () => {
     <div className="referal-statistics__wrapper">
       <div className="referal-statistics__content container">
         <div className="referal-statistics__item">
+          <TariffHelp value={'Сумма сделок по всем клиентам, приглашенным по Вашей реферальной ссылке'} />
           <span>
             <strong>{summary.total_turnover || 0}</strong> RUB
           </span>
-          Общий оборот
+          <p>Общий оборот</p>
         </div>
 
         <div className="referal-statistics__item">
+          <TariffHelp value={'Прогнозируемая сумма Вашего дохода'} />
           <span>
             <strong>{summary.potential || 0}</strong> RUB
           </span>
-          Потенциальный доход
+          <p>Потенциальный доход</p>
         </div>
 
         <div className="referal-statistics__item">
+          <TariffHelp value={'Процент пользователей, которые выполнили целевое действие после перехода по Вашей реферальной ссылке'} />
           <span>
             <strong>{summary.conversion_percent || 0}%</strong>
           </span>
-          Конверсия
+          <p>Конверсия</p>
         </div>
 
         <div className="referal-statistics__item">
+          <TariffHelp value={'Сумма, доступная к выводу'} />
           <span>
             <strong>{summary.balance || 0}</strong> RUB
           </span>
-          Баланс
+          <p>Баланс</p>
         </div>
 
         <div className="referal-statistics__item referal-statistics__item--wide">
           <span>
             <strong>{summary.total_withdrawal || 0}</strong> RUB
           </span>
-          Выведено
+          <p>Выведено</p>
         </div>
       </div>
     </div>
