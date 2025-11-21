@@ -92,6 +92,16 @@ const TariffAndDurationSelection = () => {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h3 className={styles.title}>Выбор тарифа и срока</h3>
+                    <div className={styles.yearSelector}>
+                        <select
+                            value={2025}
+                            className={styles.select}
+                        >
+                            <option key={2025} value={2025}>
+                                2025
+                            </option>
+                        </select>
+                    </div>
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
@@ -114,6 +124,16 @@ const TariffAndDurationSelection = () => {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h3 className={styles.title}>Выбор тарифа и срока</h3>
+                    <div className={styles.yearSelector}>
+                        <select
+                            value={2025}
+                            className={styles.select}
+                        >
+                            <option key={2025} value={2025}>
+                                2025
+                            </option>
+                        </select>
+                    </div>
                 </div>
                 <div className={styles.chartContainer}>
                     <div className={styles.chart}>
@@ -155,12 +175,16 @@ const TariffAndDurationSelection = () => {
         return shortLabels[label] || label;
     };
 
-    const popularTariffData = popularTariffItems.map(item => ({
-        id: item.label,
-        value: totalTariffs > 0 ? (item.value / totalTariffs) * 100 : 0,
-        label: `${getTariffLabel(item.label)} ${totalTariffs > 0 ? Math.round((item.value / totalTariffs) * 100) + '%' : '0%'}`,
-        color: item.color,
-    }));
+    const popularTariffData = popularTariffItems.map(item => {
+        const percent = totalTariffs > 0 ? Math.round((item.value / totalTariffs) * 100) : 0;
+        return {
+            id: item.label,
+            value: percent,
+            label: `${getTariffLabel(item.label)}: ${item.value}шт. — ${percent}%`,
+            color: item.color,
+            rawValue: item.value, // опционально, если понадобится позже
+        };
+    });
 
     // Формируем данные для "Оплаченного срока"
     const paidDurationItems = [
@@ -184,17 +208,32 @@ const TariffAndDurationSelection = () => {
         return shortLabels[label] || label;
     };
 
-    const paidDurationData = paidDurationItems.map(item => ({
-        id: item.label,
-        value: totalDurations > 0 ? (item.value / totalDurations) * 100 : 0,
-        label: `${getDurationLabel(item.label)} ${totalDurations > 0 ? Math.round((item.value / totalDurations) * 100) + '%' : '0%'}`,
-        color: item.color,
-    }));
+    const paidDurationData = paidDurationItems.map(item => {
+        const count = item.value ?? 0;
+        const percent = totalDurations > 0 ? Math.round((count / totalDurations) * 100) : 0;
+        return {
+            id: item.label,
+            value: percent, // PieChart ожидает процентное значение для сектора
+            label: `${getDurationLabel(item.label)}: ${count}шт. — ${percent}%`,
+            color: item.color,
+            rawValue: count, // опционально
+        };
+    });
 
     return (
         <div className={styles.container}>
             <div className={styles.header}>
                 <h3 className={styles.title}>Выбор тарифа и срока</h3>
+                <div className={styles.yearSelector}>
+                    <select
+                        value={2025}
+                        className={styles.select}
+                    >
+                        <option key={2025} value={2025}>
+                            2025
+                        </option>
+                    </select>
+                </div>
             </div>
 
             <div className={styles.chartContainer}>

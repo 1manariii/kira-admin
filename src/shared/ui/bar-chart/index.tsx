@@ -25,10 +25,10 @@ const BasicBarChart = () => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth < 768);
         };
-        
+
         checkMobile();
         window.addEventListener('resize', checkMobile);
-        
+
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
@@ -76,56 +76,56 @@ const BasicBarChart = () => {
             return {
                 height: 440,
                 fontSize: 12,
-                margin: { top: 20, right: 20, bottom: 40, left: 40 }
+                margin: { top: 15, right: 15, bottom: 15, left: 15 }
             };
         }
 
         const width = window.innerWidth;
-        
+
         if (width < 360) {
             return {
                 height: 220,
                 fontSize: 9,
-                margin: { top: 15, right: 5, bottom: 30, left: 35 }
+                margin: { top: 15, right: 15, bottom: 15, left: 15 }
             };
         }
-        
+
         if (width < 480) {
             return {
                 height: 260,
                 fontSize: 10,
-                margin: { top: 15, right: 8, bottom: 35, left: 38 }
+                margin: { top: 15, right: 15, bottom: 15, left: 15 }
             };
         }
-        
+
         if (width < 600) {
             return {
                 height: 300,
                 fontSize: 11,
-                margin: { top: 18, right: 12, bottom: 38, left: 40 }
+                margin: { top: 18, right: 18, bottom: 18, left: 18 }
             };
         }
-        
+
         if (width < 768) {
             return {
                 height: 340,
                 fontSize: 11,
-                margin: { top: 20, right: 15, bottom: 40, left: 42 }
+                margin: { top: 20, right: 20, bottom: 20, left: 20 }
             };
         }
-        
+
         if (width < 1024) {
             return {
                 height: 380,
                 fontSize: 12,
-                margin: { top: 20, right: 18, bottom: 40, left: 45 }
+                margin: { top: 18, right: 18, bottom: 18, left: 18 }
             };
         }
-        
+
         return {
             height: 440,
             fontSize: 12,
-            margin: { top: 20, right: 20, bottom: 40, left: 50 }
+            margin: { top: 20, right: 20, bottom: 20, left: 20 }
         };
     }, []);
 
@@ -204,9 +204,10 @@ const BasicBarChart = () => {
                             fontSize: fontSize,
                             fill: '#666666',
                         },
-                        label: 'Стоимость, ₽',
+                        label: 'Стоимость, ₽\u00A0\u00A0',
                         labelStyle: {
                             fontSize: fontSize,
+                            transformOrigin: '0 0',
                         },
                         min: 0,
                     }]}
@@ -219,7 +220,7 @@ const BasicBarChart = () => {
                     ]}
                     sx={{
                         '& .MuiChartsWrapper-root': {
-                            width: 'min-content !important'
+                            width: '100% !important'
                         },
                         '& .MuiChartsAxis-tickLabel': {
                             fontSize: `${fontSize}px !important`,
@@ -242,8 +243,8 @@ const BasicBarChart = () => {
                     </div>
                 </div>
                 <div className={styles.total}>
-                    Среднее за период: {months.length > 0 ? (totalAvgReceipt / months.length).toLocaleString('ru-RU', { 
-                        maximumFractionDigits: 2 
+                    Среднее за период: {months.length > 0 ? (totalAvgReceipt / months.length).toLocaleString('ru-RU', {
+                        maximumFractionDigits: 2
                     }) : '0'} ₽
                 </div>
             </div>

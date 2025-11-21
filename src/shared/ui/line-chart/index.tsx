@@ -38,51 +38,51 @@ const BasicLineChart = () => {
         }
 
         const width = window.innerWidth;
-        
+
         if (width < 360) {
             return {
-                height: 200,
+                height: 220,
                 fontSize: 9,
-                margin: { top: 15, right: 5, bottom: 25, left: 35 }
+                margin: { top: 15, right: 15, bottom: 15, left: 15 }
             };
         }
-        
+
         if (width < 480) {
             return {
-                height: 240,
+                height: 260,
                 fontSize: 10,
-                margin: { top: 15, right: 8, bottom: 30, left: 40 }
+                margin: { top: 15, right: 15, bottom: 15, left: 15 }
             };
         }
-        
+
         if (width < 600) {
             return {
-                height: 280,
+                height: 300,
                 fontSize: 11,
-                margin: { top: 18, right: 12, bottom: 35, left: 42 }
+                margin: { top: 18, right: 18, bottom: 18, left: 18 }
             };
         }
-        
+
         if (width < 768) {
             return {
-                height: 320,
+                height: 340,
                 fontSize: 11,
-                margin: { top: 20, right: 15, bottom: 38, left: 45 }
+                margin: { top: 20, right: 20, bottom: 20, left: 20 }
             };
         }
-        
+
         if (width < 1024) {
             return {
-                height: 350,
+                height: 380,
                 fontSize: 12,
-                margin: { top: 20, right: 18, bottom: 40, left: 45 }
+                margin: { top: 18, right: 18, bottom: 18, left: 18 }
             };
         }
-        
+
         return {
-            height: 400,
+            height: 440,
             fontSize: 12,
-            margin: { top: 20, right: 20, bottom: 40, left: 50 }
+            margin: { top: 20, right: 20, bottom: 20, left: 20 }
         };
     }, []);
 
@@ -106,6 +106,16 @@ const BasicLineChart = () => {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h3 className={styles.title}>Динамика оборота</h3>
+                    <div className={styles.yearSelector}>
+                        <select
+                            value={2025}
+                            className={styles.select}
+                        >
+                            <option key={2025} value={2025}>
+                                2025
+                            </option>
+                        </select>
+                    </div>
                 </div>
                 <div className={styles.chartContainer}>
                     <p className={`${styles.emptyState} ${styles.loadingState}`}>
@@ -120,6 +130,16 @@ const BasicLineChart = () => {
         <div className={styles.container}>
             <div className={styles.header}>
                 <h3 className={styles.title}>Динамика оборота</h3>
+                <div className={styles.yearSelector}>
+                    <select
+                        value={2025}
+                        className={styles.select}
+                    >
+                        <option key={2025} value={2025}>
+                            2025
+                        </option>
+                    </select>
+                </div>
             </div>
 
             <div className={styles.chartContainer}>

@@ -26,11 +26,11 @@ const MainLanding: FC<IProps> = ({ isAuthApp }) => {
 					<ReferalNavBar />
 					<ReferalStatistics />
 					<div className='main-landing__charts container'>
+						<RegistrationConversion />
 						<BasicLineChart />
 						<BasicBarChart />
-						<BasicPieChart />
-						<RegistrationConversion />
 						<TariffAndDurationSelection />
+						<BasicPieChart />
 						<TransactionHistory />
 					</div>
 				</div>

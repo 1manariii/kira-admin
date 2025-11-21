@@ -136,7 +136,7 @@ const RegistrationConversion = () => {
         return (
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <h3 className={styles.title}>Конверсия по количеству регистраций</h3>
+                    <h3 className={styles.title}>Количество регистраций</h3>
                     <div className={styles.yearSelector}>
                         <select
                             value={2025}
@@ -160,7 +160,7 @@ const RegistrationConversion = () => {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h3 className={styles.title}>Конверсия по количеству регистраций</h3>
+                <h3 className={styles.title}>Количество регистраций</h3>
                 <div className={styles.yearSelector}>
                     <select
                         value={2025}

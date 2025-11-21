@@ -153,10 +153,10 @@ const TransactionHistory = () => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth < 768);
         };
-        
+
         checkMobile();
         window.addEventListener('resize', checkMobile);
-        
+
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
@@ -260,10 +260,10 @@ const TransactionHistory = () => {
     const renderMobileTable = () => (
         <div className={styles.mobileTable}>
             {sortedTransactions.map((transaction, index) => (
-                <MobileTransactionCard 
-                    key={index} 
-                    transaction={transaction} 
-                    index={index} 
+                <MobileTransactionCard
+                    key={index}
+                    transaction={transaction}
+                    index={index}
                 />
             ))}
         </div>
@@ -273,20 +273,9 @@ const TransactionHistory = () => {
         return (
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <Typography className={styles.title} variant="h6">
+                    <h3 className={styles.title}>
                         История операций
-                    </Typography>
-                    <Tooltip title="Информация">
-                        <IconButton size="small">
-                            <svg
-                                className={styles.infoIcon}
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                            >
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
-                            </svg>
-                        </IconButton>
-                    </Tooltip>
+                    </h3>
                 </div>
                 <TableContainer className={styles.tableContainer}>
                     <p className={styles.loadingState}>Загрузка данных...</p>
@@ -299,20 +288,9 @@ const TransactionHistory = () => {
         return (
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <Typography className={styles.title} variant="h6">
+                    <h3 className={styles.title}>
                         История операций
-                    </Typography>
-                    <Tooltip title="Информация">
-                        <IconButton size="small">
-                            <svg
-                                className={styles.infoIcon}
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                            >
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
-                            </svg>
-                        </IconButton>
-                    </Tooltip>
+                    </h3>
                 </div>
                 <TableContainer className={styles.tableContainer}>
                     <p className={styles.emptyState}>операций пока нет</p>
@@ -324,20 +302,9 @@ const TransactionHistory = () => {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <Typography className={styles.title} variant="h6">
+                <h3 className={styles.title}>
                     История операций
-                </Typography>
-                <Tooltip title="Информация">
-                    <IconButton size="small">
-                        <svg
-                            className={styles.infoIcon}
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                        >
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
-                        </svg>
-                    </IconButton>
-                </Tooltip>
+                </h3>
             </div>
 
             <TableContainer className={styles.tableContainer}>
@@ -345,7 +312,7 @@ const TransactionHistory = () => {
                 <div className={styles.desktopTable}>
                     {renderDesktopTable()}
                 </div>
-                
+
                 {/* Мобильная версия */}
                 {renderMobileTable()}
             </TableContainer>
