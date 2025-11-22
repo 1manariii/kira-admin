@@ -37,7 +37,17 @@ const ReferralService = {
     return response.data;
   },
 
-  async getClientList({ page = 1, page_size = 50, search = "" }) {
+  async getClientList({
+    page = 1,
+    page_size = 50,
+    search = "",
+    type, 
+  }: {
+    page?: number;
+    page_size?: number;
+    search?: string;
+    type?: string[]; 
+  }) {
     // Собираем параметры только с "истинными" значениями (но page/page_size нужны всегда)
     const params: Record<string, any> = {
       page,
@@ -47,6 +57,12 @@ const ReferralService = {
     // Добавляем search ТОЛЬКО если он есть и не пустой
     if (search && search.trim()) {
       params.search = search.trim();
+    }
+
+    // 🔑 Ключевое: добавляем type как повторяющийся query-параметр
+    if (type && type.length > 0) {
+      // Axios автоматически преобразует массив в `?type=A&type=B`, если передать как params.type = [...]
+      params.type = type;
     }
 
     const response = await axiosInstance.get<ClientListResponse>(

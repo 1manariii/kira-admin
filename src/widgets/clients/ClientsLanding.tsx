@@ -29,17 +29,16 @@ const ClientsLanding:FC<IProps> = ({isAuthApp}) => {
     const [hasMore, setHasMore] = useState(true);
 
     const [filters, setFilters] = useState({
-        paid: true,
-        demo: true
+        type: [] as string[]
     });
     const hasSearch = !!search.trim();
     // Загружаем ТОЛЬКО текущую страницу
     const { data: pageData, isLoading, isError, error } = useReferralClientList(
         page,
         15,
-        hasSearch ? search.trim() : undefined
+        hasSearch ? search.trim() : undefined,
+        filters.type.length > 0 ? filters.type : undefined 
     );
-
     // Накапливаем клиентов при успешной загрузке новой страницы
     useEffect(() => {
         if (pageData?.results) {
@@ -53,6 +52,7 @@ const ClientsLanding:FC<IProps> = ({isAuthApp}) => {
         // Если results пустой при page=1 — возможно, нет клиентов
         if (page === 1 && pageData?.results?.length === 0) {
             setAllClients([]);
+            setFilters({type: []})
             setHasMore(false);
         }
     }, [pageData, page]);

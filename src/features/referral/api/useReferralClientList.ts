@@ -5,7 +5,8 @@ import { ClientListResponse } from "shared/services/types/referral.types";
 export const useReferralClientList = (
   page: number = 1,
   page_size: number = 50,
-  search: string = ""
+  search: string = "",
+  type?: string[]
 ) => {
   return useQuery<ClientListResponse>({
     queryFn: () => {
@@ -13,9 +14,10 @@ export const useReferralClientList = (
         page,
         page_size,
         search,
+        type
       });
     },
-    queryKey: ["referral", "client-list", page, page_size, search],
+    queryKey: ["referral", "client-list", page, page_size, search, type],
     select: (data) => data,
     retry: 0,
   });

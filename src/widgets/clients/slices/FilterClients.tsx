@@ -78,12 +78,10 @@ interface IProps {
     toggleViewListLine: (isLine?: boolean) => void;
     viewToggle: 'line' | 'grid';
     filters: {
-        paid: boolean;
-        demo: boolean;
+        type: string[];
     };
     setFilters: React.Dispatch<React.SetStateAction<{
-        paid: boolean;
-        demo: boolean;
+        type: string[];
     }>>;
     onSearchChange: (value: string) => void; // ← ДОБАВЬТЕ ЭТУ СТРОКУ
 }
@@ -144,17 +142,26 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
         setAnchorEl(null);
     };
 
-    const handleToggle = (key: keyof typeof filters) => {
-        setFilters(prev => ({
-            ...prev,
-            [key]: !prev[key],
-        }));
+    const handleTypeToggle = (typeValue: string) => {
+        setFilters(prev => {
+            const isCurrentlySelected = prev.type.includes(typeValue);
+            const newType = isCurrentlySelected
+                ? prev.type.filter(t => t !== typeValue)
+                : [...prev.type, typeValue];
+
+            return { ...prev, type: newType };
+        });
     };
+
     // Следим за значением поля в форме
     const getStatusLabel = (key: string) => {
         const labels: Record<string, string> = {
-            paid: 'Оплаченный период',
-            demo: 'Демо'
+            PAID: 'Оплаченный период',
+            PAID_ENDS: 'Оплаченный период завершается',
+            PAID_IS_OVER: 'Оплаченный период завершен',
+            DEMO: 'Пробный период',
+            DEMO_ENDS: 'Пробный период завершается',
+            DEMO_IS_OVER: 'Пробный период завершен'
         };
         return labels[key] || key;
     };
@@ -217,20 +224,25 @@ const FilterClients: FC<IProps> = ({ viewToggle, toggleViewListLine, filters, se
                                     >
                                         <div className="referal-nav-bar-link__body">
                                             <div>
-                                                {Object.entries(filters).map(([key, value]) => (
-                                                    <MenuItem key={key} sx={{ pl: 1 }}>
+                                                {[
+                                                    'PAID',
+                                                    'PAID_ENDS',
+                                                    'PAID_IS_OVER',
+                                                    'DEMO',
+                                                    'DEMO_ENDS',
+                                                    'DEMO_IS_OVER'
+                                                ].map((typeValue) => (
+                                                    <MenuItem key={typeValue} sx={{ pl: 1 }}>
                                                         <FormControlLabel
                                                             control={
                                                                 <IOSSwitch
-                                                                    checked={value}
-                                                                    onChange={() => handleToggle(key as keyof typeof filters)}
+                                                                    checked={filters.type.includes(typeValue)}
+                                                                    onChange={() => handleTypeToggle(typeValue)}
                                                                     size="small"
-                                                                    sx={{
-                                                                        mr: '10px',
-                                                                    }}
+                                                                    sx={{ mr: '10px' }}
                                                                 />
                                                             }
-                                                            label={getStatusLabel(key)}
+                                                            label={getStatusLabel(typeValue)}
                                                             sx={{ width: '100%', margin: 0 }}
                                                         />
                                                     </MenuItem>
