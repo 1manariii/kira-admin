@@ -7,7 +7,7 @@ export default function SearchIcon() {
             height="24"
             viewBox="0 0 24 24"
             strokeWidth="1.5"
-            stroke="white"
+            stroke="currentColor"
         >
             <path
                 strokeLinecap="round"

@@ -1,6 +1,6 @@
 import { Route } from '../+types/root';
 import { SuspenseWrapper } from 'app/providers/suspense';
-import Main from 'pages/main';
+import MainPage from 'pages/main';
 
 export function meta({ }: Route.MetaArgs) {
 	return [
@@ -15,12 +15,12 @@ export async function loader({ params }: Route.LoaderArgs) {
 	return { id: params.id };
 }
 
-export default function MainPage({
+export default function MainRoute({
 	params,
 }: Route.ComponentProps) {
 	return (
 		<SuspenseWrapper>
-			<Main />		
+			<MainPage />		
 		</SuspenseWrapper>
 	);
 };

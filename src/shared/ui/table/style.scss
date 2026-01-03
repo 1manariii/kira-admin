@@ -1,0 +1,153 @@
+// Основной блок таблицы
+.table {
+  &__mobile-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  &__mobile-card {
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background-color: white;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      transition-property: box-shadow;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+  }
+
+  &__mobile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__mobile-card-title {
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: #1f2937;
+  }
+
+  &__mobile-card-info {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #4b5563;
+    margin-top: 0.25rem;
+  }
+
+  &__mobile-card-label {
+    font-weight: 500;
+  }
+
+  &__mobile-card-id-badge {
+    padding: 0.5rem;
+    background-color: var(--main-color);
+    color: white;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+  }
+
+  &__desktop-wrapper {
+    overflow: auto;
+    height: 600px;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    background-color: white;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    position: relative;
+    width: 100%;
+  }
+
+  &__desktop-table {
+    min-width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__desktop-thead {
+    position: sticky;
+    top: 0;
+    background-color: #f9fafb;
+    z-index: 10;
+  }
+
+  &__desktop-row {
+    border-bottom: 1px solid #e5e7eb;
+
+    &:hover {
+      background-color: #f9fafb;
+      transition-property: background-color;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+  }
+
+  &__desktop-header-cell {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    background-color: #f9fafb;
+
+    &--checkbox {
+      width: 1%;
+      white-space: nowrap;
+      text-align: center;
+    }
+  }
+
+  &__desktop-data-cell {
+    padding: 1rem;
+
+    &--checkbox {
+      text-align: center;
+      vertical-align: middle;
+    }
+  }
+
+  &__select-all-checkbox,
+  &__select-row-checkbox {
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid #d1d5db;
+    border-radius: 0.25rem;
+    margin: 0 auto;
+    background-color: white;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:checked {
+      background-color: var(--main-color, #000);
+      border-color: var(--main-color, #000);
+
+      &::after {
+        content: "";
+        display: block;
+        position: relative;
+        left: 3px;
+        top: 1px;
+        width: 4px;
+        height: 8px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--main-color, #000);
+    }
+  }
+}

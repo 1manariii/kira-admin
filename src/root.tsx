@@ -13,10 +13,8 @@ import { MainProvider } from './app/providers'
 import type { Route } from './+types/root'
 
 import { SuspenseWrapper } from 'app/providers/suspense'
-import { lazy } from 'react'
 import NotFound from './pages/not-found/index'
 import 'app/styles/App.scss'
-import 'widgets/user-profile/navigation/ProfileNav.scss'
 
 // Подключаем внешние шрифты и CSS
 export const links: Route.LinksFunction = () => [

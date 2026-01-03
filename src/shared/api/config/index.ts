@@ -33,3 +33,4 @@ export const getUtilsUrl = (string: string) => `/utils${string}`;
 export const getReportUrl = (string: string) => `/report${string}`;
 export const getPaymentUrl = (string: string) => `/payment${string}`;
 export const getReferralUrl = (string: string) => `/referral${string}`;
+export const getAdminUrl = (string: string) => `/admin${string}`;

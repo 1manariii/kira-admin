@@ -1,0 +1,36 @@
+.breadcrumbs {
+  margin-bottom: 20px;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__link {
+    color: #3b82f6; // blue-500
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__link--current {
+    color: #6b7280; // gray-500
+  }
+
+  &__separator {
+    color: #6b7280; // gray-500
+  }
+}

@@ -1,0 +1,1 @@
+export {TypesCompanyTable} from './TypesCompanyTable/TypesCompanyTable'

@@ -1,14 +1,12 @@
-import Cookies from 'js-cookie';
 import { lazy, useContext, useEffect } from 'react';
-import { Outlet } from 'react-router';
 import CommonContext from 'services/AuthContext';
+import { AdminLayout } from 'shared/ui/admin-layout';
 import MainLanding from 'widgets/main-landing/MainLanding';
 
 const LazyLayout = lazy(() => import('shared/ui/layout/index3'))
-const LazyFooter = lazy(() => import('widgets/footer/index'))
 
-const Main = () => {
-	const {authState: isAuthApp} = useContext(CommonContext);
+const MainPage = () => {
+	const { authState: isAuthApp } = useContext(CommonContext);
 
 	useEffect(() => {
 		const appNode = window.document.querySelector('.App');
@@ -25,13 +23,11 @@ const Main = () => {
 	return (
 		<div className="App">
 			<LazyLayout isBanner={!isAuthApp} isOtherDomain={true} />
-			<Outlet />
-			<main>
-				<MainLanding isAuthApp={isAuthApp} />
-			</main>
-			<LazyFooter isOtherDomain={true} />
+			<AdminLayout isAuthApp={isAuthApp}>
+				<MainLanding />
+			</AdminLayout>
 		</div>
 	);
 };
 
-export default Main;
+export default MainPage;

@@ -143,8 +143,6 @@ const Layout: FC<IProps> = ({ children, isOtherDomain, isBanner, logo, noScrollU
 
   return (
     <>
-      {isBanner && <DemoBanner />}
-
       <Header
         logo={logo}
         openMenu={toggleMenu}

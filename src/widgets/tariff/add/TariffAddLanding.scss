@@ -1,0 +1,116 @@
+.tariff-create-landing {
+  &__wrapper {
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  &__header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    &-title {
+      color: #222;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 40px;
+      text-align: left;
+      width: 100%;
+
+      @media (max-width: 768px) {
+        color: #222;
+        font-size: 19px;
+        font-weight: 400;
+        line-height: 20px;
+        text-align: left;
+      }
+    }
+
+    &-btn {
+      width: fit-content !important;
+      min-width: auto !important;
+      padding: 0 24px;
+      gap: 0.5rem;
+      text-wrap: nowrap;
+      border: 1px solid #33333315 !important;
+
+      @media (max-width: 768px) {
+        width: 100% !important;
+      }
+    }
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &-item {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 20px 0;
+    }
+    .dropdown.opened {
+      padding-bottom: 0;
+    }
+
+    .dropdown-arrow {
+      margin-left: auto;
+      cursor: pointer;
+    }
+
+    .dropdown-title {
+      flex: 1;
+    }
+    .dropdown,
+    .dropdown-header,
+    .input-block {
+      margin-bottom: 0;
+    }
+
+    &-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+
+      button {
+        width: fit-content;
+      }
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        align-items: center;
+        justify-items: flex-end;
+
+        div {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.tariff-information__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
